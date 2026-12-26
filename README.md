@@ -22,6 +22,18 @@ While drifting, steer into the turn to tighten it or away to widen it. Tap Drift
 
 Pick one at the top of the main menu. Best laps are kept separately for each track.
 
+## Cup
+
+Four races in a row: both tracks, then mirrored versions of both. You get 10, 7, 5 or 3 points for 1st to 4th, and so do your three rivals. Most points wins, and a tie goes to whoever did better in the last race. The cup is saved after every race.
+
+| Win a cup on | Unlocks |
+|---|---|
+| Easy | Deckchair kart design |
+| Medium | Shark kart design |
+| Hard | Comet kart design, and Bram the yak as a new driver |
+
+Designs only change how a kart looks.
+
 ## Versions so far
 
 1. First playable version
@@ -30,3 +42,4 @@ Pick one at the top of the main menu. Best laps are kept separately for each tra
 4. Items and three rival levels
 5. Fixed steering pad and stronger steering help
 6. Second track with hills and jumps, and a track picker
+7. Cup mode with points, a podium, mirrored tracks, unlockable kart designs and a fifth driver

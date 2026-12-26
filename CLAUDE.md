@@ -7,7 +7,8 @@
 ## The game
 - One file, `index.html`: HTML, CSS and JavaScript with Three.js r128 from cdnjs. No build step.
 - The numbers that control the feel are in `TUNE` near the top of the script. Rival levels are in `DIFF`.
-- Two tracks, listed in `TRACKS`: Driftwood Beach (flat) and Snowdrift Peak (hills and two ramps, set in `PEAK` and `RAMPS`). `useTrack()` swaps everything about a track at once.
+- Two tracks, listed in `TRACKS`: Driftwood Beach (flat) and Snowdrift Peak (hills and two ramps, set in `PEAK` and `RAMPS`). `useTrack()` swaps everything about a track at once. `useTrack(i, true)` gives the mirrored version.
+- Five drivers in `WHO` (the fifth, Bram the yak, is locked at first) and four kart designs in `LOOKS`.
 - Everything must be original. No Nintendo characters, names, items, tracks or artwork.
 
 ## Driving rules the owner asked for. Do not break these
@@ -15,6 +16,14 @@
 - A quick tap keeps the drift going until the next tap. A longer hold ends when released. Both give the boost earned.
 - The steering pad never moves. Its middle is always the same spot.
 - Steering, camera and bumps must feel smooth, with no sudden jumps.
+
+## The cup
+- Four races, set in `CUP`: beach, mountain, then both mirrored. Points are in `POINTS`: 10, 7, 5, 3. A tie goes to whoever finished better in the last race.
+- The driver, the three rivals and the rival level are fixed when a cup starts. Race speed and kart design can change between races.
+- The finishing order is saved the moment the player crosses the line, so closing the game can't lose a race. Closing in the middle of a race means doing that race again.
+- Winning on Easy, Medium or Hard unlocks one design each (Deckchair, Shark, Comet). Hard also unlocks Bram. Designs change looks only, never speed.
+- Rivals always come from the first four drivers, so single races stay as they were. If the player drives Bram, one of the four sits out.
+- Saved on the phone as `dwc_cup` (cup in progress), `dwc_won` (levels won), `dwc_best2_mirror` and `dwc_best_peak_mirror`. Never rename or reuse the older ones: `dwc_pref`, `dwc_best2`, `dwc_best_peak`. That would wipe the owner's settings and best laps.
 
 ## Things already learned
 - A pad that follows or re-centers on the thumb made players steer the wrong way. Don't bring it back.
@@ -26,15 +35,19 @@
 - Landings ease down over the last metre or so, and the camera's height goes through springs. Keep both, or landings feel like a thud.
 - Speed is the same uphill and downhill, so the driving feel matches the beach.
 
+- Mirrored tracks are the same scenery flipped over, not a second copy, so they cost no extra loading. Any new sign with writing on it must be added to `TRK.signs`, or it reads backwards when mirrored.
+- The menu is almost full at 390 x 680. Held sideways, the kart designs sit under the kart instead of in the white panel. Anything new on the menu needs something else to give way.
+- When comparing two versions of the game, use the same random numbers from the very first race. The count of dropped sunscreens carries over from one race to the next and changes how rivals dodge.
+
 ## Before finishing any change
 - Load the game at 390 x 680 and 844 x 390 and check for errors and overlapping buttons.
 - Check that a drift holds its side with the thumb pushed fully each way.
 - Run a full race on Medium, on both tracks.
+- If the change touches the cup, the menu or saving: play a full cup, close and reopen halfway, and check a tie and each unlock.
 - If a change isn't meant to affect the beach, check that a beach race with the same steering still comes out exactly the same.
 
 ## Next steps, in order
 1. Music, better sounds, start boost, slipstream
-2. Cup with points, unlockable karts or drivers
-3. Shared best times, then live multiplayer last
+2. Shared best times, then live multiplayer last
 
 Maybe later: a night city track
