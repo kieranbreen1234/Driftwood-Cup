@@ -77,11 +77,12 @@ h1{font-size:clamp(40px,8vw,84px);width:52%}
 #meter i{width:39px;height:11px;border-radius:6px;background:#07363dbb;border:2px solid #fff;overflow:hidden}
 #meter i::before{content:"";display:block;height:100%;width:100%;transform-origin:0 0;transform:scaleX(var(--f,0));background:var(--c)}
 #touch{position:fixed;inset:0;touch-action:none}
-#stick{position:absolute;width:150px;height:62px;margin:-31px 0 0 -75px;border-radius:31px;background:#07363d55;border:2px solid #ffffffaa;pointer-events:none}
-#stick::before,#stick::after{content:"";position:absolute;top:21px;border:8px solid transparent}
-#stick::before{left:5px;border-right-color:#fff}#stick::after{right:5px;border-left-color:#fff}
-#stick b{position:absolute;bottom:68px;font-size:14px;color:#fff;background:var(--ink);padding:3px 9px;border-radius:9px;display:none}#sl{left:-4px}#sr{right:-4px}#stick.dr b{display:block}#stick.dr{background:#07363d99;border-color:#fff}
-#knob{position:absolute;left:47px;top:3px;width:52px;height:52px;border-radius:50%;background:#fff;z-index:1}
+#stick{position:absolute;width:188px;height:66px;margin:-33px 0 0 -94px;border-radius:33px;background:#07363d77;border:2px solid #ffffffcc;pointer-events:none}
+#stick::before,#stick::after{content:"";position:absolute;top:23px;border:8px solid transparent}
+#stick::before{left:8px;border-right-color:#fff}#stick::after{right:8px;border-left-color:#fff}
+#stick u{position:absolute;left:50%;top:-8px;width:3px;height:78px;margin-left:-1.5px;border-radius:2px;background:#ffffffaa}
+#stick b{position:absolute;bottom:74px;font-size:14px;color:#fff;background:var(--ink);padding:3px 9px;border-radius:9px;display:none}#sl{left:12px}#sr{right:12px}#stick.dr b{display:block}#stick.dr{background:#07363daa;border-color:#fff}
+#knob{position:absolute;left:64px;top:3px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 2px 0 #07363d66}
 #drift,#brake{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:800}
 #drift{width:112px;height:112px;background:var(--dc,#ff5440);color:#fff;border:4px solid #fff;font:400 25px/1 Shrikhand,Georgia,serif;pointer-events:none}
 #drift.on{transform:scale(.93)}
@@ -102,7 +103,7 @@ input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:
 .wide{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}}
 </style>
 <div id="touch" hidden>
-  <div id="stick"><b id="sl"></b><b id="sr"></b><div id="knob"></div></div>
+  <div id="stick"><b id="sl"></b><b id="sr"></b><u></u><div id="knob"></div></div>
   <div id="drift">Drift</div><button id="brake" aria-label="Brake and reverse">Brake</button>
 </div>
 <div id="hud" hidden>
@@ -140,7 +141,9 @@ const TUNE={
   hop:5.2, gravity:36, tap:.22,       // a press shorter than tap (seconds) keeps the drift going
   levels:[.6,1.5,2.6],              // charge needed for each boost level
   boost:[.8,1.4,2.2], boostPower:1.3,
-  help:.5,                           // strongest pull of steering help, radians per second
+  help:.5,                           // how firmly steering help straightens you when the thumb is centred
+  guard:[0,.5,1.2],                  // how hard help (off / light / strong) keeps you on the road
+  soften:.5,                         // seconds for a drift to reach its tightest, so it never starts with a jolt
   laps:3
 };
 const LV=[0x1fd6ff,0xffb300,0xff3d8b],LN=['Ripple boost','Wave boost','Riptide boost'];
@@ -155,7 +158,8 @@ const ITEM={
  coco:{n:'Coconut',tip:'Coconut: tap to throw it at the kart ahead',svg:'<circle cx="32" cy="33" r="24" fill="#7a4a2c"/><path d="M10 25a24 24 0 0 1 40-9c-14-3-28 0-40 9z" fill="#9c6640"/><g fill="#3a2113"><circle cx="26" cy="31" r="3.500"/><circle cx="37" cy="29" r="3.500"/><circle cx="33" cy="39" r="4"/></g>'},
  sun:{n:'Sunscreen',tip:'Sunscreen: tap to drop it behind you',svg:'<path d="M17 16h30l-4 34H21z" fill="#ffc22e"/><path d="M22 50h20v9H22z" fill="#ff5440"/><path d="M16 9h32v8H16z" fill="#f0a800"/><circle cx="32" cy="32" r="7" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M32 20v2M32 42v2M20 32h2M42 32h2M24 24l1 1M39 39l1 1M40 24l-1 1M25 39l-1 1"/></g>'}};
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('dwc_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('dwc_'+k,JSON.stringify(v))}catch{}}};
-const pref=Object.assign({who:0,cls:1,sens:100,tight:100,swap:false,snd:true,help:true,diff:1},mem.get('pref',{}));
+const pref=Object.assign({who:0,cls:1,sens:100,tight:100,swap:false,snd:true,help:2,diff:1},mem.get('pref',{}));
+pref.help=pref.help===true?2:+pref.help||0; // 0 off, 1 light, 2 strong
 const save=()=>mem.set('pref',pref);
 // spring that settles smoothly with no wobble: returns [value, speed]
 const damp=(x,to,v,t,dt)=>{const o=2/t,q=o*dt,e=1/(1+q+.48*q*q+.235*q*q*q),d=x-to,m=(v+o*d)*dt;return[to+(d+m)*e,(v-o*m)*e]};
@@ -295,28 +299,29 @@ function beep(f,t=.12,v=.25,to=f,type='triangle'){if(!ac||!pref.snd)return;const
 const hush=()=>{if(ac){engG.gain.value=0;scrG.gain.value=0}};
 
 /* ---------- input: touch, keyboard ---------- */
-const inp={steer:0,drift:false,brake:false,keys:false},key={},tch={sid:null,ax:0,x:0,v:0,did:null,brk:false,rl:60,rr:60};
-const REACH=60,DREACH=46;let rest={x:0,y:0},ipos={x:0,y:0};
-function layout(){const w=innerWidth,h=innerHeight,p=h>w,lx=p?Math.max(104,w*.3):Math.max(120,w*.15),by=p?h-Math.max(104,h*.14):h-84,rx=p?w-82:w-Math.max(96,w*.11),sw=pref.swap;
+const inp={steer:0,drift:false,brake:false,keys:false},key={},tch={sid:null,ax:0,x:0,v:0,did:null,brk:false};
+const REACH=68; // how far the thumb slides from the middle for full steering
+let rest={x:0,y:0},ipos={x:0,y:0};
+function layout(){const w=innerWidth,h=innerHeight,p=h>w,lx=p?Math.max(110,w*.29):Math.max(120,w*.15),by=p?h-Math.max(104,h*.14):h-84,rx=p?w-82:w-Math.max(96,w*.11),sw=pref.swap;
  rest={x:sw?w-lx:lx,y:by};const d=$('drift').style,b=$('brake').style,dx=sw?w-rx:rx;d.left=dx-56+'px';d.top=by-56+'px';
- b.left=dx-28+(sw?1:-1)*(p?80:102)+'px';b.top=by-28+(p?-86:14)+'px';ipos={x:dx+(sw?-1:1)*(p?14:0),y:by-(p?116:106)};$('item').style.left=ipos.x+'px';$('item').style.top=ipos.y+'px';stick(rest.x,rest.y,0)}
-function stick(x,y,v){const g=clamp(x,82,innerWidth-82);$('stick').style.left=g+'px';$('stick').style.top=y+'px';$('knob').style.transform=`translateX(${clamp(x-g+v*44,-50,50)}px)`}
+ b.left=dx-28+(sw?1:-1)*(p?80:102)+'px';b.top=by-28+(p?-86:14)+'px';ipos={x:dx+(sw?-1:1)*(p?14:0),y:by-(p?116:106)};$('item').style.left=ipos.x+'px';$('item').style.top=ipos.y+'px';$('stick').style.left=rest.x+'px';$('stick').style.top=rest.y+'px';stick(tch.v)}
+function stick(v){$('knob').style.transform=`translateX(${v*60}px)`}
+const steerAt=x=>{tch.v=clamp((x-rest.x)/REACH,-1,1);stick(tch.v)};
 const pad=$('touch');
-pad.addEventListener('pointerdown',e=>{if(e.target===$('brake'))return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch{}const left=(e.clientX<innerWidth/2)!==pref.swap;if(left&&tch.sid===null){tch.sid=e.pointerId;tch.x=tch.ax=e.clientX;tch.ay=e.clientY;tch.v=0;stick(tch.ax,tch.ay,0)}else if(!left&&tch.did===null){tch.did=e.pointerId;tch.used=false;$('drift').classList.add('on')}});
-pad.addEventListener('pointermove',e=>{if(e.pointerId===tch.did&&!tch.used&&Math.hypot(e.clientX-ipos.x,e.clientY-ipos.y)<42){tch.used=true;fire()}if(e.pointerId!==tch.sid)return;const x=tch.x=e.clientX;let d=x-tch.ax;if(d>tch.rr){tch.ax=x-tch.rr;d=tch.rr}if(d<-tch.rl){tch.ax=x+tch.rl;d=-tch.rl}tch.v=d/(d<0?tch.rl:tch.rr);stick(tch.ax,tch.ay,tch.v)});
-function regrip(dir){const st=$('stick');st.classList.toggle('dr',!!dir);$('sl').textContent=dir<0?'Tighter':'Wider';$('sr').textContent=dir>0?'Tighter':'Wider';
- if(!dir){tch.rl=tch.rr=REACH;if(tch.sid!==null)tch.v=clamp((tch.x-tch.ax)/REACH,-1,1);return}
- const x=tch.x;tch.rl=tch.rr=DREACH;if(tch.sid===null)return;if(dir<0)tch.rl=clamp(x-8,14,DREACH);else tch.rr=clamp(innerWidth-x-8,14,DREACH);tch.ax=x;tch.v=0;stick(tch.ax,tch.ay,0)}
-const lift=e=>{if(e.pointerId===tch.sid){tch.sid=null;tch.v=0;stick(rest.x,rest.y,0)}if(e.pointerId===tch.did){tch.did=null}};
+pad.addEventListener('pointerdown',e=>{if(e.target===$('brake'))return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch{}const w=innerWidth,edge=Math.max(w/2,(pref.swap?w-rest.x:rest.x)+REACH+34),left=(pref.swap?w-e.clientX:e.clientX)<edge;if(e.clientY<innerHeight*.28)return;if(left){if(tch.sid===null){tch.sid=e.pointerId;steerAt(e.clientX)}}else if(!left&&tch.did===null){tch.did=e.pointerId;tch.used=false;$('drift').classList.add('on')}});
+pad.addEventListener('pointermove',e=>{if(e.pointerId===tch.did&&!tch.used&&Math.hypot(e.clientX-ipos.x,e.clientY-ipos.y)<42){tch.used=true;fire()}if(e.pointerId===tch.sid)steerAt(e.clientX)});
+// the pad never moves; it only shows which side tightens the drift
+function regrip(dir){$('stick').classList.toggle('dr',!!dir);$('sl').textContent=dir<0?'Tighter':'Wider';$('sr').textContent=dir>0?'Tighter':'Wider'}
+const lift=e=>{if(e.pointerId===tch.sid){tch.sid=null;tch.v=0;stick(0)}if(e.pointerId===tch.did){tch.did=null}};
 for(const t of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(t,lift);
 for(const t of['touchstart','touchmove'])pad.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
 $('brake').addEventListener('pointerdown',e=>{tch.brk=true;$('brake').classList.add('on');e.stopPropagation()});for(const t of['pointerup','pointercancel','pointerleave'])$('brake').addEventListener(t,()=>{tch.brk=false;$('brake').classList.remove('on')});
 $('item').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fire()});$('item').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 const fire=()=>{if(state==='race'&&me)useItem(me)};
-const drop=()=>{tch.sid=tch.did=null;tch.v=0;tch.brk=false;for(const k in key)key[k]=0;$('drift').classList.remove('on');stick(rest.x,rest.y,0)};
+const drop=()=>{tch.sid=tch.did=null;tch.v=0;tch.brk=false;for(const k in key)key[k]=0;$('drift').classList.remove('on');stick(0)};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(/^(Arrow|Space)/.test(e.code)&&(state==='race'||state==='count'))e.preventDefault();key[e.code]=1;if(!e.repeat&&/^(KeyE|KeyX|Enter|ArrowUp|KeyW)$/.test(e.code)&&state==='race'&&e.target.tagName!=='BUTTON')fire();if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){if(state==='race'||state==='count')pause();else if(state==='pause')resume()}});addEventListener('keyup',e=>{key[e.code]=0});
-function read(){let k=(key.ArrowRight||key.KeyD?1:0)-(key.ArrowLeft||key.KeyA?1:0);const m=Math.max(0,Math.abs(tch.v)-.05)/.95,t=Math.sign(tch.v)*(.75*m+.25*m*m);inp.keys=!!k;inp.steer=k||clamp(t*pref.sens/100,-1,1);inp.drift=tch.did!==null||!!(key.Space||key.ShiftLeft||key.ShiftRight);inp.brake=tch.brk||!!(key.ArrowDown||key.KeyS)}
+function read(){let k=(key.ArrowRight||key.KeyD?1:0)-(key.ArrowLeft||key.KeyA?1:0);const m=Math.max(0,Math.abs(tch.v)-.09)/.91,t=Math.sign(tch.v)*(.75*m+.25*m*m);inp.keys=!!k;inp.steer=k||clamp(t*pref.sens/100,-1,1);inp.drift=tch.did!==null||!!(key.Space||key.ShiftLeft||key.ShiftRight);inp.brake=tch.brk||!!(key.ArrowDown||key.KeyS)}
 
 /* ---------- race state ---------- */
 let state='menu',mode='race',before='race',clock=0,count=0,lastBeep=9,me=null,all=[],wrong=0,shake=0,best=mem.get('best2',null);
@@ -331,6 +336,11 @@ function setup(m){mode=m;clock=0;count=3.6;lastBeep=9;wrong=0;shake=0;all=[];con
 function show(...ids){for(const i of['menu','hud','pause','end','touch'])if(i!=='touch'||!ids.includes('hud'))$(i).hidden=!ids.includes(i)}
 
 function endDrift(k,win){if(!k.dir)return;if(win&&k.lvl){if(k.you&&coach<4){coach++;mem.set('coach2',coach)}k.boost=Math.max(k.boost,TUNE.boost[k.lvl-1]);k.bc=LV[k.lvl-1];if(k.you){say(LN[k.lvl-1],k.bc);beep(260+k.lvl*90,.35,.3,700+k.lvl*260,'sawtooth')}}k.was=k.dir;k.since=0;k.dir=0;k.chg=0;k.lvl=0;k.latch=false;if(k.you&&!k.auto)regrip(0)}
+// steering help: look 0.6 s ahead, and if this much turning would leave the road, ease it back just enough
+function stayOn(k,want,p,i,c,ouch){const G=TUNE.guard[pref.help]*c*(k.dir||k.since<.7?1:.4+.6*Math.min(1,Math.abs(k.steer)*2.2)),a=wrap(p.h-k.mv);if(!G||ouch||k.v<8||Math.cos(a)<.3)return want;
+ const t=.6,lim=HW-1.4,q=PT[(i+Math.round(k.v*.28/DS))%N].k*k.v,m=k.lat+(k.v*Math.sin(a)+k.px*p.rx+k.pz*p.rz)*t,f=2/(k.v*t*t),d=clamp(clamp(want,q+(-lim-m)*f,q+(lim-m)*f)-want,-G,G);
+ want+=d;return k.dir?k.dir*Math.max(.26*c,want*k.dir):want}
+const bendAt=i=>{let q=0;for(let j=4;j<21;j+=2)q+=PT[(i+j)%N].k;return q/9}; // average bend over the next second or so
 function drive(k,dt){
  const c=pref.cls,w=k.w,MAX=TUNE.top*c*w.top;
  k.steer+=(inp.steer-k.steer)*ease(inp.keys?9:28,dt);
@@ -354,22 +364,27 @@ function drive(k,dt){
  if(k.armed&&!inp.drift&&k.pt>.55)k.armed=false;
  if(k.eat&&inp.drift&&k.pt>TUNE.tap&&!k.fired){k.eat=false;k.armed=true;k.used=false} // held, not tapped: the player wants a new drift
  if(inp.drift&&!k.eat&&k.used&&!k.dir&&k.since>.5&&!k.off){k.used=false;k.armed=true} // still holding after losing a drift: pick it up again
- if(k.armed&&!k.dir&&!k.used&&fast){const b=PT[(i+9)%N].k;let g=Math.abs(k.steer)>.12?Math.sign(k.steer):0;
-  if(!g&&k.y<=0&&pref.help&&Math.abs(b)>.016)g=Math.sign(b); // no steering, but there's a bend: drift with the bend
+ if(k.armed&&!k.dir&&!k.used&&fast){const b=pref.help?bendAt(i):0,B=Math.abs(b)>.012?Math.sign(b):0,st=k.steer;let g=0;
+  if(Math.abs(st)>.5){if(st*B>=0||k.pt>.16)g=Math.sign(st)}        // clear steering always decides
+  else if(B&&st*B>-.3){if(st*B>.12||k.pt>.1)g=B}                    // a small wobble doesn't: go with the bend
+  else if(Math.abs(st)>.16&&k.pt>.08)g=Math.sign(st);
   if(g){k.dir=g;k.used=true;k.armed=false;k.latch=!inp.drift;k.chg=0;k.lvl=0;k.dt=0;if(k.you)regrip(g)}}
- if(k.dir){k.dt+=dt;k.sand=k.off?(k.sand||0)+dt:0;if(inp.brake||k.v<MAX*.3||k.sand>.7){endDrift(k,false);k.lost=.5}}k.lost=Math.max(0,(k.lost||0)-dt);
+ if(k.dir){k.dt+=dt;k.sand=k.off?(k.sand||0)+dt:0;if(inp.brake||k.v<MAX*.3||k.sand>.7){endDrift(k,false);k.lost=.5}}if(k.dir&&k.latch&&pref.help&&k.dt>.7&&k.lat*k.dir>HW-1&&k.steer*k.dir<.35){endDrift(k,true);k.lost=.6} // a tapped drift you forgot to end: finish it at the edge, boost included
+ k.lost=Math.max(0,(k.lost||0)-dt);
  // steering: work out the turn we want, then let the kart ease into it
  const roll=clamp(k.v/(MAX*.35),-1,1),helpOn=pref.help&&k.v>6;let want,side,rate;
  if(k.dir){
   // the drift direction is locked. The thumb only opens or closes the arc
-  const t=k.steer*k.dir,into=(t+1)/2,wide=TUNE.driftWide,tight=TUNE.driftTight*pref.tight/100*w.han;let mid=TUNE.driftMid;
+  let t=k.steer*k.dir;if(t>0){const q=clamp(k.dt/TUNE.soften,0,1);t*=.15+.85*q*q*(3-2*q)}
+  const into=(t+1)/2,wide=TUNE.driftWide,tight=TUNE.driftTight*pref.tight/100*w.han;let mid=TUNE.driftMid;
   if(helpOn){const q=PT[(i+6)%N],e=wrap(k.mv-q.h)*k.dir,near=clamp((k.lat*k.dir-HW+5)/4,0,1);mid=lerp(mid,k.v/c*q.k*k.dir,.65)+clamp(e*.9,-.3,.3)   // centred thumb roughly follows the bend
    -.6*near+.35*clamp((-k.lat*k.dir-HW+3)/3,0,1);mid=clamp(mid,lerp(.7,.44,near),1.65)}
   want=k.dir*(t>=0?lerp(mid,Math.max(tight,mid),t):lerp(mid,wide,-t))*c;side=k.dir*(TUNE.slide+TUNE.slideSteer*t);rate=TUNE.driftGrip;
   if(!k.off&&k.y<=0){k.chg+=dt*(.7+.55*into)*w.chg;const l=k.chg>=TUNE.levels[2]?3:k.chg>=TUNE.levels[1]?2:k.chg>=TUNE.levels[0]?1:0;if(l>k.lvl){k.lvl=l;if(k.you)beep(500+l*180,.14,.22,620+l*240)}}
- }else{let st=k.steer*(ouch?.3:1);if(k.since<.4&&st*k.was<0)st*=.3+.7*k.since/.4; // leaving a drift while steering away: no sudden swerve
+ }else{let st=k.steer*(ouch?.3:1);if(k.since<.5&&st*k.was<0)st*=.2+.8*k.since/.5; // leaving a drift while steering away: no sudden swerve
   want=st*TUNE.turn*w.han*c*(1-.2*clamp(k.v/MAX,0,1));side=st*.1*clamp(k.v/MAX,0,1);rate=TUNE.grip;
-  if(helpOn&&Math.cos(k.mv-p.h)>.3){const q=PT[(i+7)%N],edge=clamp((Math.abs(k.lat)-HW+3)/5,0,1)*Math.sign(k.lat)*.28,e=wrap(k.mv-q.h)-edge,free=(1-Math.min(1,Math.abs(k.steer)*1.25))**2;want+=clamp(e*2.4,-TUNE.help,TUNE.help)*c*free}}
+  if(helpOn&&Math.cos(k.mv-p.h)>.3){const q=PT[(i+7)%N],edge=clamp((Math.abs(k.lat)-HW+3)/5,0,1)*Math.sign(k.lat)*.28,e=wrap(k.mv-q.h)-edge,out=k.since<.7&&Math.abs(k.steer)<.6,free=Math.max(out?.6:0,(1-Math.min(1,Math.abs(k.steer)*1.25))**2),m=TUNE.help*(out?2:1);want+=clamp(e*2.4,-m,m)*c*free}} // just after a drift, line up so the boost goes down the road
+ want=stayOn(k,want,p,i,c,ouch);
  k.yr+=(want-k.yr)*ease(rate,dt);
  const os=k.slide;[k.slide,k.sv]=damp(k.slide,side,k.sv,k.dir?.17:.24,dt);
  k.mv-=k.yr*roll*dt;if(!k.dir&&k.since<.6)k.mv+=(k.slide-os)*.2; // come out pointing slightly into the bend
@@ -527,13 +542,13 @@ $('who').onclick=e=>{const b=e.target.closest('button');if(b){pref.who=+b.datase
 $('how').innerHTML=touchy?`Your kart drives itself forward. <b>${pref.swap?'Right':'Left'} thumb</b> slides to steer. <b>${pref.swap?'Left':'Right'} thumb</b> drifts: tap Drift in a turn and the kart keeps sliding that way. Steer in to tighten, away to widen, tap again to boost. Hit <b>beach balls</b> to get items.`:'Your kart drives itself forward. <b>Arrow keys</b> steer, down brakes, and <b>Space</b> drifts. The kart keeps sliding that way: steer in to tighten, away to widen. Let go to boost. Hit <b>beach balls</b> for items and press <b>E</b> to use them.';
 function pause(){if(state==='pause')return;before=state;state='pause';hush();drop();$('pt').textContent=before==='menu'?'Settings':'Paused';$('resume').textContent=before==='menu'?'Done':'Resume';$('pq').hidden=before==='menu';$('pause').hidden=false;opts()}
 function resume(){$('pause').hidden=true;state=before;audio();layout()}
-function opts(){$('sens').value=pref.sens;$('sensv').textContent=pref.sens+'%';$('tight').value=pref.tight;$('tightv').textContent=pref.tight+'%';for(const b of $('spd').children)b.setAttribute('aria-pressed',+b.dataset.v===pref.cls);for(const b of $('dseg').children)b.setAttribute('aria-pressed',+b.dataset.v===pref.diff);$('snd').setAttribute('aria-pressed',pref.snd);$('snd').textContent=pref.snd?'Sound on':'Sound off';$('help').setAttribute('aria-pressed',pref.help);$('help').textContent=pref.help?'Steering help on':'Steering help off';$('swap').setAttribute('aria-pressed',pref.swap);$('swap').textContent=pref.swap?'Steer on right':'Steer on left'}
+function opts(){$('sens').value=pref.sens;$('sensv').textContent=pref.sens+'%';$('tight').value=pref.tight;$('tightv').textContent=pref.tight+'%';for(const b of $('spd').children)b.setAttribute('aria-pressed',+b.dataset.v===pref.cls);for(const b of $('dseg').children)b.setAttribute('aria-pressed',+b.dataset.v===pref.diff);$('snd').setAttribute('aria-pressed',pref.snd);$('snd').textContent=pref.snd?'Sound on':'Sound off';$('help').setAttribute('aria-pressed',pref.help>0);$('help').textContent='Steering help '+['off','light','strong'][pref.help];$('swap').setAttribute('aria-pressed',pref.swap);$('swap').textContent=pref.swap?'Steer on right':'Steer on left'}
 for(const i of['sens','tight'])$(i).oninput=e=>{pref[i]=+e.target.value;save();opts()};
 $('spd').onclick=e=>{const b=e.target.closest('button');if(b){pref.cls=+b.dataset.v;save();opts()}};
 $('dseg').onclick=e=>{const b=e.target.closest('button');if(b){pref.diff=+b.dataset.v;save();opts();rivalsLabel()}};
 const rivalsLabel=()=>{$('dif').innerHTML='Rivals:<br>'+DIFF[pref.diff].n};rivalsLabel();$('dif').onclick=()=>{pref.diff=(pref.diff+1)%3;save();rivalsLabel()};
 $('snd').onclick=()=>{pref.snd=!pref.snd;save();opts();pref.snd?audio():ac?.suspend()};$('swap').onclick=()=>{pref.swap=!pref.swap;save();opts();layout()};
-$('help').onclick=()=>{pref.help=!pref.help;save();opts()};$('setb').onclick=pause;$('pbtn').onclick=pause;$('resume').onclick=resume;
+$('help').onclick=()=>{pref.help=(pref.help+2)%3;save();opts()};$('setb').onclick=pause;$('pbtn').onclick=pause;$('resume').onclick=resume;
 const start=m=>{audio();setup(m)};$('race').onclick=()=>start('race');$('prac').onclick=()=>start('practice');$('again').onclick=()=>start('race');$('again2').onclick=()=>start(mode);$('quit').onclick=$('quit2').onclick=menu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='race'||state==='count'))pause()});
 window.claude?.hot?.snapshot?.(()=>({pref}));
