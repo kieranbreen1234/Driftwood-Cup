@@ -25,6 +25,13 @@
 - Rivals always come from the first four drivers, so single races stay as they were. If the player drives Bram, one of the four sits out.
 - Saved on the phone as `dwc_cup` (cup in progress), `dwc_won` (levels won), `dwc_best2_mirror` and `dwc_best_peak_mirror`. Never rename or reuse the older ones: `dwc_pref`, `dwc_best2`, `dwc_best_peak`. That would wipe the owner's settings and best laps.
 
+## Rivals
+- Easy is the original set-up and must stay exactly as it is. Medium and Hard were made harder in version 8.
+- Aim for: a good drifter wins about half of Medium races and about 1 in 4 on Hard. Someone who never drifts comes 3rd or 4th on Medium.
+- They are harder because they drive better (tighter lines, stronger drift boosts, speed pads, items saved for the right moment), not because they cheat. Their top speed is capped at `cap`, and hits on the player should stay at about 1 to 2 a race.
+- On Medium and Hard, who is quickest changes every race, and rivals leave the player room when passing, going by where the player is heading. Closer racing means more contact, so check that shoves stay at about 1 to 1.5 a race.
+- Test difficulty with at least 80 races a level. With 20, the win rate can swing by 10 to 15 points on luck alone.
+
 ## Things already learned
 - A pad that follows or re-centers on the thumb made players steer the wrong way. Don't bring it back.
 - The game runs in fixed 1/120 second steps, and the picture blends between them. Keep it that way.
@@ -34,7 +41,6 @@
 - Karts only leave the ground at ramps. Ordinary crests must not cause hops, because a hop pauses the drift charge.
 - Landings ease down over the last metre or so, and the camera's height goes through springs. Keep both, or landings feel like a thud.
 - Speed is the same uphill and downhill, so the driving feel matches the beach.
-
 - Mirrored tracks are the same scenery flipped over, not a second copy, so they cost no extra loading. Any new sign with writing on it must be added to `TRK.signs`, or it reads backwards when mirrored.
 - The menu is almost full at 390 x 680. Held sideways, the kart designs sit under the kart instead of in the white panel. Anything new on the menu needs something else to give way.
 - When comparing two versions of the game, use the same random numbers from the very first race. The count of dropped sunscreens carries over from one race to the next and changes how rivals dodge.

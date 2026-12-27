@@ -185,7 +185,14 @@ const WHO=[
  {n:'Clem',a:'crab',kart:0x16324f,fur:0xff5a3c,top:1.025,acc:.88,han:.93,chg:.95,t:'A heavy crab with the highest top speed. Turns wide.'},
  {n:'Lulu',a:'axolotl',kart:0x25c2a0,fur:0xff9fbd,top:.988,acc:.98,han:1.02,chg:1.2,t:'An axolotl who charges drift boosts faster than anyone.'},
  {n:'Bram',a:'yak',kart:0x8d5be0,fur:0x6f4a35,top:1.006,acc:.92,han:1.06,chg:1.02,t:'A snow yak who is slow off the line but turns in hard.'}]; // Bram is unlocked by winning a cup on Hard
-const DIFF=[{n:'Easy',p:.94,up:.07,dn:.09,cool:15,dodge:.3,get:.35},{n:'Medium',p:1.045,up:.10,dn:.05,cool:10,dodge:.55,get:.5},{n:'Hard',p:1.10,up:.10,dn:.025,cool:6.5,dodge:.8,get:.65}]; // rivals: speed, catching up, easing off, seconds between shots at you, how often they dodge
+// rival levels. Easy is the original set-up: leave it alone
+// p: speed. gap: how the three compare, mix: who is quickest changes every race. up, dn: catching up when behind you, easing off when ahead. far: extra easing off once they are out of sight. cap: the fastest they may ever go, compared with your own top speed
+// line: how tightly they cut bends and how far across they go. bend: speed lost in bends. boost: seconds drifted, then seconds of boost earned. pow: boost strength (yours is 1.3). pads: how far they'll move over for a speed pad
+// cool: least seconds between coconuts aimed at you. dodge, get: how often they dodge sunscreen and pick up items. smart: they save items for the right moment
+const DIFF=[
+ {n:'Easy',p:.94,gap:[1,.985,.965],mix:false,up:.07,dn:.09,far:0,cap:9,line:[115,5],bend:3.4,boost:[[.9,.7],[1.8,.7]],pow:1.12,pads:0,cool:15,dodge:.3,get:.35,smart:false},
+ {n:'Medium',p:1.105,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,cool:10,dodge:.65,get:.55,smart:true},
+ {n:'Hard',p:1.09,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,cool:8,dodge:.85,get:.65,smart:true}];
 const ITEM={
  soda:{n:'Soda rocket',tip:'Soda rocket: tap for a burst of speed',svg:'<g transform="rotate(38 32 32)"><path d="M27 6h10v9c0 5 7 7 7 16v21a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5V31c0-9 7-11 7-16z" fill="#12a5a8"/><path d="M20 33h24v13H20z" fill="#fff"/><circle cx="32" cy="39.500" r="4.500" fill="#ff5440"/><path d="M26 3h12v6H26z" fill="#ff5440"/></g><g fill="#8fe3e4"><circle cx="13" cy="50" r="4"/><circle cx="21" cy="58" r="3"/><circle cx="8" cy="59" r="2.500"/></g>'},
  coco:{n:'Coconut',tip:'Coconut: tap to throw it at the kart ahead',svg:'<circle cx="32" cy="33" r="24" fill="#7a4a2c"/><path d="M10 25a24 24 0 0 1 40-9c-14-3-28 0-40 9z" fill="#9c6640"/><g fill="#3a2113"><circle cx="26" cy="31" r="3.500"/><circle cx="37" cy="29" r="3.500"/><circle cx="33" cy="39" r="4"/></g>'},
@@ -537,7 +544,8 @@ function racer(i,s,l,you){const w=WHO[i],p=at(s,l);return{w,i,you,mod:models[i],
  gy:high(s),gv:0,air:false,flew:0,tx:grade(s)*Math.sin(p.h),tz:grade(s)*Math.cos(p.h),sq:0,sqv:0, // hills: ground height, how fast it rises, in the air off a ramp, time in the air, tilt, squash on landing
  o:{x:p.x,y:0,z:p.z,mv:p.h,slide:0,gy:high(s),tx:0,tz:0,sq:0},r:{x:p.x,y:0,z:p.z,mv:p.h,slide:0,gy:high(s),tx:0,tz:0,sq:0}}}
 function setup(m){mode=m;clock=0;count=3.6;lastBeep=9;wrong=0;shake=0;all=[];const mine=cupOn?cup.who:pref.who,others=cupOn?cup.riv:rivals(mine);models.forEach((_,i)=>wear(i,i===mine?pref.look:0));
- if(m==='race')others.forEach((o,j)=>{const r=racer(o,-5-j*4.5,j%2?-3:3,false);r.own=[-2.6,2.4,.2][j];r.pace=[1.0,.985,.965][j];all.push(r)});
+ if(m==='race')others.forEach((o,j)=>{const r=racer(o,-5-j*4.5,j%2?-3:3,false);r.own=[-2.6,2.4,.2][j];r.pace=level().gap[j];all.push(r)});
+ if(level().mix&&all.length){const g=[...level().gap];for(const r of all)r.pace=g.splice(Math.random()*g.length|0,1)[0]}
  clearItems();itip=0;warnMe=null;me=racer(mine,m==='race'?-5-3*4.5:-5,m==='race'?-3:0,true);all.push(me);
  models.forEach((q,i)=>{q.g.visible=q.sh.visible=all.some(r=>r.i===i)});sp.fill(0);sg.attributes.position.needsUpdate=true;
  regrip(0);cy=me.mv;cyv=0;acc=0;cd=null;hc=null;for(const r of all)pose(r,0);drop();
@@ -631,15 +639,20 @@ function cupEnd(n){const r=cup.hist.length,left=CUP[r];$('et').textContent=['You
 const order=()=>[...all].sort((a,b)=>a.fin!=null||b.fin!=null?(a.fin??1e9)-(b.fin??1e9):b.total-a.total);
 // rivals follow the racing line, drift through bends and earn small boosts
 function rival(k,dt){const c=pref.cls,D=level(),ah=at(k.total+14),now=at(k.total),gap=me&&!k.you?(me.total-k.total)*DS:0,bend=Math.abs(now.k);
- let line=clamp(ah.k*115,-5,5)+k.own*(1-Math.min(1,Math.abs(ah.k)*20));
+ let line=clamp(ah.k*D.line[0],-D.line[1],D.line[1])+k.own*(1-Math.min(1,Math.abs(ah.k)*20));
  // pull out early to go around someone in front
  for(const o of all)if(o!==k){const d=(o.total-k.total)*DS,s=k.lat-o.lat;if(d>-1.5&&d<11&&Math.abs(s)<3.2&&(o.v<k.v+1.5))line+=(s>=0?1:-1)*(3.4-Math.abs(s))*(d>0?1:.5)}
  if(!k.you){for(const q of slicks)if(q.on){const d=(((q.s-k.total)%N+N)%N)*DS,g=k.lat-q.l;if(d<17&&Math.abs(g)<2.8&&((q.id*7+k.i*3)%10)/10<D.dodge)line=q.l+(g>=0?3.1:-3.1)}
   if(!k.item&&!k.roll)for(const b of balls)if(b.t<=0){const d=(((b.s-k.total)%N+N)%N)*DS;if(d<24&&Math.abs(b.l-k.lat)<1.9){line=lerp(line,b.l,.7);break}}}
+ if(D.pads&&!k.you)for(const q of PADS){const d=(((q.s+3-k.total)%N+N)%N)*DS;if(d<34&&Math.abs(q.l-k.lat)<D.pads)line=lerp(line,q.l,.8);if(d<5&&Math.abs(q.l-k.lat)<2.6&&k.y<=.1&&k.boost<.8){k.boost=1;k.bc=0xffb300}} // steer for speed pads
+ if(D.smart&&!k.you){const d=(me.total-k.total)*DS,m=PT[me.idx],to=me.lat+clamp((me.v*Math.sin(wrap(m.h-me.mv))+me.px*m.rx+me.pz*m.rz)*.4,-4,4),s=k.lat-me.lat,e=k.lat-to;
+  if(d>-4&&d<16&&(Math.abs(s)<3.3||Math.abs(e)<3.3||s*e<0)&&!(d>4&&me.v>k.v+1.5)){let q=s>=0?1:-1;if(d>4&&Math.abs(to+q*3.4)>HW-1.2)q=-q;line=q>0?Math.max(line,me.lat+3.4,to+3.4):Math.min(line,me.lat-3.4,to-3.4)}} // leave you room when passing, going by where you will be in a moment
  line=clamp(line,-HW+1.4,HW-1.4);
- let tgt=TUNE.top*c*(k.pace||.95)*(k.you?1:D.p)*(1-clamp(bend-.017,0,.04)*3.4)*(1+clamp(gap/70,-1,1)*(gap>0?D.up:D.dn));
- if(bend>(k.dir?.013:.02)){k.hold+=dt;k.dir=Math.sign(now.k)}else{if(k.hold>.9){k.boost=.7;k.bc=LV[k.hold>1.8?1:0]}k.hold=0;k.dir=0}
- k.lvl=k.dir?(k.hold>1.8?2:k.hold>.9?1:0):0;if(k.boost>0){tgt*=k.soda?1.27:1.12;k.boost-=dt}else k.soda=false;if(k.hurt>0){k.dir=0;k.hold=0;k.lvl=0}
+ let tgt=TUNE.top*c*(k.pace||.95)*(k.you?1:D.p)*(1-clamp(bend-.017,0,.04)*D.bend)*(1+clamp(gap/70,-1,1)*(gap>0?D.up:D.dn)-clamp((-gap-80)/150,0,1)*D.far);
+ const earned=()=>{let n=0;for(const b of D.boost)if(k.hold>b[0])n++;return n}; // boost level earned by this drift
+ if(bend>(k.dir?.013:.02)){k.hold+=dt;k.dir=Math.sign(now.k)}else{const n=earned();if(n){k.boost=Math.max(D.smart?k.boost:0,D.boost[n-1][1]);k.bc=LV[n-1]}k.hold=0;k.dir=0}
+ k.lvl=k.dir?earned():0;if(k.boost>0){tgt*=k.soda?1.27:D.pow;k.boost-=dt}else k.soda=false;if(k.hurt>0){k.dir=0;k.hold=0;k.lvl=0}
+ if(!k.you)tgt=Math.min(tgt,TUNE.top*c*D.cap);
  if(k.hurt>0)k.v+=(TUNE.top*c*.28-k.v)*ease(4,dt);else k.v+=clamp((tgt-k.v)*2.2,-14,k.soda?34:17)*dt;
  k.lv+=((line-k.lat)*5-k.lv*4.4)*dt;k.lv=clamp(k.lv,-6,6);k.lat+=k.lv*dt;if(Math.abs(k.lat)>HW){k.lat=clamp(k.lat,-HW,HW);k.lv=0}
  k.total+=k.v*dt/DS/(1-clamp(now.k*k.lat,-.4,.4));const p=at(k.total,k.lat);k.x=p.x;k.z=p.z;k.mv=p.h-clamp(k.lv/Math.max(k.v,8),-.4,.4);k.steer=clamp(now.k*20,-1,1);
@@ -677,7 +690,8 @@ function items(dt){coolMe-=dt;let near=null;
   if(k.roll>0&&(k.roll-=dt)<=0){k.roll=0;k.item=k.next;k.think=rnd(.6,2.6);k.held2=0;if(k.you){beep(880,.16,.25,990);const n=mem.get('tip_'+k.item,0);if(n<2){itip=3.2;mem.set('tip_'+k.item,n+1)}}}
   // rivals choose a sensible moment
   if(!k.you&&k.item&&k.fin==null){k.held2+=dt;if((k.think-=dt)<0){const late=k.held2>10,t=ahead(k);
-   if(k.item==='soda'){if(Math.abs(at(k.total+12).k)<.012||late)useItem(k)}
+   const D=level(),open=!D.smart||(k.boost<=0&&!k.dir&&Math.abs(at(k.total+26).k)<.014); // smart: a clear road ahead, and no boost going to waste
+   if(k.item==='soda'){if(Math.abs(at(k.total+12).k)<.012&&open||late)useItem(k)}
    else if(k.item==='coco'){if(t&&t.d>9&&t.d<(late?80:48)&&!(t.k.safe>0)&&(t.k!==me||coolMe<=0))useItem(k)}
    else if(late||all.some(o=>{const d=(k.total-o.total)*DS;return o!==k&&d>6&&d<30&&Math.abs(o.lat-k.lat)<4}))useItem(k)}}}
  for(const c of cocos){if(!c.on)continue;c.t+=dt;c.s+=56*pref.cls*dt/DS;c.rot+=dt*14;
