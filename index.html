@@ -717,7 +717,7 @@ const CITY=[[-40,0,0,0],[60,0,0,0],[125,0,24,.5],[125,-77,23,2.6],[178,-77,23,4]
 function cityPlan(){const t=fromCorners(CITY),shape=hills(t);
  return Object.assign(t,{HILL:true,JUMPS:[],high:s=>shape(s,false),grade:s=>shape(s,true),PADS:[{s:36,l:-3},{s:289,l:3.4},{s:546,l:-5},{s:733,l:3}],ROWS:[130,273,442,681],PIECES:{
   SAILS:[{s:609,run:18,up:3,e:671,way:663}],
-  WALLS:[{s:489,e:595,run:27,up:70,side:-1}],
+  WALLS:[{s:489,e:595,run:33,up:70,side:-1}],
   FORKS:[{s:336,e:402,quick:1,mid:3.85,half:4.05,out:13.1,safe:9.6}],
   TRAPS:[{k:'tram',s:64,every:8,ph:.1},{k:'tram',s:465,every:8,ph:.6}]}})}
 // a rope or net along one side (d: -1 left, 1 right) just outside where karts can go. lo and hi: its height, and dip: how much it hangs between posts, which stand every 4 steps
@@ -1629,7 +1629,7 @@ const TRAP={
  // cross: drives over the road, waits, turns and comes back. go: seconds it takes to cross, out: how far from the road it turns
  cross:(q,t,o)=>{const p=t/q.every+(q.ph||0),a=(p-Math.floor(p))*q.every,h=q.every/2,b=a%h,m=sst(0,q.go,b),d=a<h?1:-1;o.push({q,s:q.s,l:d*q.out*(2*m-1),hl:3.3,hs:1.9,v:0,u:d*2*q.out*dsst(0,q.go,b),d,turn:sst(q.go+.1,h-.1,b)})},
  // tram: crosses the road at an even speed and is gone again, first one way and then the other, once every "every" seconds
- tram:(q,t,o)=>{const p=t/q.every+(q.ph||0),n=Math.floor(p),d=n%2?-1:1,go=(p-n)*q.every*TRAM.v;o.push({q,s:q.s,l:d*Math.min(TRAM.out,go-TRAM.out),hl:4.7,hs:1.5,v:0,u:go<TRAM.out*2?d*TRAM.v:0,d})},
+ tram:(q,t,o)=>{const p=t/q.every+(q.ph||0),n=Math.floor(p),d=n%2?-1:1,go=(p-n)*q.every*TRAM.v;o.push({q,s:q.s,l:d*Math.min(TRAM.out,go-TRAM.out),hl:3.65,hs:1.5,v:0,u:go<TRAM.out*2?d*TRAM.v:0,d})},
  // roll: big balls that roll along the road from step s to step e, one after another. L: the lane each one takes. They come in and go out over the bank at l = side
  roll:(q,t,o)=>{const n=q.L.length,len=(q.e-q.s)*DS;for(let i=0;i<n;i++){const p=t/q.every+(q.ph||0)+i/n,a=p-Math.floor(p),f=sst(0,.2,a)*(1-sst(.82,1,a));o.push({q,i,s:q.s+(q.e-q.s)*a,l:lerp(q.side,q.L[i]+.4*Math.sin(a*23+i*2),f),hl:1.8,hs:1.8,v:len/q.every,u:0,a,r:2.5*sst(0,.035,a)*(1-sst(.985,1,a))})}},
  // wash: water that runs up over part of the road and drains away again. to: how far across it reaches, sea: where it comes from, w: half its width along the road
@@ -1700,7 +1700,7 @@ function buildTraps(B,stand,G){const L=TRK.p.PIECES.TRAPS||[],go=TRK.move=[],n=t
  let bi=0;const blot=(b,rx,rz)=>{const i=bi++;return(b,k=1)=>{spotL(dummy,b,.16);const g=grade(b.s);dummy.rotation.order='YXZ';dummy.rotation.x=-Math.atan(g);dummy.scale.set(rx*k,1,rz*k);dummy.updateMatrix();blots.setMatrixAt(i,dummy.matrix);dummy.rotation.order='XYZ'}};
  let j=0;for(const q of L){const k=j,b0=trapsAt(0)[k];if(q.k==='swing'){j++;const m=new T.Mesh(TRAPG.swing(q),dMat),sh=blot(b0,2.5,2.5);m.frustumCulled=false;W.add(m);const c=at(q.s,q.l);go.push(B=>{const b=B[k],o=(FLIP?-1:1)*b.l-q.l;m.position.set(c.x,high(q.s)+q.tall,c.z);m.rotation.order='YZX';m.rotation.set(0,c.h,-Math.asin(o/(q.tall-1.8)));sh(b)})}
   else if(q.k==='cross'){j++;const m=new T.Mesh(TRAPG.cross(q),dMat),l=new T.Mesh(lowball,new T.MeshBasicMaterial({color:0xffa52a})),sh=blot(b0,4.6,2.9);l.scale.set(.42,.36,.42);l.position.set(0,3.75,-.3);m.add(l);W.add(m);go.push((B,t)=>{const b=B[k];spotL(m,b,Math.max(0,bank(b.l)));m.rotation.y+=Math.PI*(b.turn-b.d/2);l.material.color.setHex(Math.sin(t*9)>0?0xffc24a:0x8a4a08);sh(b,Math.abs(b.l)>WALL?.01:1)})}
-  else if(q.k==='tram'){j++;const m=new T.Mesh(TRAPG.tram(),dMat),l=new T.Mesh(TRAPG.tramL(),new T.MeshBasicMaterial({vertexColors:true})),sh=blot(b0,5.6,2.4),red=[-1,1].map(()=>new T.MeshBasicMaterial({color:0x401018}));m.add(l);W.add(m);let rang=9;
+  else if(q.k==='tram'){j++;const m=new T.Mesh(TRAPG.tram(),dMat),l=new T.Mesh(TRAPG.tramL(),new T.MeshBasicMaterial({vertexColors:true})),sh=blot(b0,4.4,2.4),red=[-1,1].map(()=>new T.MeshBasicMaterial({color:0x401018}));m.add(l);m.scale.z=.78;W.add(m);let rang=9;
    red.forEach((c,i)=>{const o=[];for(const d of[-1,1])for(const e of[-3.4,3.4]){const p=at(q.s+e/DS,d*(WALL+1.1));o.push(...place([P(dot,0xffffff,[(i-.5)*.76,3.1,0],[0,0,0],[.27,.27,.24])],p.x,stand(p.x,p.z),p.z,p.h))}W.add(new T.Mesh(merge(o),c))});
    go.push((B,t)=>{const b=B[k],on=b.u!==0,f=on&&Math.sin(t*11)>0;spotL(m,b,0);m.rotation.y+=Math.PI/2;m.visible=Math.abs(b.l)<TRAM.out-.01;red[0].color.setHex(f?0xff3b30:0x401018);red[1].color.setHex(on&&!f?0xff3b30:0x401018);sh(b,Math.abs(b.l)>WALL+5?.01:1);
     if(on&&rang!==b.d&&me&&state==='race'&&Math.abs(loop(q.s-me.total-16))<34)SFX.bell();rang=on?b.d:0})}
