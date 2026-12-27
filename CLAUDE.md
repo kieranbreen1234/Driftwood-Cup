@@ -7,7 +7,8 @@
 ## The game
 - One file, `index.html`: HTML, CSS and JavaScript with Three.js r128 from cdnjs. No build step.
 - The numbers that control the feel are in `TUNE` near the top of the script. Rival levels are in `DIFF`.
-- Two tracks, listed in `TRACKS`: Driftwood Beach (flat) and Snowdrift Peak (hills and two ramps, set in `PEAK` and `RAMPS`). `useTrack()` swaps everything about a track at once. `useTrack(i, true)` gives the mirrored version.
+- Two tracks, listed in `TRACKS`: Driftwood Beach (flat) and Snowdrift Peak (hills and one ordinary ramp, set in `PEAK` and `RAMPS`, plus a big glide). `useTrack()` swaps everything about a track at once. `useTrack(i, true)` gives the mirrored version.
+- What is on each track besides plain road (obstacles, glides, walls, split roads) is in `PIECES`, a list in each track's plan. See "Track pieces".
 - Five drivers in `WHO` (the fifth, Bram the yak, is locked at first) and four kart designs in `LOOKS`.
 - Everything must be original. No Nintendo characters, names, items, tracks or artwork.
 
@@ -23,7 +24,19 @@
 - The finishing order is saved the moment the player crosses the line, so closing the game can't lose a race. Closing in the middle of a race means doing that race again.
 - Winning on Easy, Medium or Hard unlocks one design each (Deckchair, Shark, Comet). Hard also unlocks Bram. Designs change looks only, never speed.
 - Rivals always come from the first four drivers, so single races stay as they were. If the player drives Bram, one of the four sits out.
-- Saved on the phone as `dwc_cup` (cup in progress), `dwc_won` (levels won), `dwc_best2_mirror` and `dwc_best_peak_mirror`. Never rename or reuse the older ones: `dwc_pref`, `dwc_best2`, `dwc_best_peak`. That would wipe the owner's settings and best laps.
+- Saved on the phone as `dwc_cup` (cup in progress) and `dwc_won` (levels won). Best laps are in `dwc_best3` and `dwc_best_peak2` (each with `_mirror`) since version 13, because the tracks changed. Never rename, reuse or delete `dwc_pref`, or the best laps from before that: `dwc_best2`, `dwc_best_peak`, `dwc_best2_mirror`, `dwc_best_peak_mirror`. Best times still shows the old ones as "Your best before the new sections".
+
+## Track pieces
+Built to be used again on new tracks: add an entry to the track's `PIECES` and everything else follows (rivals, items, friends, mirrored tracks, shadows). Places are steps round the lap (about 1.475 m each).
+- **How it works:** karts always drive on a flat, unrolled road. `form()` works out how wide that road is at every step (`LAY`), and `road(s, l)` answers for any spot. Steering and drifting never know what the road looks like, so they feel the same everywhere. Never put tilt into the driving.
+- **Obstacles, `TRAPS`:** `swing` (crane load), `cross` (snowplow), `roll` (snowballs), `wash` (waves on the road). They depend only on the race clock, so every phone sees them in the same place. Touching one is like being hit by an item, and a life ring blocks it. Waves only slow you (`TUNE.wet`).
+- There must always be a way past at least 4 m wide, and obstacles must be much bigger than any item, and striped or lit.
+- **Glides, `SAILS`:** a smooth path through the air, fixed by place and not by speed, so landings are always soft. Nobody goes slower than `TUNE.sail`. Leave plain road after the landing. Sunscreen can't be dropped in the air.
+- **Walls, `WALLS`:** the driving stays flat and only the picture folds up (`foldAt`, `foldP`, `leanAt`), camera included. Anything new that sits on the road must be placed with `foldP` or it floats. The tilt takes 27 or 28 steps. Quicker makes the camera feel jerky.
+- **Split roads, `FORKS`:** an island with a narrow quick side (gold sign with a bolt) and a wide safe side (blue sign). The island starts as a long thin point and pushes karts off it gradually (`iG`), so nobody is stopped dead. The quick side is worth about half a second a lap.
+- Rivals look ahead for obstacles (`dodge`) and choose a side of a split road (`forkLine`, with `risk` in `DIFF`).
+- Where they are. Beach: crane at 99, waves at 120 and 138, wall along the ship 240 to 316, glide over the lagoon 398 to 442, split round the sandcastle 466 to 532. Mountain: snowplow at 69, snowballs 222 back to 154, ice cave wall 260 to 328, glide 352 to 440, split round the village tree 452 to 513.
+- Three snowballs close together, or a quick crane, hit people constantly. Test an obstacle with an average driver as well as a good one, and start its rhythm at a random moment each race, or the results mislead.
 
 ## Race feel
 - Start boost (`TUNE.start`): the first Drift press in the countdown decides. From 0.55 s before Go to 0.12 s after is a quick start, worth about 0.3 s. Earlier is a slow start, which costs about 0.5 s. Holding Drift through Go never hops or drifts.
@@ -36,8 +49,8 @@
 
 ## Looks
 - Looks never change how anything drives. Scenery uses its own random numbers (`sr`, `sn`). Nothing new that only draws may call `Math.random`, or races come out differently.
-- Beach: midday, warm sun. Round the lap: pier with a big wheel, lighthouse, surf village, shipwreck, lagoon with a bridge, sea arch, sandcastle. Built in `beach()` and `landmarks()`.
-- Mountain: sunset. Round the lap: village and clock tower, frozen waterfall, ice cave, ice arches, ski lift, giant snowman, Cocoa Lodge. Built in `mountain()` and `peakMarks()`.
+- Beach: midday, warm sun. Round the lap: pier with a big wheel, lighthouse, surf village, shipwreck, lagoon with a bridge, sea arch, sandcastle. Built in `beach()` and `landmarks()`. The harbour crane, the ship you drive along and the sandcastle island are part of the track pieces.
+- Mountain: sunset. Round the lap: village and clock tower, frozen waterfall, ice cave, ice arches, ski lift, giant snowman, Cocoa Lodge. Built in `mountain()` and `peakMarks()`. The glide passes a second frozen waterfall and lands in a second village, with a lit tree on the split road's island.
 - Scenery shadows are drawn once into a picture of the ground when a track first loads (`bake`), then only looked up (`lit`). Anything new that should cast a shadow needs `cast` when it is added (`scatter`, `batch`). If a phone drops that picture in the background, it is drawn again.
 - Kart shadows are the karts' real shapes, drawn from the sun into a small picture every frame (`shadows`). They slide away from the kart in a jump.
 - Each kart is one jointed model (`JOINTS`, `rig`). `act` makes the driver lean into drifts, look at anyone close by, hold on over jumps and celebrate. `pastime` does the menu and podium. Keep drivers leaning into the drift, not out of it.
@@ -47,7 +60,7 @@
 - Shared scenery material `dMat`: every copy needs a colour, or the 3D library crashes. `scatter` sees to that.
 - Graphics setting (`gfx` in `dwc_pref`): 1 High until the phone struggles, 0 Low, 2 High because the player chose it. Low hides everything in `TRK.hi`, drops blowing sand and snow, moving clouds and water sparkle, and draws less sharply.
 - A slow phone first gets a slightly less sharp picture, then Low (`smooth`). Each step is kept only if it helps, so an iPhone in Low Power Mode, which is held at 30 pictures a second, goes back to High.
-- Drawing per frame, thousands of triangles and separate draws, average of six spots. Version 11: beach 263 and 53 to 56, mountain 231 and 52. Version 12: beach upright 197 and 50, sideways 227 and 59; mountain upright 195 and 61, sideways 228 and 71. The busiest spot is 304 and 90. Count the shadow drawing too when measuring again.
+- Drawing per frame, thousands of triangles and separate draws, average of six spots. Version 11: beach 263 and 53 to 56, mountain 231 and 52. Version 12: beach upright 197 and 50, sideways 227 and 59; mountain upright 195 and 61, sideways 228 and 71. The busiest spot is 304 and 90. Version 13: beach upright 198 and 56, sideways 214 and 64; mountain upright 195 and 66, sideways 233 and 78. The busiest is 313 and 100. Count the shadow drawing too when measuring again.
 - Keep the road, corner boards, rivals and items brighter or stronger in colour than what is behind them, also in shade.
 
 ## Items
@@ -72,10 +85,12 @@
 - On Medium and Hard, who is quickest changes every race, and rivals leave the player room when passing, going by where the player is heading. Closer racing means more contact, so check that shoves stay at about 1 to 1.5 a race.
 - `beach` in `DIFF` gives Medium and Hard rivals slightly more pace there, because slipstreams help the player more on the beach.
 - Version 11, over 200 races a level with a good drifter: won 47% on Medium and 24% on Hard, with about 1.3 hits and waves a race.
+- `peak` in `DIFF` is the same setting for the mountain. It makes Medium and Hard rivals slightly slower there, because obstacles and the glide cost the player more than them. Easy is 1 on both tracks.
+- Version 13, 100 to 200 races each with a good drifter: Medium 48% on the beach and 46% on the mountain, Hard 27% and 22%. Hits and waves about 1 a race on the beach and 2 on the mountain. Mirrored is about the same.
 - Test difficulty with at least 80 races a level. With 20, the win rate can swing by 10 to 15 points on luck alone.
 
 ## Shared best times
-- Best laps go to a free Google Firebase list, one row per phone per list. There are 12 lists: 2 tracks, normal and mirrored, at 3 race speeds. Race speed needs its own lists because it changes lap times.
+- Best laps go to a free Google Firebase list, one row per phone per list. There are 12 lists: 2 tracks, normal and mirrored, at 3 race speeds. Their names start `beach2` and `peak2` since version 13 (`list` in `TRACKS`), because the tracks changed. Race speed needs its own lists because it changes lap times.
 - `ONLINE` near the top of that part of `index.html` holds the project name and web key. They are not secret. While they are empty, sharing is off and the card shows this phone's times only.
 - `shared-times-rules.txt` is what keeps the lists fair: each phone can only change its own row, times can't get slower, and laps quicker than possible are refused. A change to it does nothing until the owner pastes it into Firebase (Firestore, Rules, Publish).
 - If a change makes karts or boosts quicker, or a track shorter, lower the fastest possible laps in both places: `FLOOR` in the game and `fastest()` in the rules.
@@ -96,8 +111,9 @@
 - The person who has the lowest place in the room is the host: they pick the track and start. If they leave, the next one takes over by itself.
 - Two people can't have the same driver, because there is one model per driver.
 - If someone drops out, their kart goes, and it comes back if they reconnect. If a phone goes quiet, its kart blinks and can't be bumped. 45 seconds after the first finish, time is called (`LIMIT`).
-- If a change means phones with the old game can't race phones with the new one, raise `VERSION`. It is 2 since the life ring and wave. That needed no change to `friends-rules.txt`.
+- If a change means phones with the old game can't race phones with the new one, raise `VERSION`. It is 3 since the track pieces. That needed no change to `friends-rules.txt`.
 - When a wave catches someone or a life ring blocks something, that person's phone decides and tells the others, the same as for hits.
+- Friends' karts are kept inside the road's limits too (`remote`), so they are never drawn inside an island.
 - Test with the Firebase emulator (auth and database) and several browser pages in real time, with a made-up delay of about 80 to 140 ms each way. Expect friends' karts to be typically under 1 m out. The fake delay must keep messages in order.
 - Also check: leaving, the host leaving, a dropout and return, joining late, a full room, a wrong code, and no internet.
 
@@ -112,17 +128,21 @@
 - Speed is the same uphill and downhill, so the driving feel matches the beach.
 - Mirrored tracks are the same scenery flipped over, not a second copy, so they cost no extra loading. Any new sign with writing on it must be added to `TRK.signs`, or it reads backwards when mirrored. Painted shapes on the road have no writing for the same reason.
 - The menu is almost full at 390 x 680. Held sideways, the kart designs sit under the kart instead of in the white panel. Anything new on the menu needs something else to give way.
+- A `//` note put in the middle of a long line switches off everything after it, without any error. It has cost real features three times (drifts following the bend, the speed zoom, friends' karts). Put notes on their own line, or at the very end of one.
+- After any change near the driving code, drive a kart with the same steering in the old and new version on plain road and compare. Win rates alone did not show that drifting had changed.
 - When comparing two versions of the game, load both tracks first, then set the same random numbers from the very first race. (Up to version 11, building a track used up random numbers.) The count of dropped sunscreens carries over from one race to the next and changes how rivals dodge.
 
 ## Before finishing any change
 - Load the game at 390 x 680 and 844 x 390 and check for errors and overlapping buttons.
 - Check that a drift holds its side with the thumb pushed fully each way.
+- If the change touches a track piece: check it mirrored too, and that no kart or camera makes a sudden jump there.
 - Run a full race on Medium, on both tracks.
 - If the change touches the cup, the menu or saving: play a full cup, close and reopen halfway, and check a tie and each unlock.
 - If a change isn't meant to affect the beach, check that a beach race with the same steering still comes out exactly the same.
 
 ## Next steps, in order
 1. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
-2. See how version 12 runs on the owner's iPhone, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
+2. See how version 13 runs on the owner's iPhone, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
+3. New tracks, built from the track pieces
 
 Maybe later: a night city track

@@ -31,8 +31,8 @@ Drive through a striped ball to get one.
 
 ## Tracks
 
-- **Driftwood Beach**: flat, sunny and quick, past a pier, a lighthouse, a surf village and a shipwreck.
-- **Snowdrift Peak**: a longer mountain lap with hills, long drifting corners and two jumps, one over a frozen stream. It runs through a lit-up village and an ice cave at sunset.
+- **Driftwood Beach**: flat, sunny and quick. Dodge the pier's swinging crane and the waves, drive along the side of a shipwreck, glide over the lagoon, and pick a side of the sandcastle.
+- **Snowdrift Peak**: a longer mountain lap at sunset, with hills, long drifting corners and a jump over a frozen stream. Watch for the snowplow and giant snowballs, drive up the wall of the ice cave, and glide from the top down to the village.
 
 Pick one at the top of the main menu. Best laps are kept separately for each track.
 
@@ -64,3 +64,4 @@ Designs only change how a kart looks.
 10. Live races with friends (needs the same Firebase project)
 11. Start boost, slipstream, two new items, snowy items on the mountain, better effects, music and sound
 12. New look: landmarks round both laps, moving water, sunset on the mountain, real shadows, more detailed karts and drivers, and a High or Low graphics setting
+13. Moving obstacles, glides, wall driving and split roads on both tracks, with new best laps (the old ones are kept)
