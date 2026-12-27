@@ -15,6 +15,20 @@ Open `index.html` in a browser. It needs an internet connection to load its 3D l
 
 While drifting, steer into the turn to tighten it or away to widen it. Tap Drift again, or let go if you were holding it, to boost.
 
+Tap Drift just before Go for a quick start. Follow close behind a kart for a second to pick up a slipstream.
+
+## Items
+
+Drive through a striped ball to get one.
+
+| Beach | Mountain | What it does |
+|---|---|---|
+| Soda rocket | Hot cocoa | A burst of speed |
+| Coconut | Snowball | Rolls at the kart ahead and spins it |
+| Sunscreen | Ice patch | Drops behind you and spins whoever hits it |
+| Life ring | Snow tube | Blocks one hit |
+| Wave | Avalanche | Rolls ahead and pushes karts wide |
+
 ## Tracks
 
 - **Driftwood Beach**: flat, sunny and quick.
@@ -46,3 +60,4 @@ Designs only change how a kart looks.
 8. Harder rivals on Medium and Hard
 9. Shared best times (needs a free Firebase project to switch on)
 10. Live races with friends (needs the same Firebase project)
+11. Start boost, slipstream, two new items, snowy items on the mountain, better effects, music and sound

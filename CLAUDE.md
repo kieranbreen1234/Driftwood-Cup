@@ -25,11 +25,37 @@
 - Rivals always come from the first four drivers, so single races stay as they were. If the player drives Bram, one of the four sits out.
 - Saved on the phone as `dwc_cup` (cup in progress), `dwc_won` (levels won), `dwc_best2_mirror` and `dwc_best_peak_mirror`. Never rename or reuse the older ones: `dwc_pref`, `dwc_best2`, `dwc_best_peak`. That would wipe the owner's settings and best laps.
 
+## Race feel
+- Start boost (`TUNE.start`): the first Drift press in the countdown decides. From 0.55 s before Go to 0.12 s after is a quick start, worth about 0.3 s. Earlier is a slow start, which costs about 0.5 s. Holding Drift through Go never hops or drifts.
+- Slipstream (`TUNE.slip`, `tow`): 1 second close behind a kart gives 7% more speed until 0.9 s after pulling out. It doesn't add to a boost. Worth about 0.5 to 1 s a race. White wind lines show it.
+- Both must stay small. Drifting is worth about 8 s a race.
+- The three boosts must look and sound different: blue puff, orange flames, pink roar with a glow round the screen edge.
+- Sparks, smoke, flames, stars and lines are one set of flat pictures drawn together (`puff`, kinds `SPARK` to `STAR`). Add new effects there, so they cost no extra drawing.
+- Bumps, hits and landings wobble the picture of the kart only (`k.j`), never its steering, path or the camera. The old random camera shake is gone. Don't bring it back.
+- Nothing here changes steering, drifting or how fast a drift charges. To check: drive alone with the same steering in the old and new version, and every number must match.
+
+## Items
+- Five, in `ITEM`: soda, coconut, sunscreen, life ring, wave. `snow` in each is its name and picture on Snowdrift Peak (hot cocoa, snowball, ice patch, snow tube, avalanche). They work exactly the same on both tracks.
+- Life ring: blocks one coconut, sunscreen or wave, and lasts 16 s if nothing hits it (`RINGT`).
+- Wave: rolls ahead for 2.7 s and pushes karts 2 to 3 m wide. It never spins anyone or ends a drift, and two can't stack.
+- Chances are in `pick()`: the leader gets things to protect a lead, the last kart gets things to catch up with. Adding an item makes coconuts rarer, so check the hits and win rates again.
+- Making an item look bigger must not change how close it has to be to hit.
+
+## Sound
+- All sound is made by the game itself, with no files. Effects are in `SFX`. Music and sound have separate switches (`mus` and `snd` in `dwc_pref`). If `mus` was never set, it copies `snd`.
+- The two tunes are written as notes in `SONGS` and are original. Keep any new one original too. Each is mixed during the countdown (`cook`), two bars at a time to keep it quick, then looped. The final lap plays 12% faster with extra drums.
+- iPhones only allow sound after a touch, and the silent switch can mute it.
+
+## On-screen messages
+- Upright, messages sit just below the small map (`--mt` in the styles). Sideways, they sit between the lap counter and the map. Long ones shrink to fit (`fit`). Check new wording at 320, 375 and 390 wide, and 667 and 844 sideways.
+
 ## Rivals
-- Easy is the original set-up and must stay exactly as it is. Medium and Hard were made harder in version 8.
+- Easy is the original set-up and must stay exactly as it is. Easy rivals don't use start boosts or slipstreams, but they do get the new items. Medium and Hard were made harder in version 8.
 - Aim for: a good drifter wins about half of Medium races and about 1 in 4 on Hard. Someone who never drifts comes 3rd or 4th on Medium.
 - They are harder because they drive better (tighter lines, stronger drift boosts, speed pads, items saved for the right moment), not because they cheat. Their top speed is capped at `cap`, and hits on the player should stay at about 1 to 2 a race.
 - On Medium and Hard, who is quickest changes every race, and rivals leave the player room when passing, going by where the player is heading. Closer racing means more contact, so check that shoves stay at about 1 to 1.5 a race.
+- `beach` in `DIFF` gives Medium and Hard rivals slightly more pace there, because slipstreams help the player more on the beach.
+- Version 11, over 200 races a level with a good drifter: won 47% on Medium and 24% on Hard, with about 1.3 hits and waves a race.
 - Test difficulty with at least 80 races a level. With 20, the win rate can swing by 10 to 15 points on luck alone.
 
 ## Shared best times
@@ -54,7 +80,8 @@
 - The person who has the lowest place in the room is the host: they pick the track and start. If they leave, the next one takes over by itself.
 - Two people can't have the same driver, because there is one model per driver.
 - If someone drops out, their kart goes, and it comes back if they reconnect. If a phone goes quiet, its kart blinks and can't be bumped. 45 seconds after the first finish, time is called (`LIMIT`).
-- If a change means phones with the old game can't race phones with the new one, raise `VERSION`.
+- If a change means phones with the old game can't race phones with the new one, raise `VERSION`. It is 2 since the life ring and wave. That needed no change to `friends-rules.txt`.
+- When a wave catches someone or a life ring blocks something, that person's phone decides and tells the others, the same as for hits.
 - Test with the Firebase emulator (auth and database) and several browser pages in real time, with a made-up delay of about 80 to 140 ms each way. Expect friends' karts to be typically under 1 m out. The fake delay must keep messages in order.
 - Also check: leaving, the host leaving, a dropout and return, joining late, a full room, a wrong code, and no internet.
 
@@ -79,7 +106,7 @@
 - If a change isn't meant to affect the beach, check that a beach race with the same steering still comes out exactly the same.
 
 ## Next steps, in order
-1. Music, better sounds, start boost, slipstream
-2. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
+1. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
+2. Scenery: the owner has called this a separate job, so wait for their brief
 
 Maybe later: a night city track
