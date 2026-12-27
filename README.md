@@ -21,26 +21,28 @@ Tap Drift just before Go for a quick start. Follow close behind a kart for a sec
 
 Drive through a striped ball to get one.
 
-| Beach | Mountain | What it does |
-|---|---|---|
-| Soda rocket | Hot cocoa | A burst of speed |
-| Coconut | Snowball | Rolls at the kart ahead and spins it |
-| Sunscreen | Ice patch | Drops behind you and spins whoever hits it |
-| Life ring | Snow tube | Blocks one hit |
-| Wave | Avalanche | Rolls ahead and pushes karts wide |
+| Beach | Mountain | City | What it does |
+|---|---|---|---|
+| Soda rocket | Hot cocoa | Sky rocket | A burst of speed |
+| Coconut | Snowball | Dumpling | Rolls at the kart ahead and spins it |
+| Sunscreen | Ice patch | Slippery fish | Drops behind you and spins whoever hits it |
+| Life ring | Snow tube | Glow ring | Blocks one hit |
+| Wave | Avalanche | Firecrackers | Rolls ahead and pushes karts wide |
 
 ## Tracks
 
 - **Driftwood Beach**: flat, sunny and quick. Dodge the pier's swinging crane and the waves, drive along the side of a shipwreck, glide over the lagoon, and pick a side of the sandcastle.
 - **Snowdrift Peak**: a longer mountain lap at sunset, with hills, long drifting corners and a jump over a frozen stream. Watch for the snowplow and giant snowballs, drive up the wall of the ice cave, and glide from the top down to the village.
 
-Pick one at the top of the main menu. Best laps are kept separately for each track.
+- **Lantern City**: a harbour city at night, with sharp street corners and wet roads that reflect the lights. Race through the lantern market, watch for the trams, drive round the outside of the tower, and glide over the rooftops down to the harbour.
+
+Swipe the pictures on the main menu to pick one. The small button on a picture flips the track. Best laps are kept separately for each track.
 
 Graphics can be set to High or Low in Settings. The game switches to Low by itself if a phone can't keep up.
 
 ## Cup
 
-Four races in a row: both tracks, then mirrored versions of both. You get 10, 7, 5 or 3 points for 1st to 4th, and so do your three rivals. Most points wins, and a tie goes to whoever did better in the last race. The cup is saved after every race.
+Four races in a row: Driftwood Beach and Snowdrift Peak, then mirrored versions of both. You get 10, 7, 5 or 3 points for 1st to 4th, and so do your three rivals. Most points wins, and a tie goes to whoever did better in the last race. The cup is saved after every race.
 
 | Win a cup on | Unlocks |
 |---|---|
@@ -65,3 +67,4 @@ Designs only change how a kart looks.
 11. Start boost, slipstream, two new items, snowy items on the mountain, better effects, music and sound
 12. New look: landmarks round both laps, moving water, sunset on the mountain, real shadows, more detailed karts and drivers, and a High or Low graphics setting
 13. Moving obstacles, glides, wall driving and split roads on both tracks, with new best laps (the old ones are kept)
+14. Third track, Lantern City, and a simpler menu with track pictures to swipe
