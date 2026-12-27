@@ -31,7 +31,7 @@ Drive through a striped ball to get one.
 
 ## Tracks
 
-- **Driftwood Beach**: flat, sunny and quick. Dodge the pier's swinging crane and the waves, drive along the side of a shipwreck, glide over the lagoon, and pick a side of the sandcastle.
+- **Driftwood Beach**: fast and open, with wide sweeping corners over two islands. Cross the wooden bridge to Cockle Island, dodge the harbor crane and the waves, come back over the suspension bridge, drive along the side of a shipwreck, glide over the lagoon, and pick a side of the sandcastle.
 - **Snowdrift Peak**: a longer mountain lap at sunset, with hills, long drifting corners and a jump over a frozen stream. Watch for the snowplow and giant snowballs, drive up the wall of the ice cave, and glide from the top down to the village.
 - **Lantern City**: a harbor city at night, with sharp street corners and wet roads that reflect the lights. Race through the lantern market, watch for the trams, drive round the outside of the tower, and glide over the rooftops down to the harbor.
 - **Mossfall Temple**: jungle ruins with long drifting corners beside a river. Jump a broken bridge, time the stone doors in the frog gate, drive along the temple wall and burst out through a waterfall, glide across the canyon, then get past the swinging logs.
