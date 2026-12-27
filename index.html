@@ -223,12 +223,12 @@ const WHO=[
 // rival levels. Easy is the original set-up: leave it alone
 // p: speed. gap: how the three compare, mix: who is quickest changes every race. up, dn: catching up when behind you, easing off when ahead. far: extra easing off once they are out of sight. cap: the fastest they may ever go, compared with your own top speed
 // line: how tightly they cut bends and how far across they go. bend: speed lost in bends. boost: seconds drifted, then seconds of boost earned. pow: boost strength (yours is 1.3). pads: how far they'll move over for a speed pad
-// slip: extra speed from a slipstream (yours is .07). go: how often they get a start boost. beach: a little extra pace there, where your slipstream helps you more
+// slip: extra speed from a slipstream (yours is .07). go: how often they get a start boost. beach, peak: how much of that pace they have on each track. A little extra on the beach, where your slipstream helps you more, and a little less on the mountain, where its obstacles and narrow parts cost you more than them
 // cool: least seconds between coconuts or waves aimed at you. dodge, get: how often they dodge sunscreen and pick up items. smart: they save items for the right moment
 const DIFF=[
- {n:'Easy',p:.94,gap:[1,.985,.965],mix:false,up:.07,dn:.09,far:0,cap:9,line:[115,5],bend:3.4,boost:[[.9,.7],[1.8,.7]],pow:1.12,pads:0,risk:.25,cool:15,dodge:.3,get:.35,smart:false,slip:0,go:0,beach:1},
- {n:'Medium',p:1.11,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,risk:.5,cool:10,dodge:.65,get:.55,smart:true,slip:.05,go:.35,beach:1.025},
- {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:1.02}];
+ {n:'Easy',p:.94,gap:[1,.985,.965],mix:false,up:.07,dn:.09,far:0,cap:9,line:[115,5],bend:3.4,boost:[[.9,.7],[1.8,.7]],pow:1.12,pads:0,risk:.25,cool:15,dodge:.3,get:.35,smart:false,slip:0,go:0,beach:1,peak:1},
+ {n:'Medium',p:1.11,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,risk:.5,cool:10,dodge:.65,get:.55,smart:true,slip:.05,go:.35,beach:1.02,peak:.975},
+ {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:1.02,peak:.97}];
 // snow: how the same item looks and what it's called on Snowdrift Peak. It works the same way
 const RINGPIC=c=>`<circle cx="32" cy="32" r="19" fill="none" stroke="${c}" stroke-width="16"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="14.920 14.920"/><g fill="none" stroke="#07363d" stroke-width="2.500"><circle cx="32" cy="32" r="27.500"/><circle cx="32" cy="32" r="10.500"/></g>`;
 const ITEM={
@@ -695,7 +695,7 @@ function peakPlan(){const t=fromCorners(PEAK),Y=t.Y,n=t.N,ds=t.DS;
   SAILS:[{s:352,run:18,up:3.2,e:440,way:431,drop:11}],
   WALLS:[{s:260,e:328,run:27,up:70,side:-1}],
   FORKS:[{s:452,e:513,quick:1,mid:3.85,half:4.05,out:13.1,safe:9.6}],
-  TRAPS:[{k:'cross',s:69,out:21,every:10,go:4.2,ph:.05},{k:'roll',s:222,e:154,side:-22,L:[-5.5,5.8,-5.1],every:13}]}})}
+  TRAPS:[{k:'cross',s:69,out:21,every:10,go:4.2,ph:.05},{k:'roll',s:222,e:154,side:-22,L:[-5.7,5.8],every:11}]}})}
 // a rope or net along one side (d: -1 left, 1 right) just outside where karts can go. lo and hi: its height, and dip: how much it hangs between posts, which stand every 4 steps
 function fence(d,lo,hi,rep,dip=[0,0,0,0]){const v=[],u=[],n=[],ix=[],gate=(PIECES.TRAPS||[]).find(q=>q.k==='cross'),A=d<0?LAY.wL:LAY.wR,w=s=>lay1(A,s)+d*1.1;for(let i=0;i<=N;i++){const l=w(i),p=at(i,l),g=soil(i);for(const y of[lo,hi]){v.push(p.x,g+y-dip[i%4],p.z);n.push(0,1,0);u.push(i*DS*rep,y===lo?0:1)}const no=j=>noGround(j)||inWall(j)||gate&&Math.abs(j-gate.s)<2.1;if(i&&!no(i)&&!no(i-1)){const j=i*2;ix.push(j-2,j-1,j,j-1,j+1,j)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);return g}
@@ -897,7 +897,7 @@ const TRACKS=[
     SAILS:[{s:398,run:16,up:2.6,e:442,way:433}],
     WALLS:[{s:240,e:316,run:28,up:60,side:1}],
     FORKS:[{s:466,e:532,quick:-1,mid:3.85,half:4.05,out:13.1,safe:9.6}],
-    TRAPS:[{k:'swing',s:99,l:0,reach:5.6,tall:15,every:4.6},{k:'wash',s:120,to:-1,sea:20,w:13,every:5.4},{k:'wash',s:138,to:-3.5,sea:20,w:13,every:5.4,ph:.5,quiet:true}]}}}},
+    TRAPS:[{k:'swing',s:99,l:1.2,reach:6.2,tall:15,every:6},{k:'wash',s:120,to:-1,sea:20,w:13,every:5.4},{k:'wash',s:138,to:-3.5,sea:20,w:13,every:5.4,ph:.5,quiet:true}]}}}},
  {n:'Snowdrift Peak',id:'peak',list:'peak2',icon:'<path fill="#7db4ee" d="M0 0h32v32H0z"/><path fill="#8995b3" d="M-2 30 13 6l15 24z"/><path fill="#fff" d="m13 6 6 9.500-3-1.500-3 3-3-3-3 1.500z"/><path fill="#f3f8ff" d="M0 25q10-5 18-1t14-1v9H0z"/>',key:'best_peak2',dust:0xffffff,haze:0xcbb9e0,fog:[150,760],dark:0xbbbfe9,rut:0x8b9fcb,shine:[0xe6cdf2,0x8f8ac0],area:[9,0,440],soft:1.8,hemi:[0xd6dcff,0xb9a4d4,.74],sun:[0xffc191,.66,95,56,-30],map:[10,0,.53],build:mountain,plan:peakPlan}];
 // flip: race it mirrored. The scenery is the same, turned over like a reflection, with the writing turned back so it still reads properly
 const trackName=(i,flip)=>TRACKS[i].n+(flip?', mirrored':''),bestKey=()=>TRK.key+(FLIP?'_mirror':'');
@@ -1345,7 +1345,7 @@ function rival(k,dt){const c=cls(),D=level(),ah=at(k.total+14),now=at(k.total),g
   if(d>-4&&d<16&&(Math.abs(s)<3.3||Math.abs(e)<3.3||s*e<0)&&!(d>4&&me.v>k.v+1.5)){let q=s>=0?1:-1;if(d>4&&Math.abs(to+q*3.4)>HW-1.2)q=-q;line=q>0?Math.max(line,me.lat+3.4,to+3.4):Math.min(line,me.lat-3.4,to-3.4)}} // leave you room when passing, going by where you will be in a moment
  line=dodge(k,forkLine(k,line,D.risk));
  {const g=road(k.total+k.v*.45/DS,k.lat);line=g.c+clamp(line-g.c,-g.w+1.4,g.w-1.4)}
- let tgt=TUNE.top*c*(k.pace||.95)*(k.you?1:SNOWY()?D.p:D.p*D.beach)*(1-clamp(bend-.017,0,.04)*D.bend)*(1+clamp(gap/70,-1,1)*(gap>0?D.up:D.dn)-clamp((-gap-80)/150,0,1)*D.far);
+ let tgt=TUNE.top*c*(k.pace||.95)*(k.you?1:D.p*(SNOWY()?D.peak:D.beach))*(1-clamp(bend-.017,0,.04)*D.bend)*(1+clamp(gap/70,-1,1)*(gap>0?D.up:D.dn)-clamp((-gap-80)/150,0,1)*D.far);
  const earned=()=>{let n=0;for(const b of D.boost)if(k.hold>b[0])n++;return n}; // boost level earned by this drift
  if(bend>(k.dir?.013:.02)&&!k.fly){k.hold+=dt;k.dir=Math.sign(now.k)}else{const n=earned();if(n){k.boost=Math.max(D.smart?k.boost:0,D.boost[n-1][1]);k.bc=LV[n-1]}k.hold=0;k.dir=0}
  k.lvl=k.dir?earned():0;if(k.boost>0){tgt*=k.soda?1.27:D.pow;k.boost-=dt}else{k.soda=false;if(k.slip>0)tgt*=1+(k.you?0:D.slip)}if(k.wash>0){tgt*=TUNE.wash.slow;{const g=road(k.total,k.lat);line=g.c+clamp(k.lat+k.wd*7-g.c,-g.w,g.w)}k.wash-=dt}k.go=Math.max(0,k.go-dt);if(k.hurt>0){k.dir=0;k.hold=0;k.lvl=0}
