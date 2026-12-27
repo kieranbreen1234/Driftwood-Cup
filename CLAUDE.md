@@ -175,8 +175,48 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - Something changes every 5 to 8 seconds: a corner, a new view or a choice. Keep it that way.
 - The owner plans a job that redesigns the obstacles and gives each map one big feature. Room is left for it: the middle of Cockle Island, the open slope beside the mountain's long run down, the square at the end of the city's avenue, and the ground between the river canyon and the temple.
 
+## Four worlds: the plan the owner approved
+Each map is its own world with its own way to race. Built one at a time: Driftwood Beach first, then stop so the owner can play it.
+
+**Tests every map must pass**
+- One sentence describes it, and that sentence fits no other map.
+- With the scenery taken away, it would still race differently from the others.
+- Its obstacles are characters or things that live there, not objects placed on a road.
+- It tells a story over three laps, so lap 3 looks and races differently from lap 1.
+- It has one moment worth telling a friend about.
+
+**Rules**
+- No feature or obstacle type appears on two maps. Speed pads, items and simple jumps are fine.
+- At least half of the features reward skill or offer a choice. Hits stay at 1 to 2 a race.
+- The theme carries through the road surface, start line, crowd, sounds, and a clear signal when the map changes.
+- A map changes when the first kart starts a new lap, at the same moment for everyone. It never closes a road on someone already using it: a road only closes once the last kart has left it.
+- Steering and drifting stay exactly as they are. Laps of 40 to 45 s, the same rival win rates, smooth cameras, and no more to draw than now. Everything works mirrored, in both cups and in friend races.
+
+**How you earn speed on each:** beach, catch a wave and stay on it. Mountain, pack down a line and stay in it. City, tuck in behind things that move. Temple, drift over the right stones.
+
+1. **Driftwood Beach.** The tide picks your road: over the bridges, across the sea floor, then home over the deck of a floating wreck.
+   - Lap 1, high tide: both bridges and round Cockle Island. Waves run along the beach, and riding one gives speed. Lap 2, the sea drains away: a different road under both bridges, through a coral garden (pick a gap) in the middle of Cockle Island, then a tight squeeze through the inside of the wreck. Lap 3, the sea comes back: water pours into the garden from the sides with new waves to ride, and the wreck floats up, so you race over its deck.
+   - Lives there: hermit crabs in buckets and teapots, crossing in lines. On lap 3 they run for high ground, which shows the dry line.
+   - Stays: both bridges, Cockle Island (its outer road is only driven on lap 1). Goes: crane, ship wall, glide, sandcastle split, the old waves that slowed you.
+   - Theme: boards, then rippled wet sand. A tide clock at the start line. The crowd follows the sea out with buckets. Harbor bell and draining water when it changes.
+2. **Snowdrift Peak.** The mountain remembers where you drove, so everyone builds the fast line together, until an avalanche wipes it away.
+   - Lap 1, fresh snow: the glide lands on an open slope three roads wide, slow everywhere. Follow a ski racer to use their track. Lap 2, packed tracks: karts, skiers and snowballs have all left tracks. Join the fast one or build your own. Lap 3, avalanche: outrun it, or let it carry you, fast but shoved around. Your own steering stays the same.
+   - Lives there: ski racers weaving through gates, and a yeti who throws giant snowballs at the noise with his eyes shut. He never wakes up, because waking a giant is the temple's story.
+   - Stays: the climb, the game's only glide, the ordinary ramp. Goes: snowplow, ice cave wall, village split.
+   - Theme: snow that shows every track. A ski timing hut at the start. Skiers with cowbells. An alpine horn, then a rumble.
+3. **Lantern City.** Race through the traffic of a festival parade: tuck in behind trams, weave past the floats, then drive through a whale.
+   - Lap 1, getting ready: dark lanterns, half-built floats, trams that run beside you to tuck in behind. Lap 2, the parade: floats roll down the avenue in threes. Weave between them or drive up over them. Kites dive low with an item on their tail, a risk worth taking. Lap 3, the whale: the glowing paper whale swims down with its mouth open. Everyone inside is pulled along, so they burst out side by side before the sharpest corners.
+   - Lives there: trams, floats, kites, the whale.
+   - Stays: the avenue and the game's only wall drive, now all the way down the tower. Goes: glide, moon turtle split, trams that cross the road.
+   - Theme: wet streets that fill with confetti. A paper gate that gets painted, then lit. Lantern carriers. Gong and fireworks.
+4. **Mossfall Temple.** Drift over the glowing stones to wake the temple, then race to the drumbeat of a giant frog.
+   - Lap 1, asleep: drift over a whole row of stones and it lights up and gives a push. There is a mossy hill in the middle. Lap 2, the drums start: stone frogs hop across the canyon on the beat, and lily pads bounce you forward. The hill opens an eye. Lap 3, the hill was a frog: it stands up and rolls out its tongue. Hit the middle and it flings you over the canyon, a short throw with no steering, so it isn't a second glide. Miss, and it swallows you for a second and spits you out. The old climb stays open beside it.
+   - Lives there: stone frogs and the giant frog.
+   - Stays: broken bridge, waterfall burst, the frog gate without its doors. Goes: temple wall, glide, logs, doors, great tree split. Linked drift corners replace the straight they leave.
+   - Theme: mossy stone with glowing cracks. Two frog statues whose eyes light up at the start. Tree frogs that join the drums. Drums.
+
 ## Next steps, in order
-1. The owner plays the longer maps (version 16) before anything else is built. Adjust from what they say
-2. New obstacles and one big feature for each map, from the owner's own brief
+1. Build Driftwood Beach from the plan above, then stop so the owner can play it. Adjust from what they say
+2. The other three maps, one at a time, in the same way
 3. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
 4. See how it runs on the owner's iPhone, the temple above all, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
