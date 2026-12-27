@@ -164,6 +164,16 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - If the change touches the cup, the menu or saving: play a full cup, close and reopen halfway, and check a tie and each unlock.
 - If a change isn't meant to affect the beach, check that a beach race with the same steering still comes out exactly the same.
 
+## Longer maps, planned but not built yet
+The owner asked for this before the next steps below: all four maps longer, so a good driver takes 40 to 45 s a lap on Standard. Layouts only, no new features. One map at a time, each saved separately. Take each part of this section out once its map is built.
+- Laps before, in Medium races on Standard, good and average driver: beach 23.9 and 25.3, mountain 33.5 and 34.9, city 30.5 and 32.3, temple 29.8 and 31.4.
+- Corners in the form `fromCorners` takes. Test copies with these roads gave good laps of 44.0, 41.4, 41.6 and about 43 s.
+- Beach (steps are the version 15 ones): keep the road from step 236 round past the start to step 48, and join the ends with `[[134,88,56,0],[186,36,66,0],[286,36,62,0],[336,92,52,0],[422,84,56,0],[428,-14,60,0],[364,-40,44,0],[358,-116,50,0],[282,-112,54,0],[246,-34,60,0],[150,-22,90,0],[38,-14,40,0],[53,-76,70,0]]`. The crane goes to the second island's harbour, the waves to its far shore.
+- Mountain: `[[60,118,0,0],[10,119,0,0],[-40,120,0,2],[-85,119,0,2.5],[-152,118,46,3.5],[-160,34,32,9],[-42,30,30,14],[-40,-32,30,17],[-212,-34,31,24],[-214,-98,31,28],[-118,-92,60,33],[-62,-128,56,38],[10,-130,0,38],[70,-128,0,29],[222,-126,72,24],[212,-20,76,14],[272,46,62,7],[232,118,38,1],[110,118,0,0]]`. The middle of the mountain is left open for the big feature.
+- City: `[[-40,0,0,0],[60,0,0,0],[125,0,24,.5],[125,-77,23,2.6],[190,-77,0,3],[336,-77,24,4],[336,-152,23,5],[262,-152,23,6],[262,-240,23,8],[178,-240,23,9],[178,-149,24,9],[118,-149,0,9.5],[33,-149,24,11],[33,-115,0,11],[33,-57,30,10.6],[-47,-57,24,11],[-47,-125,0,13],[-47,-175,0,15],[-47,-233,36,16.5],[-119,-233,36,18],[-119,-145,0,18],[-119,-136,0,10],[-119,-112,0,2.5],[-119,-76,0,0],[-119,0,24,0],[-70,0,0,0]]`. One tram moves to the avenue, which should be wider than the other streets.
+- Temple: `[[0,0,0,1.8],[129.6,0,50,2],[151.7,-69.9,50,2.1],[102.1,-104.7,0,2.4],[50.8,-140.5,46,4.4],[51.7,-189.5,46,6.8],[118,-233,0,13],[170,-267,48,11],[262,-214,56,4],[330,-290,50,2],[262,-340,46,2.5],[300,-428,46,6],[190,-436,58,12],[140,-362,55,18],[55,-349.8,60,20.5],[-7.3,-319.4,60,21.3],[-15.2,-206.4,280,16.1],[-58.9,-130.7,0,8.6],[-107.2,-47,47,3.9],[-80.1,0,47,2.3]]`. Keep the logs after the canyon glide. In the canyon they hit people 3 times a race.
+- Left free for one big feature each, in the job after this: the middle of the second island, the open slope beside the long run down, a square at the end of the avenue, and the ground between the canyon and the temple.
+
 ## Next steps, in order
 1. The owner plays Mossfall Temple and both cups (version 15) before anything else is built. Adjust from what they say
 2. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
