@@ -5,8 +5,8 @@ service cloud.firestore {
       // the quickest lap that could be real on each list, in thousandths of a second
       function fastest() {
         return {
-          'beach3_relaxed': 40800, 'beach3_standard': 34300, 'beach3_fast': 29000,
-          'beach3_mirror_relaxed': 40800, 'beach3_mirror_standard': 34300, 'beach3_mirror_fast': 29000,
+          'beach4_relaxed': 41400, 'beach4_standard': 34800, 'beach4_fast': 29300,
+          'beach4_mirror_relaxed': 41400, 'beach4_mirror_standard': 34800, 'beach4_mirror_fast': 29300,
           'peak3_relaxed': 37800, 'peak3_standard': 31700, 'peak3_fast': 26900,
           'peak3_mirror_relaxed': 37800, 'peak3_mirror_standard': 31700, 'peak3_mirror_fast': 26900,
           'lantern2_relaxed': 39800, 'lantern2_standard': 33400, 'lantern2_fast': 28400,
