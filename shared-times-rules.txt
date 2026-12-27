@@ -5,10 +5,10 @@ service cloud.firestore {
       // the quickest lap that could be real on each list, in thousandths of a second
       function fastest() {
         return {
-          'beach_relaxed': 22500, 'beach_standard': 19000, 'beach_fast': 16000,
-          'beach_mirror_relaxed': 22500, 'beach_mirror_standard': 19000, 'beach_mirror_fast': 16000,
-          'peak_relaxed': 30000, 'peak_standard': 25000, 'peak_fast': 21500,
-          'peak_mirror_relaxed': 30000, 'peak_mirror_standard': 25000, 'peak_mirror_fast': 21500
+          'beach2_relaxed': 22200, 'beach2_standard': 18600, 'beach2_fast': 15700,
+          'beach2_mirror_relaxed': 22200, 'beach2_mirror_standard': 18600, 'beach2_mirror_fast': 15700,
+          'peak2_relaxed': 29800, 'peak2_standard': 24800, 'peak2_fast': 21000,
+          'peak2_mirror_relaxed': 29800, 'peak2_mirror_standard': 24800, 'peak2_mirror_fast': 21000
         };
       }
       // each phone can only touch its own time
