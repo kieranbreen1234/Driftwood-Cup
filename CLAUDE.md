@@ -32,6 +32,17 @@
 - On Medium and Hard, who is quickest changes every race, and rivals leave the player room when passing, going by where the player is heading. Closer racing means more contact, so check that shoves stay at about 1 to 1.5 a race.
 - Test difficulty with at least 80 races a level. With 20, the win rate can swing by 10 to 15 points on luck alone.
 
+## Shared best times
+- Best laps go to a free Google Firebase list, one row per phone per list. There are 12 lists: 2 tracks, normal and mirrored, at 3 race speeds. Race speed needs its own lists because it changes lap times.
+- `ONLINE` near the top of that part of `index.html` holds the project name and web key. They are not secret. While they are empty, sharing is off and the card shows this phone's times only.
+- `shared-times-rules.txt` is what keeps the lists fair: each phone can only change its own row, times can't get slower, and laps quicker than possible are refused. A change to it does nothing until the owner pastes it into Firebase (Firestore, Rules, Publish).
+- If a change makes karts or boosts quicker, or a track shorter, lower the fastest possible laps in both places: `FLOOR` in the game and `fastest()` in the rules.
+- A new track or race speed needs new list names in `fastest()` too.
+- Nothing is sent until the player picks a nickname. A lap where the race speed changed part-way doesn't count. With no internet, laps wait in `dwc_send` and go later.
+- Always put nicknames on the page as plain text, never as HTML, because other people type them.
+- Saved on the phone as `dwc_times`, `dwc_send`, `dwc_nick`, `dwc_phone` (this phone's anonymous pass) and `dwc_looked`. Losing `dwc_phone` means the player can't update their old row.
+- Test against the Firebase emulator (`firebase-tools`, needs Java 25), never by sending made-up laps to the real lists.
+
 ## Things already learned
 - A pad that follows or re-centers on the thumb made players steer the wrong way. Don't bring it back.
 - The game runs in fixed 1/120 second steps, and the picture blends between them. Keep it that way.
@@ -54,6 +65,6 @@
 
 ## Next steps, in order
 1. Music, better sounds, start boost, slipstream
-2. Shared best times, then live multiplayer last
+2. Switch on shared best times (built, waiting for the owner's Firebase project), then live multiplayer last
 
 Maybe later: a night city track

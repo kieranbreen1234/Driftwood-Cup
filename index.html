@@ -66,7 +66,7 @@ h1{font-size:clamp(40px,8vw,84px);width:52%}
     <div id="look" role="group" aria-label="Choose a kart design"></div>
     <div id="bio"></div>
     <div class="go"><div class="row"><button class="big" id="race" disabled>Loading…</button><button class="big" id="cup" disabled>Cup</button></div>
-    <div class="row tri"><button class="alt" id="prac" disabled>Practice</button><button class="alt" id="dif"></button><button class="alt" id="setb">Settings</button></div></div>
+    <div class="row tri"><button class="alt" id="prac" disabled>Practice</button><button class="alt" id="dif"></button><button class="alt" id="tbtn">Best times</button><button class="alt" id="setb">Settings</button></div></div>
     <p id="how"></p>
   </div></div>
 </section>
@@ -113,17 +113,19 @@ h1{font-size:clamp(40px,8vw,84px);width:52%}
 #brake.on{background:var(--sun)}
 .veil{position:fixed;inset:0;background:#07363dcc;display:grid;place-items:center;padding:14px;overflow:auto;touch-action:pan-y}
 .card{background:#fff;border-radius:24px;padding:20px;width:min(440px,100%);display:grid;gap:14px}
-.card h2{font:400 34px/1 Shrikhand,Georgia,serif;margin:0}.btns{display:grid;gap:14px}
+#tview{display:grid;gap:10px}#times .btns{grid-template-columns:1.3fr 1fr;gap:8px}.card h2{font:400 34px/1 Shrikhand,Georgia,serif;margin:0}.btns{display:grid;gap:14px}
 .card label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:700}
 .card label span{font-variant-numeric:tabular-nums}
+input[type=text]{-webkit-user-select:text;user-select:text;touch-action:auto;font:800 20px/1 Figtree,system-ui,sans-serif;color:inherit;width:100%;min-height:52px;padding:0 14px;border:3px solid #b5d8d5;border-radius:14px;background:#fff}
+#times .card{gap:10px}#times .seg button{min-height:40px;font-size:14px;line-height:1.1}#tseg{grid-template-columns:1fr 1fr}#tpick{display:grid;gap:6px;align-content:start}#tlist li{padding:3px 10px;min-height:29px;align-items:center}#tlist li>:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tlist li small{color:#3d6469;font-weight:500;margin-left:7px}#tlist .me small{color:inherit}#tnote{font-size:14px;line-height:1.35}#tform{display:grid;gap:12px}#terr{color:#a82a1a;font-weight:800}#tstop[hidden]+#tlook,#tnick[hidden]+#tback{grid-column:1/-1}
 input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--coral);touch-action:pan-x}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sets{display:grid;gap:10px 18px}.seg button{font-size:15px;min-height:44px;border-radius:12px;background:#e2f4f2;font-weight:800}
 .seg [aria-pressed=true],.row [aria-pressed=true]{background:var(--ink);color:#fff}.seg button:disabled:not([aria-pressed=true]){opacity:.45}
-.row.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lab{margin:0 0 4px;font-weight:700}.tri .alt{padding:0 6px;font-size:15px;line-height:1.2}
+.row.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lab{margin:0 0 4px;font-weight:700}.tri .alt{padding:0 6px;font-size:15px;line-height:1.2}#menu .row.tri{grid-template-columns:repeat(4,minmax(0,1fr))}#menu .tri .alt{padding:0 3px}
 .rank{list-style:none;margin:0;padding:0}.rank li{display:grid;grid-template-columns:34px 1fr auto;padding:9px 10px;border-radius:10px;font-weight:700;font-variant-numeric:tabular-nums}
 .rank.pts li{grid-template-columns:34px 1fr 76px 52px}.rank.pts li>:nth-child(n+3){text-align:right}.rank .hd{padding-block:0 2px!important;font-size:13px;color:#3d6469}.rank .me{background:var(--sun)}#sum,.card p{margin:0}
 #legs{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-weight:700}#legs li{padding:5px 10px;border-radius:9px;background:#e2f4f2}#legs .on{background:var(--ink);color:#fff}#cupc .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
-@media (max-height:460px){.card{gap:8px;padding:14px 18px;width:min(620px,100%)}.card h2{font-size:26px}.rank li{padding:4px 10px}#end.cup .btns,#cupc .btns{grid-template-columns:1.3fr 1fr;gap:10px}#end.cup .alt,#cupc .btns .alt{padding:0 8px}#legs{grid-template-columns:1fr 1fr;font-size:14px}#pos{font-size:48px}#map{width:84px;height:84px}
+@media (max-height:460px){.card{gap:8px;padding:14px 18px;width:min(620px,100%)}.card h2{font-size:26px}.rank li{padding:4px 10px}#end.cup .btns,#cupc .btns{grid-template-columns:1.3fr 1fr;gap:10px}#end.cup .alt,#cupc .btns .alt{padding:0 8px}#legs{grid-template-columns:1fr 1fr;font-size:14px}#tview{grid-template-columns:1fr 1fr;column-gap:20px}#tview .btns{grid-column:1;align-self:end}#tlist{grid-column:2;grid-row:1/span 4}#tlist li{min-height:30px}#pos{font-size:48px}#map{width:84px;height:84px}
 .wide{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}}
 </style>
 <div id="touch" hidden>
@@ -148,6 +150,15 @@ input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:
 <div class="veil" id="end" hidden><div class="card">
   <h2 id="et"></h2><p id="leg" hidden></p><ol class="rank" id="rank"></ol><p id="sum"></p>
   <div class="btns"><button class="big" id="again">Race again</button><button class="alt" id="quit">Main menu</button></div>
+</div></div>
+<div class="veil" id="times" hidden><div class="card">
+  <div id="tview"><h2>Best times</h2>
+    <div id="tpick"><div class="seg" id="tseg" role="group" aria-label="Track"></div><div class="seg" id="vseg" role="group" aria-label="Race speed"></div></div>
+    <ol class="rank" id="tlist"></ol><p id="tnote"></p>
+    <div class="btns"><button class="alt" id="tnick"></button><button class="alt" id="tback">Back</button></div></div>
+  <div id="tform" hidden><h2>Nickname</h2><p>Everyone who plays can see it, so don't use your real name.</p>
+    <input type="text" id="nick" aria-label="Nickname" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><p id="terr" hidden></p>
+    <button class="big" id="tsave">Save</button><div class="row"><button class="alt" id="tstop">Stop sharing</button><button class="alt" id="tlook">Just look</button></div></div>
 </div></div>
 <div class="veil" id="cupc" hidden><div class="card">
   <h2 id="ct">Cup</h2><p id="cs"></p>
@@ -423,16 +434,46 @@ function mountain(){
 
 /* ---------- choosing a track ---------- */
 const TRACKS=[
- {n:'Driftwood Beach',icon:'<path fill="#7fdde0" d="M0 0h32v32H0z"/><circle cx="22" cy="10" r="5" fill="#ffc22e"/><path fill="#12a5a8" d="M0 16h32v7H0z"/><path fill="#f6dca0" d="M0 23q9-6 18-2t14 0v11H0z"/>',key:'best2',dust:0xf0d294,haze:0xbdf0ea,hemi:[0xeafcff,0xd9b57c,.72],sun:[0xfff0d0,.62,-60,90,-40],map:[-13*Z,-10*Z,.72/Z],build:beach,
+ {n:'Driftwood Beach',id:'beach',icon:'<path fill="#7fdde0" d="M0 0h32v32H0z"/><circle cx="22" cy="10" r="5" fill="#ffc22e"/><path fill="#12a5a8" d="M0 16h32v7H0z"/><path fill="#f6dca0" d="M0 23q9-6 18-2t14 0v11H0z"/>',key:'best2',dust:0xf0d294,haze:0xbdf0ea,hemi:[0xeafcff,0xd9b57c,.72],sun:[0xfff0d0,.62,-60,90,-40],map:[-13*Z,-10*Z,.72/Z],build:beach,
   plan(){const ctrl=[[0,74],[48,73],[88,60],[104,26],[88,-8],[54,-14],[34,-36],[46,-66],[26,-94],[-14,-92],[-34,-64],[-30,-28],[-48,-2],[-82,-10],[-116,-6],[-130,28],[-108,62],[-56,74]];
    const curve=new T.CatmullRomCurve3(ctrl.map(p=>new T.Vector3(p[0]*Z,0,p[1]*Z)),true,'centripetal'),N=600,DS=curve.getLength()/N;
    return{N,DS,PT:dress(curve.getSpacedPoints(N).slice(0,N).map(p=>({x:p.x,z:p.z})),DS),HILL:false,JUMPS:[],high:()=>0,grade:()=>0,PADS:[{s:52,l:-3},{s:352,l:2},{s:560,l:3}],ROWS:[34,165,300,425]}}},
- {n:'Snowdrift Peak',icon:'<path fill="#7db4ee" d="M0 0h32v32H0z"/><path fill="#8995b3" d="M-2 30 13 6l15 24z"/><path fill="#fff" d="m13 6 6 9.500-3-1.500-3 3-3-3-3 1.500z"/><path fill="#f3f8ff" d="M0 25q10-5 18-1t14-1v9H0z"/>',key:'best_peak',dust:0xffffff,haze:0xdfe6f6,hemi:[0xeaf2ff,0xaebfe2,.70],sun:[0xffe6cc,.46,-70,60,50],map:[10,0,.53],build:mountain,plan:peakPlan}];
+ {n:'Snowdrift Peak',id:'peak',icon:'<path fill="#7db4ee" d="M0 0h32v32H0z"/><path fill="#8995b3" d="M-2 30 13 6l15 24z"/><path fill="#fff" d="m13 6 6 9.500-3-1.500-3 3-3-3-3 1.500z"/><path fill="#f3f8ff" d="M0 25q10-5 18-1t14-1v9H0z"/>',key:'best_peak',dust:0xffffff,haze:0xdfe6f6,hemi:[0xeaf2ff,0xaebfe2,.70],sun:[0xffe6cc,.46,-70,60,50],map:[10,0,.53],build:mountain,plan:peakPlan}];
 // flip: race it mirrored. The scenery is the same, turned over like a reflection, with the writing turned back so it still reads properly
 const trackName=(i,flip)=>TRACKS[i].n+(flip?', mirrored':''),bestKey=()=>TRK.key+(FLIP?'_mirror':'');
 function useTrack(i,flip=false){const t=TRACKS[i]||TRACKS[0],set=p=>({N,DS,PT,PADS,ROWS,JUMPS,HILL,high,grade}=p);if(TRK)TRK.g.visible=false;TRK=t;FLIP=flip;set(t.p=t.p||t.plan());
  S.fog.color.set(t.haze);hemi.color.set(t.hemi[0]);hemi.groundColor.set(t.hemi[1]);hemi.intensity=t.hemi[2];sun.color.set(t.sun[0]);sun.intensity=t.sun[1];sun.position.set(flip?-t.sun[2]:t.sun[2],t.sun[3],t.sun[4]);
  if(!t.g){t.signs=[];t.g=new T.Group();S.add(t.g);W=t.g;t.build();W=S}t.g.visible=true;t.g.scale.x=flip?-1:1;for(const b of t.signs)b.scale.x=flip?-1:1;if(flip)set(t.q=t.q||mirror(t.p));best=mem.get(bestKey(),null);placeBalls();drawMap()}
+
+/* ---------- shared best times ---------- */
+// which online list to use (Google Firebase). These two values are not secret: the rules in shared-times-rules.txt decide what anybody may do. Left empty, the game keeps times on this phone only
+const ONLINE={project:'',key:''},online=!!(ONLINE.project&&ONLINE.key);
+const SPEED=[[.84,'relaxed','Relaxed'],[1,'standard','Standard'],[1.18,'fast','Fast']]; // each race speed has its own lists, because it changes lap times
+// quickest lap that could possibly be real, in milliseconds: a perfect lap with a soda rocket running all the way round. shared-times-rules.txt has the same numbers
+const FLOOR={beach:{relaxed:22500,standard:19000,fast:16000},peak:{relaxed:30000,standard:25000,fast:21500}};
+const boardId=(t,flip,v)=>TRACKS[t].id+(flip?'_mirror':'')+'_'+SPEED[v][1];
+// my best lap on each list {t: milliseconds, w: driver}, the lists still to be sent {list: tries}, my nickname, and who this phone is online
+let mine=mem.get('times',{}),unsent=mem.get('send',{}),nick=mem.get('nick',''),phone=mem.get('phone',null),pass=null,sending=false;
+if(!mine||typeof mine!=='object')mine={};if(!unsent||typeof unsent!=='object')unsent={};if(typeof nick!=='string'||nickFault(nick))nick='';
+function keepLap(sec,c,w){const v=SPEED.findIndex(q=>q[0]===c),t=Math.round(sec*1000);if(v<0||t<FLOOR[TRK.id][SPEED[v][1]])return;const b=boardId(TRACKS.indexOf(TRK),FLIP,v);if(mine[b]&&mine[b].t<=t)return;mine[b]={t,w};mem.set('times',mine);if(nick){unsent[b]=0;mem.set('send',unsent)}}
+// nicknames: 2 to 12 letters, numbers and spaces, and nothing rude. The lists are scrambled so they can't be read by accident
+function nickFault(n){if(!/^[A-Za-z0-9][A-Za-z0-9 ]{0,10}[A-Za-z0-9]$/.test(n))return'Use 2 to 12 letters, numbers or spaces.';
+ const un=x=>x.replace(/[a-z]/g,q=>String.fromCharCode((q.charCodeAt(0)-84)%26+97)).split(' '),plain=n.toLowerCase().replace(/[0134578]/g,q=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',8:'b'})[q]),all=plain.replace(/[^a-z]/g,''),one=all.replace(/(.)\1+/g,'$1'),word=n.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/[0-9]/g,q=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',8:'b'})[q]||' ').split(/ +/);
+ if(un('shpx shx fuvg phag avtt avtre sntbg sntt ovgpu juber fyhg cravf intvan qvyqb cbea encvfg encre uvgyre anmv jnax gjng chffl chfl nffubyr nfubyr nefrubyr onfgneq ergneq xvxr fcnfgvp genaal oybjwbo wvmm gvgf obbo pbpxf qvpxurnq cnrqb crqb xxx fcrez obybpx obyybpx').some(w=>all.includes(w)||one.includes(w))||un('nff nefr frk frkl qvpx pbpx encr phz pbba fcvp snt ubr ubzb nany nahf gvg tbbx puvax cnxv cvff penc wrj vfvf').some(w=>all===w||word.includes(w)))return'Please pick a different nickname.';return''}
+async function ask(url,body,key){const stop=new AbortController(),x=setTimeout(()=>stop.abort(),9000);try{const form=body instanceof URLSearchParams,a=await fetch(url,{method:'POST',signal:stop.signal,headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json',...(key?{Authorization:'Bearer '+key}:{})},body:form?body:JSON.stringify(body)}),j=await a.json().catch(()=>null);if(!a.ok)throw Object.assign(new Error('refused'),{code:a.status});return j}finally{clearTimeout(x)}}
+// each phone gets its own anonymous pass, so nobody can change anybody else's times
+async function signIn(){if(pass&&pass.till>Date.now())return pass.key;let a=null;
+ if(phone&&phone.again)try{const j=await ask('https://securetoken.googleapis.com/v1/token?key='+ONLINE.key,new URLSearchParams({grant_type:'refresh_token',refresh_token:phone.again}));a={id:j.user_id,key:j.id_token,again:j.refresh_token,s:j.expires_in}}catch(e){if(e.code!==400)throw e}
+ if(!a){const j=await ask('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+ONLINE.key,{returnSecureToken:true});a={id:j.localId,key:j.idToken,again:j.refreshToken,s:j.expiresIn}}
+ phone={id:a.id,again:a.again};mem.set('phone',phone);pass={key:a.key,till:Date.now()+(+a.s-120)*1000};return pass.key}
+const HOME=`projects/${ONLINE.project}/databases/(default)/documents`,API='https://firestore.googleapis.com/v1/'+HOME;
+const row=b=>`${HOME}/boards/${b}/laps/${phone.id}`;
+// send anything waiting. With no internet it stays in the queue and goes next time
+async function sendLaps(){if(!online||!nick||sending||!Object.keys(unsent).length)return;sending=true;
+ try{const key=await signIn();for(const b of Object.keys(unsent)){const m=mine[b];let done=!m;if(m)try{await ask(API+':commit',{writes:[{update:{name:row(b),fields:{name:{stringValue:nick},t:{integerValue:String(m.t)},who:{integerValue:String(m.w)}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]}]},key);done=true}catch(e){if(e.code!==403)throw e;done=++unsent[b]>2} // refused three times: give up on that lap
+   if(done&&mine[b]===m)delete unsent[b];mem.set('send',unsent)}}catch{}finally{sending=false}}
+addEventListener('online',()=>sendLaps());
+const readList=async b=>(await ask(`${API}/boards/${b}:runQuery`,{structuredQuery:{from:[{collectionId:'laps'}],orderBy:[{field:{fieldPath:'t'},direction:'ASCENDING'}],limit:10}})).filter(q=>q.document).map(({document:d})=>({id:d.name.split('/').pop(),n:String(d.fields?.name?.stringValue||'?').slice(0,12),t:+d.fields?.t?.integerValue,w:+d.fields?.who?.integerValue})).filter(q=>q.t>0);
 
 /* ---------- karts and drivers ---------- */
 function driver(w){const f=w.fur,eye=(x,y,z,s=.085)=>[P(ball,0xffffff,[x,y,z],[0,0,0],[s*1.35,s*1.6,s]),P(ball,0x14181c,[x,y,z+s*.7],[0,0,0],[s*.75,s*.95,s*.6])];
@@ -550,7 +591,7 @@ function setup(m){mode=m;clock=0;count=3.6;lastBeep=9;wrong=0;shake=0;all=[];con
  models.forEach((q,i)=>{q.g.visible=q.sh.visible=all.some(r=>r.i===i)});sp.fill(0);sg.attributes.position.needsUpdate=true;
  regrip(0);cy=me.mv;cyv=0;acc=0;cd=null;hc=null;for(const r of all)pose(r,0);drop();
  show('hud');$('touch').hidden=!touchy;$('pos').hidden=m!=='race';state='count';hudT=0}
-function show(...ids){stage.visible=ids.includes('podium');for(const i of['menu','hud','pause','end','touch','cupc','podium'])if(i!=='touch'||!ids.includes('hud'))$(i).hidden=!ids.includes(i)}
+function show(...ids){stage.visible=ids.includes('podium');for(const i of['menu','hud','pause','end','touch','cupc','podium','times'])if(i!=='touch'||!ids.includes('hud'))$(i).hidden=!ids.includes(i)}
 
 function endDrift(k,win){if(!k.dir)return;if(win&&k.lvl){if(k.you&&coach<4){coach++;mem.set('coach2',coach)}k.boost=Math.max(k.boost,TUNE.boost[k.lvl-1]);k.bc=LV[k.lvl-1];if(k.you){say(LN[k.lvl-1],k.bc);beep(260+k.lvl*90,.35,.3,700+k.lvl*260,'sawtooth')}}k.was=k.dir;k.since=0;k.dir=0;k.chg=0;k.lvl=0;k.latch=false;if(k.you&&!k.auto)regrip(0)}
 // height above the ground: hops, ramps and landings
@@ -626,13 +667,14 @@ function drive(k,dt){
  k.hit=Math.max(0,(k.hit||0)-dt);
  const nl=(k.x-p.x)*p.rx+(k.z-p.z)*p.rz;if(Math.abs(nl)>WALL){const s=Math.sign(nl),o=nl-s*WALL;k.x-=p.rx*o;k.z-=p.rz*o;const face=Math.cos(k.mv-p.h)>=0?p.h:p.h+Math.PI,out=Math.sin(-(k.mv-p.h))*s*(k.v<0?-1:1);if(out>0){k.mv+=wrap(face-s*.06-k.mv)*ease(7,dt);k.v*=1-clamp(out,0,1)*1.5*dt;if(out>.5&&k.v>12&&!k.hit){k.hit=.6;k.v*=.85;shake=.15;if(out>.75&&k.dir){endDrift(k,false);k.lost=.5}if(k.you)beep(120,.14,.28,60,'square')}}}
  // laps
- k.lapT+=dt;const lap=Math.floor(k.total/N);if(lap>k.laps.length){k.laps.push(k.lapT);if(best==null||k.lapT<best){best=k.lapT;mem.set(bestKey(),best);if(k.laps.length>1||mode!=='race')say('Best lap '+mmss(best),0xffffff)}k.lapT=0;
+ k.lapC=k.lapC==null||k.lapC===c?c:-1; // race speed this lap. Changing it part-way makes the lap not count for the shared list
+ k.lapT+=dt;const lap=Math.floor(k.total/N);if(lap>k.laps.length){k.laps.push(k.lapT);if(k.you)keepLap(k.lapT,k.lapC,k.i);k.lapC=null;if(best==null||k.lapT<best){best=k.lapT;mem.set(bestKey(),best);if(k.laps.length>1||mode!=='race')say('Best lap '+mmss(best),0xffffff)}k.lapT=0;
   if(mode==='race'&&lap===TUNE.laps-1){say('Final lap',0xffffff);beep(660,.4,.25,990)}
   if(mode==='race'&&lap>=TUNE.laps)finish(k)}
  const back=Math.cos(k.mv-p.h)<-.3&&k.v>4;wrong=back?wrong+dt:0}
 function finish(k){k.fin=clock;if(!k.you)return;k.auto=true;k.pace=.9;k.own=0;endDrift(k,false);state='end';hush();beep(523,.5,.3,1046);
  for(let i=0;i<70;i++)puff(k.x+rnd(-5,5),rnd(3,8),k.z+rnd(-5,5),rnd(-4,4),rnd(2,9),rnd(-4,4),rnd(1,2),rnd(.12,.22),[0xff5440,0xffc22e,0x1fd6ff,0xff9fbd][i%4],7,k.gy);
- const o=order(),n=o.indexOf(k);if(cupOn)score(o);setTimeout(()=>{if(state!=='end')return;$('end').classList.toggle('cup',cupOn);$('rank').classList.toggle('pts',cupOn);$('leg').hidden=!cupOn;$('again').textContent='Race again';if(cupOn)return cupEnd(n);$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('rank').innerHTML=o.map((r,i)=>`<li class="${r.you?'me':''}"><span>${i+1}</span><span>${r.w.n}${r.you?' (you)':''}</span><span>${r.fin!=null?mmss(r.fin):'still racing'}</span></li>`).join('');$('sum').textContent='Your best lap this race: '+mmss(Math.min(...k.laps))+'. All-time best: '+mmss(best)+'.';show('end')},1500)}
+ const o=order(),n=o.indexOf(k);if(cupOn)score(o);sendLaps();setTimeout(()=>{if(state!=='end')return;$('end').classList.toggle('cup',cupOn);$('rank').classList.toggle('pts',cupOn);$('leg').hidden=!cupOn;$('again').textContent='Race again';if(cupOn)return cupEnd(n);$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('rank').innerHTML=o.map((r,i)=>`<li class="${r.you?'me':''}"><span>${i+1}</span><span>${r.w.n}${r.you?' (you)':''}</span><span>${r.fin!=null?mmss(r.fin):'still racing'}</span></li>`).join('');$('sum').textContent='Your best lap this race: '+mmss(Math.min(...k.laps))+'. All-time best: '+mmss(best)+'.'+(online&&!nick?' Add a nickname under Best times to share your laps.':'');show('end')},1500)}
 const table=(o,last)=>`<li class="hd"><span></span><span></span><span>${last?'This race':''}</span><span>Points</span></li>`+o.map((i,p)=>`<li class="${i===cup.who?'me':''}"><span>${p+1}</span><span>${WHO[i].n}${i===cup.who?' (you)':''}</span><span>${last?'+'+POINTS[last.indexOf(i)]:''}</span><span>${points(i)}</span></li>`).join('');
 function cupEnd(n){const r=cup.hist.length,left=CUP[r];$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('leg').textContent=`Race ${r} of ${CUP.length}, ${trackName(...CUP[r-1])}. Cup standings:`;$('rank').innerHTML=table(standings(),cup.hist[r-1]);
  $('sum').textContent=left?`Next: ${trackName(...left)}. Your cup is saved, so you can stop here and carry on later.`:'That was the last race.';$('again').textContent=left?'Next race':'See the podium';show('end')}
@@ -795,7 +837,7 @@ const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0
 function menu(){state='menu';hush();all=[];show('menu');hc=null;models.forEach((m,i)=>{const on=i===pref.who;wear(i,on?pref.look:0);m.g.visible=m.sh.visible=on;if(on){const p=at(-5);const g=high(-5);m.g.position.set(p.x,g+.05,p.z);m.g.rotation.y=p.h;lay(m.g,-5,p.h);m.b.rotation.set(0,0,0);m.b.position.y=0;m.sh.position.set(p.x,.14,p.z);m.sh.rotation.z=p.h;m.sh.scale.set(1.25,1.9,1);if(HILL||m.bent){drape(m.sh,p.x,p.z,p.h,N-5);m.bent=HILL}m.wh.forEach(w=>w.h.rotation.y=0)}});for(const p of ps)if(p.l>0)p.l=.001;stepPuffs(.01);clearItems();drawBalls();
  requestAnimationFrame(()=>{sheetH=document.querySelector('.sheet').offsetHeight||sheetH});$('who').innerHTML=WHO.map((w,i)=>!whoOpen(i)?`<button data-i="${i}" class="no" aria-label="Locked driver. Win a cup on Hard">${LOCK}<span>Win<br>Hard cup</span></button>`:`<button data-i="${i}" aria-pressed="${i===pref.who}"><i style="background:#${new T.Color(w.fur).getHexString()};border-color:#${new T.Color(w.kart).getHexString()}"></i>${w.n}</button>`).join('');
  $('look').innerHTML=LOOKS.map((l,i)=>!lookOpen(i)?`<button data-i="${i}" class="no" aria-label="Locked kart design. Win a cup on ${DIFF[i-1].n}"><span>${LOCK}Win<br>${DIFF[i-1].n} cup</span></button>`:`<button data-i="${i}" aria-pressed="${i===pref.look}"><i style="background:${l.bg('#'+new T.Color(WHO[pref.who].kart).getHexString())}"></i>${l.n}</button>`).join('');note();
- $('cup').innerHTML='Cup<small>'+(!cup?CUP.length+' races':cup.hist.length<CUP.length?`Race ${cup.hist.length+1} of ${CUP.length}`:'See the podium')+'</small>';
+ sendLaps();$('cup').innerHTML='Cup<small>'+(!cup?CUP.length+' races':cup.hist.length<CUP.length?`Race ${cup.hist.length+1} of ${CUP.length}`:'See the podium')+'</small>';
  $('trk').innerHTML=TRACKS.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===pref.track}"><svg viewBox="0 0 32 32" aria-hidden="true">${t.icon}</svg>${t.n}</button>`).join('');
  const w=WHO[pref.who],b=(n,v,a,z)=>`<div>${n}<b style="--v:${Math.round(25+75*(v-a)/(z-a))}%"></b></div>`;$('bio').innerHTML=`<p>${w.t}</p>`+b('Speed',w.top,.98,1.025)+b('Pickup',w.acc,.88,1.12)+b('Handling',w.han,.93,1.1)+b('Boost',w.chg,.95,1.2)}
 $('trk').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!==pref.track){pref.track=+b.dataset.i;save();useTrack(pref.track);menu()}};
@@ -825,6 +867,26 @@ function cupCard(){const go=cup&&!fresh,r=go?cup.hist.length:0,d=go?cup.diff:pre
 $('cup').onclick=()=>{fresh=false;cup&&cup.hist.length===CUP.length?podium():cupCard()};
 $('cseg').onclick=e=>{const b=e.target.closest('button');if(b){pref.diff=+b.dataset.v;save();rivalsLabel();cupCard()}};
 $('cgo').onclick=()=>{if(!cup||fresh)newCup();fresh=false;cupRace()};$('cnew').onclick=()=>{fresh=true;cupCard()};$('cback').onclick=()=>{if(cup&&fresh){fresh=false;cupCard()}else show('menu')};
+// the Best times card
+const NEWNICK=()=>{const p=a=>a[Math.random()*a.length|0],n=p(['Sunny','Sandy','Snowy','Speedy','Salty','Windy','Zippy','Breezy'])+p(['Crab','Seal','Gull','Fox','Yak','Otter','Puffin']);return n.length<11?n+(10+Math.random()*90|0):n};
+let tb={t:0,flip:false,v:1},turn=0;
+function timesCard(){const b=boardId(tb.t,tb.flip,tb.v),me=mine[b],L=$('tlist'),turnNow=++turn;$('tform').hidden=true;$('tview').hidden=false;show('menu','times');
+ $('tseg').innerHTML=[0,1,2,3].map(i=>`<button data-i="${i}" aria-pressed="${tb.t===i%2&&tb.flip===i>1}">${trackName(i%2,i>1)}</button>`).join('');$('vseg').innerHTML=SPEED.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===tb.v}">${q[2]}</button>`).join('');
+ $('tnick').hidden=!online;$('tnick').textContent=nick?'Change nickname':'Add nickname';
+ const own=me?`Your best here: ${mmss(me.t/1000)}. `:'You have no lap here yet. ',fill=(rows,n)=>{L.textContent='';rows.forEach((q,i)=>{const li=document.createElement('li'),c=x=>{const e=document.createElement('span');e.textContent=x;li.append(e);return e};if(q.me)li.className='me';c(i+1);const w=document.createElement('small');w.textContent=WHO[q.w]?.n||'';c(q.n).append(w);c(mmss(q.t/1000));L.append(li)});$('tnote').textContent=n},only=me?[{n:nick||'You',t:me.t,w:me.w,me:true}]:[];
+ if(!online)return fill(only,own+'Sharing with friends is not switched on yet, so this shows this phone only.');
+ fill([],'Loading…');sendLaps().then(()=>readList(b)).then(rows=>{if(turnNow!==turn)return;for(const q of rows)q.me=!!phone&&q.id===phone.id;
+   fill(rows,rows.length?(rows.some(q=>q.me)?'':own+(me&&!nick?'Add a nickname to share it.':'')):own+(me&&!nick?'Add a nickname to be first on the list.':'Nobody is on this list yet.'))}).catch(()=>{if(turnNow===turn)fill(only,own+'Can\'t reach the shared list right now. Your times are safe on this phone'+(nick?' and will be sent later.':'.'))})}
+function nickCard(){turn++;$('tview').hidden=true;$('tform').hidden=false;$('terr').hidden=true;$('nick').value=nick||NEWNICK();$('tstop').hidden=!nick;$('tlook').textContent=nick?'Back':'Just look';show('menu','times')}
+const nickSays=t=>{$('terr').textContent=t;$('terr').hidden=!t};
+$('tbtn').onclick=()=>{tb={t:pref.track,flip:false,v:Math.max(0,SPEED.findIndex(q=>q[0]===pref.cls))};online&&!nick&&!mem.get('looked',false)?nickCard():timesCard()};
+$('tseg').onclick=e=>{const q=e.target.closest('button');if(q){tb.t=q.dataset.i%2;tb.flip=q.dataset.i>1;timesCard()}};$('vseg').onclick=e=>{const q=e.target.closest('button');if(q){tb.v=+q.dataset.i;timesCard()}};
+$('tnick').onclick=nickCard;$('tback').onclick=()=>{turn++;show('menu')};$('tlook').onclick=()=>{mem.set('looked',true);$('nick').blur();timesCard()};
+$('nick').onblur=()=>scrollTo(0,0);$('nick').onkeydown=e=>{if(e.key==='Enter')$('tsave').click()};
+// saving a nickname sends every lap this phone has, so a new name also replaces the old one
+$('tsave').onclick=()=>{const n=$('nick').value.replace(/\s+/g,' ').trim(),bad=nickFault(n);if(bad)return nickSays(bad);$('nick').blur();if(n!==nick){nick=n;mem.set('nick',nick);for(const b in mine)unsent[b]=0;mem.set('send',unsent)}timesCard()};
+// stop sharing: take this phone's times off the shared lists and forget the nickname. They stay on the phone
+$('tstop').onclick=async()=>{nickSays('Removing your times…');try{if(phone){const key=await signIn();await ask(API+':commit',{writes:Object.keys(mine).map(b=>({delete:row(b)}))},key)}nick='';unsent={};mem.set('nick','');mem.set('send',unsent);timesCard()}catch{nickSays('No connection. Try again when you have internet.')}};
 // the podium: always on the beach, in front of the start arch
 function podium(){const s=standings(),n=s.indexOf(cup.who);cupOn=false;useTrack(0);state='podium';hush();all=[];clearItems();drawBalls();sp.fill(0);sg.attributes.position.needsUpdate=true;ang=0;
  const a=at(STAGE);stage.position.set(a.x,0,a.z);stage.rotation.y=a.h;
@@ -835,7 +897,7 @@ $('pdq').onclick=()=>{keepCup(null);home()};$('pdn').onclick=()=>{keepCup(null);
 let conf=0;function cheer(dt){if(!calm&&(conf-=dt)<0){conf=.07;const a=at(STAGE),l=rnd(-6,6),d=rnd(-2,4);puff(a.x-Math.cos(a.h)*l+Math.sin(a.h)*d,7.5,a.z+Math.sin(a.h)*l+Math.cos(a.h)*d,rnd(-1,1),rnd(-1,0),rnd(-1,1),2.6,rnd(.1,.17),[0xff5440,0xffc22e,0x1fd6ff,0xff9fbd,0xffffff][Math.random()*5|0],1.6)}stepPuffs(dt)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='race'||state==='count'))pause()});
 window.claude?.hot?.snapshot?.(()=>({pref}));
-window.driftwood={R,CUP,WHO,LOOKS,DIFF,won,wear,mirror,standings,points,cupRace,podium,get cup(){return cup},get cupOn(){return cupOn},get FLIP(){return FLIP},order,useItem,cocos,slicks,balls,run,read,cam,get cy(){return cy},TUNE,inp,pref,get PT(){return PT},get N(){return N},get DS(){return DS},get JUMPS(){return JUMPS},high,grade,TRACKS,useTrack,models,step,view,hud,setup,get me(){return me},get all(){return all},get state(){return state},get clock(){return clock},draw(){view(.016);if(me)hud(1);R.render(S,cam)},hold:false};
+window.driftwood={R,keepLap,sendLaps,nickFault,boardId,readList,get mine(){return mine},get unsent(){return unsent},get nick(){return nick},CUP,WHO,LOOKS,DIFF,won,wear,mirror,standings,points,cupRace,podium,get cup(){return cup},get cupOn(){return cupOn},get FLIP(){return FLIP},order,useItem,cocos,slicks,balls,run,read,cam,get cy(){return cy},TUNE,inp,pref,get PT(){return PT},get N(){return N},get DS(){return DS},get JUMPS(){return JUMPS},high,grade,TRACKS,useTrack,models,step,view,hud,setup,get me(){return me},get all(){return all},get state(){return state},get clock(){return clock},draw(){view(.016);if(me)hud(1);R.render(S,cam)},hold:false};
 useTrack(pref.track);size();menu();R.compile(S,cam);$('race').textContent='Start race';$('race').disabled=$('prac').disabled=$('cup').disabled=false;requestAnimationFrame(frame);
 }}
 </script>

@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /boards/{board}/laps/{player} {
+      // the quickest lap that could be real on each list, in thousandths of a second
+      function fastest() {
+        return {
+          'beach_relaxed': 22500, 'beach_standard': 19000, 'beach_fast': 16000,
+          'beach_mirror_relaxed': 22500, 'beach_mirror_standard': 19000, 'beach_mirror_fast': 16000,
+          'peak_relaxed': 30000, 'peak_standard': 25000, 'peak_fast': 21500,
+          'peak_mirror_relaxed': 30000, 'peak_mirror_standard': 25000, 'peak_mirror_fast': 21500
+        };
+      }
+      // each phone can only touch its own time
+      function mine() { return request.auth != null && request.auth.uid == player; }
+      function nameOk(n) {
+        return n is string
+          && n.matches('[A-Za-z0-9][A-Za-z0-9 ]{0,10}[A-Za-z0-9]')
+          && !n.lower().replace('[^a-z]', '').matches('.*(fu+c?k|shi+t|cunt|nigg|fagg|bitch|whore|slut|penis|porn|rapist|hitler|nazi|wank|twat|asshole|arsehole).*');
+      }
+      function lapOk(d) {
+        return d.keys().hasOnly(['name', 't', 'who', 'at']) && d.keys().hasAll(['name', 't', 'who', 'at'])
+          && nameOk(d.name)
+          && d.t is int && d.t >= fastest()[board] && d.t < 600000
+          && d.who is int && d.who >= 0 && d.who <= 9
+          && d.at == request.time;
+      }
+      allow list: if request.query.limit <= 10;
+      allow get, delete: if mine();
+      allow create: if mine() && board in fastest() && lapOk(request.resource.data);
+      allow update: if mine() && lapOk(request.resource.data) && request.resource.data.t <= resource.data.t;
+    }
+  }
+}
