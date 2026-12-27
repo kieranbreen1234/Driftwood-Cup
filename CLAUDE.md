@@ -144,7 +144,7 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - If someone drops out, their kart goes, and it comes back if they reconnect. If a phone goes quiet, its kart blinks and can't be bumped. 45 seconds after the first finish, time is called (`LIMIT`).
 - If a change means phones with the old game can't race phones with the new one, raise `VERSION`. It is 6 since the longer maps. That needed no change to `friends-rules.txt`, which already allows up to ten tracks.
 - When a wave catches someone or a life ring blocks something, that person's phone decides and tells the others, the same as for hits.
-- Friends' karts are kept inside the road's limits too (`remote`), so they are never drawn inside an island.
+- Friends' karts are kept inside the road's limits too (`remote`), so they are never drawn inside an island. Which side of an island a friend is on comes only from the last place their own phone reported (`side`, `l0`), never from a guess. Guessing put someone who scraped along the island on the wrong side for up to a second.
 - Test with the Firebase emulator (auth and database) and several browser pages in real time, with a made-up delay of about 80 to 140 ms each way. Expect friends' karts to be typically under 1 m out. The fake delay must keep messages in order.
 - Also check: leaving, the host leaving, a dropout and return, joining late, a full room, a wrong code, and no internet.
 
