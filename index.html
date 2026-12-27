@@ -325,9 +325,11 @@ function bake(t,cx,cz,span,soft){const o={depthBuffer:false,stencilBuffer:false,
  shadeM.uniforms.box.value.set(cx,cz,1/span,1);shadeM.uniforms.sl.value.set(...t.fall);
  for(const m of t.cast){const c=m.isInstancedMesh?new T.InstancedMesh(m.geometry,shadeM,m.count):new T.Mesh(m.geometry,shadeM);if(m.isInstancedMesh)c.instanceMatrix=m.instanceMatrix;m.updateWorldMatrix(true,false);c.matrixAutoUpdate=false;c.matrix.copy(m.matrixWorld);c.frustumCulled=false;q.add(c)}
  R.setClearColor(0xffffff,1);R.setRenderTarget(a);R.render(q,cam);softM.uniforms.a.value=a.texture;softM.uniforms.r.value=soft;const f=new T.Mesh(new T.PlaneGeometry(2,2),softM);f.frustumCulled=false;R.setRenderTarget(b);R.render(f,cam);R.setRenderTarget(null);R.setClearColor(0,1);
- a.dispose();b.texture.anisotropy=4;t.shade=b.texture;t.box=[cx,cz,1/span];t.cast=null}
+ a.dispose();b.texture.anisotropy=4;t.shade=b.texture;t.box=[cx,cz,1/span]}
 
 /* ---------- road, sky and distance: the same on both tracks ---------- */
+// a strip that runs all the way round the lap, cut into lengths so the phone can skip the ones out of sight
+function lengths(g,mat,n=6){const ix=g.index.array,p=g.attributes.position,L=Math.ceil(ix.length/6/n)*6;for(let a=0;a<ix.length;a+=L){const q=new T.BufferGeometry(),c=new T.Box3(),k=ix.slice(a,a+L);q.attributes=g.attributes;q.setIndex(new T.BufferAttribute(k,1));for(const i of k)c.expandByPoint(t1.fromBufferAttribute(p,i));q.boundingSphere=c.getBoundingSphere(new T.Sphere());W.add(new T.Mesh(q,mat))}}
 // where most karts would drive: wide into a bend, close to the inside in the middle of it. Only used to paint rubber on the road
 function wornLine(){const k=PT.map(p=>p.k),a=blur(k,7),b=blur(k,30);return{l:blur(a.map((v,i)=>clamp((v*1.3-b[i]*.85)*150,-5.6,5.6)),4),w:blur(k.map(v=>Math.min(1,Math.abs(v)*34)),9)}}
 // a flat strip along the road, with its place across and along in metres
@@ -475,12 +477,12 @@ function beach(){seed=4117;
  for(let i=0;i<11;i++){const o=P(frond,0xffffff,[1.62,9.0,0],[i%2?.16:-.12,i*.571+(i%3)*.12,0],[1,1,i%2?1:.84]);o.own=true;o.mv=(x,y,z)=>[1,.3+z*z*.012,z*.3];palm.push(o)}for(let i=0;i<3;i++){const o=P(dot,0x7a4d2d,[1.62+Math.sin(i*2.1)*.4,8.75,Math.cos(i*2.1)*.4],[0,0,0],[.34,.36,.34]);o.mv=[1,.3,0];palm.push(o)}
  scatter(merge(palm),dMat,palms,120,true);
  const shrub=[];for(let i=0;i<9;i++){const a=i*2.4,l=i<3?.35:.8;const o=P(new T.ConeGeometry(.3,1.5,4,1,true),[0x3f9c55,0x2f8549,0x6bb85a][i%3],[Math.sin(a)*l*.55,.6,Math.cos(a)*l*.55],[Math.cos(a)*l,0,-Math.sin(a)*l],[1,1,.35]);o.mv=(x,y)=>[1,(y+.75)*.05,0];shrub.push(o)}
- scatter(merge(shrub),dMat,bush,120,true);
+ scatter(merge(shrub),dMat,bush,240,true);
  // grass, shells and pebbles along the edge of the track
  for(let i=0;i<330;i++){const s=sr()*N,l=(sr()<.5?-1:1)*(sr()<.45?sn(10.4,15.6):sn(WALL+2.2,WALL+9)),p=at(s,l);if(shore(p.x,p.z)<5||clear(p.x,p.z)<10)continue;tuft.push({x:p.x,z:p.z,y:dune(p.x,p.z),r:sn(0,6),s:sn(.6,1.25),k:Math.abs(l)<16?1+(sr()*2|0):sr()<.7?0:1})}
  const blade=[];for(let i=0;i<6;i++){const a=i*1.05,o=P(new T.ConeGeometry(.09,.95,3,1,true),i%2?0x8fb25a:0xb9bf6a,[Math.sin(a)*.16,.42,Math.cos(a)*.16],[Math.cos(a)*.35,0,-Math.sin(a)*.35]);o.mv=(x,y)=>[1,(y+.5)*.07,0];blade.push(o)}
  const shell=[P(new T.ConeGeometry(.15,.3,5),0xffd9c8,[0,.07,0],[1.35,0,.2]),P(dot,0xfff6ea,[.55,.05,.3],[0,0,0],[.15,.07,.12]),P(dot,0xe7a58c,[-.4,.04,.5],[0,0,0],[.1,.05,.12])],peb=[P(rockG[2],0xa8937c,[0,.05,0],[0,1,0],[.2,.11,.17]),P(rockG[2],0xc9b295,[.45,.04,.2],[0,2,0],[.13,.08,.12]),P(rockG[2],0x8f7f70,[-.3,.03,.35],[0,0,0],[.1,.06,.09])];
- [blade,shell,peb].forEach((m,k)=>scatter(merge(m),dMat,tuft.filter(q=>q.k===k),120,false,true));
+ [blade,shell,peb].forEach((m,k)=>scatter(merge(m),dMat,tuft.filter(q=>q.k===k),240,false,true));
  // everything solid that never moves goes into one set of models, split by area
  const B=batch(150,dMat),lamps=[],lights=[],put=(m,x,z,r=0,s=1,y=dune(x,z))=>B.put(m,x,y,z,r,s,y,sn(0,6));
  const wood=[0xb98a5a,0xa9794c,0xc79b6b],flag=(h,c,w=1.3)=>{const g=new T.PlaneGeometry(w,w*.6,4,1);g.translate(w/2,0,0);const o=P(g,c,[.05,h-w*.32,0]);o.mv=x=>[2,x,0];return[P(pole(.05,h),0xf4efe2),o]};
@@ -488,7 +490,7 @@ function beach(){seed=4117;
   for(let i=0;i<n;i++){const f=u=>[lerp(x0,x1,u),lerp(y0,y1,u)-Math.sin(Math.PI*u)*1.1,lerp(z0,z1,u)],a=f(i/n),b=f((i+1)/n),L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);B.put([P(box(.05,.05,L),0xfff6df,[0,0,0],[-Math.asin((b[1]-a[1])/L),0,0])],(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,Math.atan2(b[0]-a[0],b[2]-a[2]),1,0)}};
  // rope posts mark the edge of play
  const post=[];for(let i=0;i<N;i+=4)for(const d of[-1,1]){const p=at(i,d*(WALL+1.1));post.push({x:p.x,z:p.z,r:p.h,c:(i/4)%2?0xfffaf0:0xff6a50})}
- scatter(merge([P(new T.CylinderGeometry(.24,.3,1.25,7,1,true),0xffffff,[0,.62,0]),P(dot,0xffffff,[0,1.27,0],[0,0,0],[.33,.27,.33]),P(new T.CylinderGeometry(.3,.3,.12,7,1,true),0xd8b98a,[0,.84,0])]),dMat,post,120,true);
+ scatter(merge([P(new T.CylinderGeometry(.24,.3,1.25,7,1,true),0xffffff,[0,.62,0]),P(dot,0xffffff,[0,1.27,0],[0,0,0],[.33,.27,.33]),P(new T.CylinderGeometry(.3,.3,.12,7,1,true),0xd8b98a,[0,.84,0])]),dMat,post,240,true);
  const rope=new T.MeshLambertMaterial({color:0xf3dcae,side:T.DoubleSide});for(const d of[-1,1]){const q=ribbon(d*(WALL+1.1),d*(WALL+1.1),0),v=q.attributes.position;for(let i=0;i<v.count;i++){const k=(i>>1)%4,sag=k===2?.13:k?.09:0;v.setY(i,(i%2?.93:.79)-sag)}W.add(new T.Mesh(q,rope))}
  arrowBoards();
  // towels, parasols and beach balls
@@ -616,7 +618,7 @@ function mountain(){seed=9203;
  clouds(15,'#ffe3d6','#a58fc4',90,270,150);
  ridges([[1120,330,0xe9cfe0,0xc9b3da,1.2,.12,.8],[930,250,0xd9c8e6,0xb3a5d6,1.5,.22,.85],[730,120,0x8f8fc6,0xb8abd9,1.1,.3,.85]]);
  // road, kerbs, start line, painted shapes and speed pads
- const line=wornLine();W.add(new T.Mesh(surface([-HW,-HW/2,0,HW/2,HW],.06,.5,line),tarmac({a:0x515c78,b:0x6f7a98,dust:0xf0f4ff,paint:0x9fe2ff},true)));kerbs(0xffffff,0x2f66dc);
+ const line=wornLine();lengths(surface([-HW,-HW/2,0,HW/2,HW],.06,.5,line),tarmac({a:0x515c78,b:0x6f7a98,dust:0xf0f4ff,paint:0x9fe2ff},true));kerbs(0xffffff,0x2f66dc);
  {const L=[];for(let j=0;j<2;j++)for(const l of[-5.2,-1.8,1.8,5.2])L.push([5,-5-j*6-(l>0?3:0),l,1.3,1.35,0xffffff]);const off=s=>RAMPS.every(r=>Math.abs(loop(s-r.s+4))>22);for(let i=0;i<N;i+=5){const k=PT[i].k,k2=PT[(i+14)%N].k;if(Math.abs(k2)>.017&&Math.abs(k)<Math.abs(k2)&&!L.some(q=>q[0]===0&&Math.abs(q[1]-i)<60))for(let j=0;j<3;j++)if(off(i-10+j*5.6))L.push([0,i-10+j*5.6,-Math.sign(k2)*4.6,1.9,1.7,0xffffff,Math.sign(k2)])}
   for(const[s,l,c]of[[22,4.2,0x9fe2ff],[70,-4.4,0xffffff],[205,4.6,0x9fe2ff],[318,-4.4,0xffffff],[410,4.2,0xffc3a0],[505,-4.4,0x9fe2ff],[652,4.2,0xffffff],[765,-4.2,0x9fe2ff]])L.push([4,s,l,1.6,2.3,c]);painted(L)}
  const ROAD=[-HW,-HW/2,0,HW/2,HW].map(l=>[l,0]);W.add(new T.Mesh(strip(ROAD,.1,-1,1,1/(2*DS)),flat({map:chk})));for(const p of PADS)W.add(new T.Mesh(strip([[p.l-2,0],[p.l,0],[p.l+2,0]],.13,p.s,p.s+6,1/(6*DS)),padM));
@@ -625,7 +627,7 @@ function mountain(){seed=9203;
   float near=smoothstep(80.,12.,fogDepth),w1=(n.g-.5)*3.+sin(d*.05)*.6,w2=(n.b-.5)*2.-sin(d*.037+l)*.7,k=exp(-pow((z-11.4-w1)/.12,2.))+exp(-pow((z-11.95-w1)/.12,2.))+exp(-pow((z-14.1-w2)/.2,2.))+exp(-pow((z-15.3-w2)/.2,2.));
   float st=fract(d*.62),side=step(.5,fract(d*.31)),fp=smoothstep(.2,.08,length(vec2((z-19.3-w1*.5-side*.55+.27)*.8,(st-.5)*1.1)));c*=1.-(.20*min(k,1.)*smoothstep(.2,.5,n.r)+.17*fp*near)*vec3(1.,.72,.36);
   c=mix(c,vec3(.74,.79,.9),smoothstep(11.6,9.5,z+(m.r-.5)*2.)*.55);c+=vec3(.5)*smoothstep(.93,.99,f.a)*smoothstep(26.,4.,fogDepth);diffuseColor.rgb=c;}`,l:'outgoingLight*=mix(dark,vec3(1.),lit(vG));'});
- for(const d of[1,-1]){const g=strip(d>0?side:side.map(([l,e])=>[-l,e]).reverse(),.02,0,N,1),q=g.attributes.uv,w=27.5-HW-1;for(let i=0;i<q.count;i++)q.setXY(i,d>0?HW+1+q.getX(i)*w:-27.5+q.getX(i)*w,q.getY(i));W.add(new T.Mesh(g,snowM))}
+ for(const d of[1,-1]){const g=strip(d>0?side:side.map(([l,e])=>[-l,e]).reverse(),.02,0,N,1),q=g.attributes.uv,w=27.5-HW-1;for(let i=0;i<q.count;i++)q.setXY(i,d>0?HW+1+q.getX(i)*w:-27.5+q.getX(i)*w,q.getY(i));lengths(g,snowM)}
  // mountainside: rises around the track and stays just under the snow beside it. It opens out in the east, where the sun is going down
  const near=[];for(let i=0;i<N;i+=3)near.push([PT[i].x,PT[i].z,high(i)]);
  const nz=(x,z)=>Math.sin(x*.043+1.3)*Math.cos(z*.051-.7)+.5*Math.sin(x*.097+z*.071)+.3*Math.sin(x*.19-z*.17+2);
@@ -658,7 +660,7 @@ function mountain(){seed=9203;
   for(const o of[-9,-4.5,0])for(const d of[-1,1]){const p=at(r.s+o,d*(HW+2.4)),y=high(r.s+o);B.put(flag(5.4,o===0?0xff7a2f:o<-5?BLUE:0xffffff,2),p.x,y,p.z,p.h+(d>0?Math.PI:0),1,y,o)}}
  // slalom poles and netting mark the edge of play
  const post=[];for(let i=0;i<N;i+=4)for(const d of[-1,1]){const p=at(i,d*(WALL+1.1));post.push({x:p.x,z:p.z,y:high(i),r:p.h,c:(i/4)%2?0xff5440:0x2b62d9})}
- scatter(merge([P(new T.CylinderGeometry(.12,.14,2,6,1,true),0xffffff,[0,1,0]),P(dot,0xffffff,[0,2.02,0],[0,0,0],[.17,.17,.17]),P(bit,0xffffff,[0,.1,0],[0,0,0],[.5,.22,.5])]),dMat,post,120,true);
+ scatter(merge([P(new T.CylinderGeometry(.12,.14,2,6,1,true),0xffffff,[0,1,0]),P(dot,0xffffff,[0,2.02,0],[0,0,0],[.17,.17,.17]),P(bit,0xffffff,[0,.1,0],[0,0,0],[.5,.22,.5])]),dMat,post,240,true);
  const nT=tex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#ff8a3c';g.lineWidth=7;for(let i=0;i<3;i++){g.beginPath();g.moveTo(0,i*30+2);g.lineTo(w,i*30+2);g.stroke()}g.lineWidth=6;for(let i=0;i<4;i++){g.beginPath();g.moveTo(i*16+8,0);g.lineTo(i*16+8,h);g.stroke()}});nT.wrapS=nT.wrapT=T.RepeatWrapping;const nM=flat({map:nT,alphaTest:.5,emissive:0x5a2408});
  for(const d of[-1,1]){const l=d*(WALL+1.1),g=strip([[l,.45],[l+.02,1.35]],0,0,N,1/1.4),q=g.attributes.uv;for(let i=0;i<q.count;i++){const a=q.getX(i),b=q.getY(i);q.setXY(i,b,a)}W.add(new T.Mesh(g,nM))}
  arrowBoards((i,l)=>high(i)+bank(l)+.4,i=>i<CAVE[0]-4||i>CAVE[1]+4);
@@ -671,8 +673,8 @@ function mountain(){seed=9203;
  let g=0;while(trees.length<215&&g++<6000){const x=sn(-255,235),z=sn(-215,205),d=clear(x,z);if(d<WALL+8||(d>58&&sr()<.75)||!ok(x,z))continue;const y=stand(x,z);if(y>75||y<-9)continue;trees.push({x,z,y:y-.4,r:sn(0,6.28),s:sn(.8,1.6),c:[0xffffff,0xe6f3ec,0xdfe9ff][sr()*3|0]})}
  g=0;while(wee.length<420&&g++<9000){const x=sn(-320,330),z=sn(-350,300),d=clear(x,z);if(d<62||!ok(x,z)||nz(x*.6,z*.6)<sn(-.9,.5))continue;const y=stand(x,z);if(y>92||y<-10)continue;wee.push({x,z,y:y-.5,r:sn(0,6.28),s:sn(.9,1.9),c:[0xffffff,0xdfe9ff,0xffe9e4][sr()*3|0]})}
  g=0;while(rocks.length<40&&g++<2000){const x=sn(-220,230),z=sn(-190,170),d=clear(x,z);if(d<WALL+6||d>70||!ok(x,z))continue;rocks.push({x,z,y:stand(x,z)-.4,r:sn(0,6.28),s:sn(.8,2.4),sy:sn(.7,1.1)})}
- scatter(merge(pine),dMat,trees,150,true);scatter(merge([P(new T.ConeGeometry(2.3,4.4,6,1,true),0x2c6660,[0,2.6,0]),P(new T.ConeGeometry(1.7,3.6,6,1,true),0x347268,[0,5,0],[0,.5,0]),P(new T.ConeGeometry(1.35,2.4,6,1,true),SNOW,[0,5.9,0],[0,.5,0]),P(new T.ConeGeometry(1.6,2,6,1,true),SNOW,[0,4,0],[0,0,0])]),dMat,wee,230,false,true);
- scatter(merge([own(strata(rockG[1],[0x6f6b8a,0x5d5a7a,0x85809c],0xf4f7ff,.5,3),[0,.3,0],[.3,.4,.1],[1.2,1,1])]),dMat,rocks,150,true);
+ scatter(merge(pine),dMat,trees,200,true);scatter(merge([P(new T.ConeGeometry(2.3,4.4,6,1,true),0x2c6660,[0,2.6,0]),P(new T.ConeGeometry(1.7,3.6,6,1,true),0x347268,[0,5,0],[0,.5,0]),P(new T.ConeGeometry(1.35,2.4,6,1,true),SNOW,[0,5.9,0],[0,.5,0]),P(new T.ConeGeometry(1.6,2,6,1,true),SNOW,[0,4,0],[0,0,0])]),dMat,wee,460,false,true);
+ scatter(merge([own(strata(rockG[1],[0x6f6b8a,0x5d5a7a,0x85809c],0xf4f7ff,.5,3),[0,.3,0],[.3,.4,.1],[1.2,1,1])]),dMat,rocks,460,true);
  B.done(true);W.add(new T.Mesh(merge(lights),new T.MeshBasicMaterial({vertexColors:true})));halos(lamps);
  birds([[-60,58,-60,34,1.3],[60,64,-80,44,1.2],[120,52,20,30,1.2],[-120,40,60,30,1.1],[0,50,60,38,1.1]],0x4a4766,0x2f2d48);
  // falling snow, always around the camera
@@ -1407,6 +1409,8 @@ function paint(dt){if(state==='menu'||state==='podium')pastime(dt);for(const m o
 function pastime(dt){models.forEach((m,i)=>{if(!m.g.visible)return;const a=m.a,t=a.beat+=calm?0:dt;if(state==='menu'){a.yaw=Math.sin(t*.7)*.45+Math.sin(t*.31)*.3;a.nod=Math.sin(t*.9)*.06;a.steer=Math.sin(t*.7)*.35;a.up=Math.max(0,Math.sin(t*.42)-.86)*3.5}else{const n=standings().indexOf(i);a.up=n?.45:1;a.yaw=Math.sin(t*1.3+n)*.4}})}
 let sheetH=300;function size(){const wide=innerWidth>innerHeight,L=$('look');if(wide!==(L.parentNode===$('menu')))wide?$('menu').append(L):$('bio').before(L); // sideways there is room for the designs under the kart
  sheetH=document.querySelector(state==='podium'?'#podium .sheet':'.sheet').offsetHeight||sheetH;R.setSize(innerWidth,innerHeight,false);layout()}addEventListener('resize',size);
+// a phone short of memory can throw the shadow pictures away while the game is in the background, so draw them again on the way back
+$('c').addEventListener('webglcontextrestored',()=>{for(const t of TRACKS)if(t.shade)bake(t,...t.area,t.soft);U.shade.value=TRK.shade});
 
 /* ---------- menus ---------- */
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2.600 0h4.800V7a2.400 2.400 0 0 0-4.800 0z"/></svg>';
