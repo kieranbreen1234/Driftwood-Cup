@@ -51,7 +51,7 @@ h1{font:400 clamp(30px,10vw,64px)/.92 Shrikhand,Georgia,serif;margin:0;color:#ff
 #how{margin:0;font-size:15px;line-height:1.35;min-height:2.7em}#how.hint{font-weight:800;color:#a82a1a}
 #race{font-size:30px;min-height:62px}#cup{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c98f00}#cup:active{box-shadow:0 1px 0 #c98f00}#cup:disabled{background:#b9c9c8;box-shadow:0 5px 0 #8fa3a2}#friends{background:#0b7f86;box-shadow:0 5px 0 #075a60}#friends:active{box-shadow:0 1px 0 #075a60}#home .row .big{padding:0 6px;min-height:52px;font-size:21px}#home .row.one{grid-template-columns:1fr}#cup small,#friends small{font:800 14px/1.2 Figtree,system-ui,sans-serif;margin-left:8px}
 @media (max-width:600px) and (orientation:landscape),(max-width:350px){#tog button,#menu .seg button{font-size:13px}}
-@media (orientation:portrait) and (max-height:600px){#trk{--cw:164px}#trk .pic{height:88px}#home,#garage{gap:10px}.sheet{padding-top:12px}#race{min-height:54px}#home .row .big{min-height:46px}}
+@media (orientation:portrait) and (max-height:600px){.pics .pic{height:44px}.veil .card{padding:12px 18px;gap:9px}#trk{--cw:164px}#trk .pic{height:88px}#home,#garage{gap:10px}.sheet{padding-top:12px}#race{min-height:54px}#home .row .big{min-height:46px}}
 @media (orientation:landscape){#menu{flex-direction:row}
 .hall{padding-bottom:max(14px,env(safe-area-inset-bottom))}h1{font-size:clamp(24px,4.9vw,68px)}
 .sheet{width:min(47%,470px);max-height:none;border-radius:26px 0 0 26px;display:flex;flex-direction:column;padding:12px max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) 18px}
@@ -100,7 +100,7 @@ h1{font:400 clamp(30px,10vw,64px)/.92 Shrikhand,Georgia,serif;margin:0;color:#ff
 @media (orientation:portrait){#hud{--mt:calc(max(12px,env(safe-area-inset-top)) + 170px)}}
 #rush{position:absolute;inset:0;opacity:0;transition:opacity .22s;background:radial-gradient(ellipse at 50% 56%,transparent 48%,var(--rc,#fff) 135%)}
 #msg{position:absolute;left:0;right:0;top:var(--mt);padding:0 10px;text-align:center;font:400 clamp(30px,10vw,40px)/1 Shrikhand,Georgia,serif;opacity:0}
-#msg.on{animation:pop .9s both}#msg.huge{font-size:120px}@media (orientation:portrait){#msg.huge{margin-top:16px}}@media (orientation:portrait) and (max-height:640px){#msg.huge{font-size:84px;margin-top:8px}#hud #tip.low{top:calc(var(--mt) + 82px);font-size:14px;padding:7px 12px}}@media (max-height:300px){#tip{max-width:46%!important;font-size:13px}}
+#msg.on{animation:pop .9s both}#msg.huge{font-size:120px}@media (orientation:portrait){#msg.huge{margin-top:16px}}@media (orientation:portrait) and (max-height:640px){#msg.huge{font-size:84px;margin-top:8px}#hud #tip.low{top:calc(var(--mt) + 76px);font-size:14px;padding:7px 12px}}@media (max-height:300px){#tip{max-width:46%!important;font-size:13px}}
 @keyframes pop{0%{opacity:0;transform:scale(.5)}18%{opacity:1;transform:scale(1.12)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
 #tip{position:absolute;left:50%;top:calc(var(--mt) + 54px);transform:translateX(-50%);background:#fff;color:var(--ink);padding:9px 16px;border-radius:12px;text-shadow:none;width:max-content;max-width:calc(100% - 24px);text-align:center;font-size:15px}#tip.low{top:calc(var(--mt) + 134px)}@media (orientation:landscape){#tip.low{top:auto;bottom:max(16px,env(safe-area-inset-bottom))}}
 #item{position:absolute;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:#07363d55;border:3px solid #ffffff99;pointer-events:auto;touch-action:none;display:grid;place-items:center}
@@ -246,8 +246,8 @@ const WHO=[
 // cool: least seconds between coconuts or waves aimed at you. dodge, get: how often they dodge sunscreen and pick up items. smart: they save items for the right moment
 const DIFF=[
  {n:'Easy',p:.94,gap:[1,.985,.965],mix:false,up:.07,dn:.09,far:0,cap:9,line:[115,5],bend:3.4,boost:[[.9,.7],[1.8,.7]],pow:1.12,pads:0,risk:.25,cool:15,dodge:.3,get:.35,smart:false,slip:0,go:0,beach:1,peak:1,lantern:1},
- {n:'Medium',p:1.11,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,risk:.5,cool:10,dodge:.65,get:.55,smart:true,slip:.05,go:.35,beach:1.02,peak:.975,lantern:1},
- {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:1.02,peak:.974,lantern:1}];
+ {n:'Medium',p:1.11,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,risk:.5,cool:10,dodge:.65,get:.55,smart:true,slip:.05,go:.35,beach:1.02,peak:.975,lantern:.991},
+ {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:1.02,peak:.974,lantern:.992}];
 // snow and city: how the same item looks and what it's called on Snowdrift Peak and in Lantern City. It works the same way
 const RINGPIC=c=>`<circle cx="32" cy="32" r="19" fill="none" stroke="${c}" stroke-width="16"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="14.920 14.920"/><g fill="none" stroke="#07363d" stroke-width="2.500"><circle cx="32" cy="32" r="27.500"/><circle cx="32" cy="32" r="10.500"/></g>`;
 const ITEM={
@@ -469,9 +469,10 @@ function form(p){const n=p.N,A=v=>new Float64Array(n).fill(v),q={eL:A(-HW),eR:A(
   return{a:w.s,b:w.e,len,run:w.run,up:w.side*w.up*Math.PI/180,x:c.x,z:c.z,r2:(r+24)**2}});
  // FORKS: the road divides round an island. s, e: where it starts to widen and is plain again, quick: the side with the shorter, narrower lane (-1 left, 1 right), mid and half: the middle of the island, on that side of the road, and half its width,
  // out: the outer edge of the quick lane, safe: the outer edge of the other. The island itself starts ISLE steps in
+ // nose: how many steps its tip takes to reach full width, for a split soon after a sharp corner, where karts arrive at an angle. Without it the tip is shorter and rounder
  q.forks=(P.FORKS||[]).map(f=>{const len=f.e-f.s,k=f.quick,c=k*f.mid,set=(L,R,i,a,b)=>{if(k<0){L[i]=-a;R[i]=b}else{L[i]=-b;R[i]=a}};
-  for(let u=0;u<=len;u++){const i=(f.s+u)%n,t=sst(0,13,u)*(1-sst(len-13,len,u)),x=Math.min(u,len-u)-ISLE,w=f.half*Math.sin(Math.PI/2*clamp(x/16,0,1));set(q.eL,q.eR,i,lerp(HW,f.out,t),lerp(HW,f.safe,t));q.iL[i]=c-w;q.iR[i]=c+w;q.iG[i]=NEAR*clamp((x+4)/11,0,1);q.odd[i]=1}
-  const a=[k*f.out,k*(f.mid+f.half)].sort((x,y)=>x-y),b=[k*(f.mid-f.half),-k*f.safe].sort((x,y)=>x-y);return{a:f.s,len,quick:a,safe:b,c}});
+  for(let u=0;u<=len;u++){const i=(f.s+u)%n,t=sst(0,13,u)*(1-sst(len-13,len,u)),x=u-ISLE,z=len-u-ISLE,end=x=>Math.sin(Math.PI/2*clamp(x/16,0,1)),w=f.half*Math.min(f.nose?sst(0,f.nose,x):end(x),end(z));set(q.eL,q.eR,i,lerp(HW,f.out,t),lerp(HW,f.safe,t));q.iL[i]=c-w;q.iR[i]=c+w;q.iG[i]=NEAR*Math.min(clamp(f.nose?x/14:(x+4)/11,0,1),clamp((z+4)/11,0,1));q.odd[i]=1}
+  const a=[k*f.out,k*(f.mid+f.half)].sort((x,y)=>x-y),b=[k*(f.mid-f.half),-k*f.safe].sort((x,y)=>x-y);return{a:f.s,len,quick:a,safe:b,c,nose:f.nose}});
  if(!G.length)return p;
  // first=true gives the steepness instead of the height
  const fly=(s,first)=>{for(const g of G){const u=rel(s,g),a=g.run/ds,L=g.e-g.s;if(u<-a||u>L)continue;if(u<=0){const t=u/a+1;return(first?tilt(s):base(s))+(first?2*g.up*t/g.run:g.up*t*t)}
@@ -737,7 +738,7 @@ function cityPlan(){const t=fromCorners(CITY),shape=hills(t);
  return Object.assign(t,{HILL:true,JUMPS:[],high:s=>shape(s,false),grade:s=>shape(s,true),PADS:[{s:36,l:-3},{s:289,l:3.4},{s:546,l:-5},{s:733,l:3}],ROWS:[130,273,442,681],PIECES:{
   SAILS:[{s:609,run:18,up:3,e:671,way:663}],
   WALLS:[{s:489,e:595,run:33,up:70,side:-1}],
-  FORKS:[{s:336,e:402,quick:1,mid:3.85,half:4.05,out:13.1,safe:9.6}],
+  FORKS:[{s:343,e:409,quick:1,mid:3.85,half:4.05,out:13.1,safe:9.6,nose:24}],
   TRAPS:[{k:'tram',s:64,every:8,ph:.1},{k:'tram',s:465,every:8,ph:.6}]}})}
 // a rope or net along one side (d: -1 left, 1 right) just outside where karts can go. lo and hi: its height, and dip: how much it hangs between posts, which stand every 4 steps
 function fence(d,lo,hi,rep,dip=[0,0,0,0]){const v=[],u=[],n=[],ix=[],A=d<0?LAY.wL:LAY.wR,w=s=>lay1(A,s)+d*1.1;for(let i=0;i<=N;i++){const l=w(i),p=at(i,l),g=soil(i);for(const y of[lo,hi]){v.push(p.x,g+y-dip[i%4],p.z);n.push(0,1,0);u.push(i*DS*rep,y===lo?0:1)}const no=j=>noGround(j)||inWall(j)||gates(j,2.1);if(i&&!no(i)&&!no(i-1)){const j=i*2;ix.push(j-2,j-1,j,j-1,j+1,j)}}
@@ -767,7 +768,7 @@ function buildForks(B,{rails,body,top=1.9,dress}){for(const f of LAY.forks){cons
   const m=new T.Mesh(merge([...rim,...fill]),dMat);W.add(m);TRK.cast.push(m);
   dress((parts,u,l=0,r=0,s=1,y=top*1.05)=>{const S=S0+u,p=at(S,f.c+l),g=soil(S);B.put(parts,p.x,g+y,p.z,p.h+r,s,g)},S1-S0);
   // a board for each side, just behind the point: gold with a bolt for the quick, narrow one, blue for the wide one. No writing, so mirrored tracks need nothing extra
-  const u=S0+6,p=at(u,f.c),g=soil(u);B.put([-1,1].map(d=>P(cyl(.13,.13,5.6,6),0xfffaf0,[-d*1.7,2.8,0])),p.x,g,p.z,p.h,1,g);
+  const u=S0+(f.nose?f.nose/2:6),p=at(u,f.c),g=soil(u);B.put([-1,1].map(d=>P(cyl(.13,.13,5.6,6),0xfffaf0,[-d*1.7,2.8,0])),p.x,g,p.z,p.h,1,g);
   for(const d of[-1,1]){const quick=d<0===f.c<0,t=tex(256,120,(c,w,h)=>{c.fillStyle=quick?'#ffc21f':'#1f6fd0';c.fillRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=10;c.strokeRect(5,5,w-10,h-10);c.save();if(d<0){c.translate(w,0);c.scale(-1,1)}c.lineWidth=17;c.lineJoin='miter';c.strokeStyle=quick?'#2b2f3a':'#fff';for(let i=0;i<(quick?2:3);i++){const x=(quick?128:66)+i*48;c.beginPath();c.moveTo(x,26);c.lineTo(x+32,h/2);c.lineTo(x,h-26);c.stroke()}if(quick){c.fillStyle='#e0322f';c.beginPath();for(const[x,y]of[[74,16],[34,66],[60,66],[46,104],[92,50],[64,50],[90,16]])c.lineTo(x,y);c.closePath();c.fill()}c.restore()});
    const m=new T.Mesh(new T.PlaneGeometry(3.7,1.75),new T.MeshBasicMaterial({map:t,side:T.DoubleSide})),q=at(u-.12,f.c+d*1.95);m.position.set(q.x,g+4.6,q.z);m.rotation.y=q.h+Math.PI-d*.2;W.add(m)}}}
 // on the mountain the snow rises a little beyond the fence
@@ -1035,7 +1036,9 @@ function harbour({B,H,G,L,put,st,lamp,taken,quay,SEA,level,wall,air}){const{ambe
  buildForks(B,{rails:[0xff4f9a,CREAM],body:[0x5d57a0,0x7d78c4,0x4a458a],top:1.3,dress:(pt,len)=>{const f=LAY.forks[0],mid=len/2,spot=u=>{const s=f.a+ISLE+.02+u,p=at(s,f.c);return{...p,g:soil(s)}};
   const tq=0x4fb7a4,t2=0x2f8f8a;pt([P(cyl(3.5,3.8,.9,12),0x8d88d2,[0,.3,0]),P(ball,tq,[0,2,0],[0,0,0],[3,2,3.5]),P(ball,t2,[0,1.75,0],[0,0,0],[3.25,1.1,3.75]),...Array.from({length:7},(_,i)=>P(dot,0x8fe0c8,[i?Math.sin(i*1.047)*1.7:0,i?3.35:3.92,i?Math.cos(i*1.047)*1.9:0],[0,0,0],[.72,.3,.72])),P(ball,0x8fd6b4,[0,2.1,4.1],[0,0,0],[1.05,1,1.2]),...[-1,1].flatMap(d=>[P(dot,0x14264a,[d*.75,2.5,4.7],[0,0,0],[.2,.25,.2]),P(dot,0x8fd6b4,[d*2.6,.9,2.3],[0,d*.5,0],[.95,.6,1.4]),P(dot,0x8fd6b4,[d*2.5,.9,-2.4],[0,-d*.5,0],[.85,.55,1.2])]),P(cyl(.5,.8,2.4,8),0x8d88d2,[0,4.6,0])],mid,0,0,1,1);
   const m=spot(mid);G.put([P(ball,0xfff0c8,[0,0,0],[0,0,0],[2.5,2.5,2.5])],m.x,m.g+8.6,m.z,0,1,0);lamp(m.x,m.g+8.6,m.z,10,0xffdf9a,m.g,26);for(let i=0;i<9;i++)B.put([P(dot,0xd9b87a,[0,0,0],[0,0,0],[.5,.5,.12])],m.x+Math.sin(i*2.4)*2.42*Math.cos(i*.33-1.2),m.g+8.6+2.42*Math.sin(i*.33-1.2),m.z+Math.cos(i*2.4)*2.42*Math.cos(i*.33-1.2),i*2.4,1,-99);
-  for(const u of[8,15,len-15,len-8]){pt([P(pole(.16,6),DK),P(box(3,.14,.14),DK,[0,5.4,0]),P(box(.14,.14,3),DK,[0,4.4,0])],u);const p=spot(u);[[1.4,5.3,0],[-1.4,5.3,0],[0,4.3,1.4],[0,4.3,-1.4]].forEach(([x,y,z],i)=>{const c=mix4[(i+u|0)%5],w=p.h,X=p.x+Math.cos(w)*x+Math.sin(w)*z,Z2=p.z-Math.sin(w)*x+Math.cos(w)*z;G.put(paper(c,i%2,1.1),X,p.g+1.3+y,Z2,w,1,0,i);lamp(X,p.g+y+.4,Z2,3,c,p.g,8)})}}});
+  // a gold light on the very tip, so it's easy to see from the corner before
+  {const p=spot(3);B.put([P(cyl(.2,.26,1.5,8),DK,[0,.75,0])],p.x,p.g,p.z,0,1,p.g);G.put([P(ball,0xffd23f,[0,0,0],[0,0,0],[.5,.5,.5])],p.x,p.g+1.85,p.z,0,1,0);lamp(p.x,p.g+1.85,p.z,4,0xffc23a,p.g,9)}
+  for(const u of[16,len-15,len-8]){pt([P(pole(.16,6),DK),P(box(3,.14,.14),DK,[0,5.4,0]),P(box(.14,.14,3),DK,[0,4.4,0])],u);const p=spot(u);[[1.4,5.3,0],[-1.4,5.3,0],[0,4.3,1.4],[0,4.3,-1.4]].forEach(([x,y,z],i)=>{const c=mix4[(i+u|0)%5],w=p.h,X=p.x+Math.cos(w)*x+Math.sin(w)*z,Z2=p.z-Math.sin(w)*x+Math.cos(w)*z;G.put(paper(c,i%2,1.1),X,p.g+1.3+y,Z2,w,1,0,i);lamp(X,p.g+y+.4,Z2,3,c,p.g,8)})}}});
  // the round tower. The road runs round its outside, so the wall below and the roof above are shaped to fit the road
  {const{x,z,r}=TOWER,col=0x8076d8,trim=0xd9b87a,g0=level(x,z-30)-4,top=45,n=28,o=[],w=2*Math.PI*r/n;
   const ringOf=(r,y0,y1,n,rows,c)=>{for(let i=0;i<n;i++){const a=(i+.5)/n*6.2832;H.put([slab(2*r*Math.tan(Math.PI/n)+.02,y1-y0,2,1,rows,c,[0,(y0+y1)/2,r],[0,0,0],i)],x,0,z,a,1,y0-30);if(i%2)B.put([P(box(.9,y1-y0,.9),trim,[0,(y0+y1)/2,r+.1])],x,0,z,i/n*6.2832,1,g0)}};
@@ -1109,7 +1112,7 @@ function useTrack(i,flip=false){const t=TRACKS[i]||TRACKS[0],set=p=>({N,DS,PT,PA
 const ONLINE={project:'',key:'',db:''},online=!!(ONLINE.project&&ONLINE.key);
 const SPEED=[[.84,'relaxed','Relaxed'],[1,'standard','Standard'],[1.18,'fast','Fast']]; // each race speed has its own lists, because it changes lap times
 // quickest lap that could possibly be real, in milliseconds: a perfect lap with a soda rocket running all the way round. shared-times-rules.txt has the same numbers
-const FLOOR={beach:{relaxed:22200,standard:18600,fast:15700},peak:{relaxed:29800,standard:24800,fast:21000},lantern:{relaxed:29000,standard:24000,fast:20500}};
+const FLOOR={beach:{relaxed:22200,standard:18600,fast:15700},peak:{relaxed:29800,standard:24800,fast:21000},lantern:{relaxed:28100,standard:23600,fast:20000}};
 // list: which shared list a track uses. When a track changes shape, give it a new list and a new key (its best lap on this phone). The old ones stay saved, and the card still shows them
 const boardId=(t,flip,v,old)=>TRACKS[t][old?'id':'list']+(flip?'_mirror':'')+'_'+SPEED[v][1],listed=b=>TRACKS.some(q=>b.startsWith(q.list+'_'));
 // my best lap on each list {t: milliseconds, w: driver}, the lists still to be sent {list: tries}, my nickname, and who this phone is online
@@ -1973,14 +1976,14 @@ $('tstop').onclick=async()=>{nickSays('Removing your times…');try{if(phone){co
 function podium(){const s=standings(),n=s.indexOf(cup.who);cupOn=false;useTrack(0);state='podium';hush();quiet(.2);all=[];clearItems();drawBalls();sp.fill(0);sg.attributes.position.needsUpdate=true;ang=0;
  const a=at(STAGE);stage.position.set(a.x,0,a.z);stage.rotation.y=a.h;
  models.forEach((m,i)=>{const q=s.indexOf(i),on=q>=0&&q<3;m.g.visible=on;m.sh.visible=false;if(!on)return;wear(i,i===cup.who?pref.look:0);const p=at(STAGE,STEPS[q][0]);m.g.position.set(a.x-Math.cos(a.h)*STEPS[q][0],STEPS[q][1],a.z+Math.sin(a.h)*STEPS[q][0]);m.g.rotation.set(0,a.h,0);tidy(m);m.wh.forEach(w=>w.h.rotation.y=0)});
- $('pdt').textContent=['You won the cup!','Second in the cup','Third in the cup','Fourth in the cup'][n];$('got').hidden=!cup.got;if(cup.got)$('got').textContent=`Unlocked: the ${LOOKS[cup.got].n} kart design${cup.got===3?`, and a new driver, ${WHO[4].n}`:''}. Pick ${cup.got===3?'them':'it'} on the main menu.`;
+ $('pdt').textContent=['You won the cup!','Second in the cup','Third in the cup','Fourth in the cup'][n];$('got').hidden=!cup.got;if(cup.got)$('got').textContent=`Unlocked: the ${LOOKS[cup.got].n} kart design${cup.got===3?`, and a new driver, ${WHO[4].n}`:''}. Tap Change on the main menu to use ${cup.got===3?'them':'it'}.`;
  $('pdr').classList.add('pts');$('pdr').innerHTML=table(s);show('podium');size();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>state==='podium'&&beep(f,i>2?.6:.2,.3,f),i*170))}
 $('pdq').onclick=()=>{keepCup(null);home()};$('pdn').onclick=()=>{keepCup(null);home();cupCard()};
 let conf=0;function cheer(dt){if(!calm&&(conf-=dt)<0){conf=.07;const a=at(STAGE),l=rnd(-6,6),d=rnd(-2,4);puff(a.x-Math.cos(a.h)*l+Math.sin(a.h)*d,7.5,a.z+Math.sin(a.h)*l+Math.cos(a.h)*d,rnd(-1,1),rnd(-1,0),rnd(-1,1),2.6,rnd(.1,.17),[0xff5440,0xffc22e,0x1fd6ff,0xff9fbd,0xffffff][Math.random()*5|0],1.6)}stepPuffs(dt)}
 /* ---------- racing friends live ---------- */
 // Every phone drives its own kart and tells the others where it is ten times a second, through Google's live database. So your own steering never waits for the internet.
 // Friends' karts are drawn where they should be right now, worked out from the last message. Whoever is hit by an item decides that it hit, on their own phone.
-const live=online&&!!ONLINE.db,SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-',VERSION=3; // raise VERSION when phones with the old game could no longer race phones with the new one
+const live=online&&!!ONLINE.db,SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-',VERSION=4; // raise VERSION when phones with the old game could no longer race phones with the new one
 const LETTERS='BCDFGHJKMNPQRSTVWXYZ'; // no vowels, so codes don't spell anything
 const SEND=.1,LIMIT=45; // seconds between messages; seconds the others get once the first kart is home
 let fb=null,loading=null,skew=0,linked=false,room=null,idle=0,wake=[],timed=false; // room: {code, seat, seats, set, go, n, off}. n: number of the last race driven, w: my driver, off: how to stop listening
