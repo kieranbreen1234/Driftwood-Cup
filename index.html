@@ -498,7 +498,7 @@ function beach(){seed=4117;
  const a0=at(0),board=(c,c2)=>[P(ball,c,[0,1.7,0],[0,0,0],[.42,1.7,.09]),P(ball,c2,[0,1.7,.03],[0,0,0],[.09,1.6,.085])];
  put([P(cyl(.5,.72,9,9),0xa9794c,[-11.8,4.4,0],[0,0,.04]),P(cyl(.5,.72,9.2,9),0x946640,[11.8,4.4,0],[0,0,-.05]),P(cyl(.4,.46,26,9),0xb98a5a,[0,8.4,0],[0,0,1.56]),P(cyl(.3,.34,25,8),0xa9794c,[0,4.75,-.1],[0,0,1.58],[.6,1,.6]),P(cyl(.12,.3,2.2,6),0x946640,[-11.2,7,0],[0,0,-.9]),P(cyl(.12,.3,2.2,6),0xa9794c,[11.2,7.2,0],[0,0,.9]),
   ...[-1,1].flatMap(d=>[...place(board(0xffc22e,0xff5440),d*13.4,.1,.5,d*.2,1.6),...place(board(0x35c5cf,0xffffff),d*14.6,.1,.3,-d*.3,1.45),P(new T.TorusGeometry(.85,.26,8,14),0xffffff,[d*11.8,3.1,.75]),P(new T.TorusGeometry(.86,.27,8,5,.8),0xff5440,[d*11.8,3.1,.75]),P(new T.TorusGeometry(.86,.27,8,5,.8),0xff5440,[d*11.8,3.1,.75],[0,0,3.14]),...place(flag(3.4,d>0?0x12a5a8:0xffc22e,1.9),d*11.8,8.6,0)])],a0.x,a0.z,a0.h);
- const banT=bannerT('#ff5440','Driftwood Cup'),sign=(t,w,x,y,z,r,back)=>{const b=new T.Mesh(new T.PlaneGeometry(w,w*3/16),new T.MeshLambertMaterial({map:t,emissive:0x221210}));b.position.set(x,y,z);b.rotation.y=r;W.add(b);TRK.signs.push(b);return b};
+ const banT=bannerT('#ff5440','Driftwood Cup'),sign=(t,w,x,y,z,r,back)=>{const b=new T.Mesh(new T.PlaneGeometry(w,w*3/16),new T.MeshLambertMaterial({map:t,emissive:0x5a5a5a,emissiveMap:t}));b.position.set(x,y,z);b.rotation.y=r;W.add(b);TRK.signs.push(b);return b};
  for(const s of[0,Math.PI])sign(banT,16,a0.x+Math.sin(a0.h)*(s?-.08:.08),6.6,a0.z+Math.cos(a0.h)*(s?-.08:.08),a0.h+s);
  for(let r=0;r<4;r++){const p=at(-26,-(WALL+5+r*2.2));B.put([P(box(2.2,1+r,38),r%2?0xfff8ea:0x12a5a8,[0,(1+r)/2,0]),P(box(.5,.18,38),0xc79b6b,[.6,1.1+r,0])],p.x,0,p.z,p.h);for(let j=0;j<20;j++)if(sr()<.86){const q=at(-26+(j-9.5)*1.42,-(WALL+5+r*2.2));B.put(fan(sr()*5|0,shirts[sr()*6|0]),q.x,1+r,q.z,p.h+Math.PI/2+sn(-.3,.3),sn(.78,.95),0,sn(0,6))}}
  {const p=at(-26,-(WALL+9)),h=p.h,o=(x,z)=>[p.x+Math.cos(h)*x+Math.sin(h)*z,p.z-Math.sin(h)*x+Math.cos(h)*z];const st=[];for(let i=0;i<10;i++)st.push(P(box(9.6,.14,3.8),i%2?0xfff8ea:0xff5440,[0,8.3,-17.1+i*3.8],[0,0,-.12]));for(const z of[-18,0,18])for(const x of[-4.4,4.4])st.push(P(pole(.14,x<0?8.7:7.8),0xf4efe2,[x,0,z]));B.put(st,p.x,0,p.z,h);for(const z of[-19,-6,7,19]){const[a,b]=o(4.8,z);B.put(flag(2,shirts[(z+19)%6],1.4),a,7.8,b,h,1,0,z)}}
@@ -681,7 +681,7 @@ function mountain(){seed=9203;
 }
 // the mountain's landmarks, one for each part of the lap: lit village, frozen waterfall, ice cave, ski lift, giant snowman and cocoa lodge
 function peakMarks({B,put,lamp,lamps,lights,flag,stand,land,inCreek,bed,ice,CAVE,wood,CREAM,RED,BLUE,GOLD,SNOW}){
- const DARK=0x5d3f30,WARM=0xffd58c,sign=(t,w,x,y,z,r)=>{const b=new T.Mesh(new T.PlaneGeometry(w,w*3/16),new T.MeshLambertMaterial({map:t,emissive:0x2a2430}));b.position.set(x,y,z);b.rotation.y=r;W.add(b);TRK.signs.push(b)};
+ const DARK=0x5d3f30,WARM=0xffd58c,sign=(t,w,x,y,z,r)=>{const b=new T.Mesh(new T.PlaneGeometry(w,w*3/16),new T.MeshLambertMaterial({map:t,emissive:0x5a5a5a,emissiveMap:t}));b.position.set(x,y,z);b.rotation.y=r;W.add(b);TRK.signs.push(b)};
  // a lit window: glass that glows, a frame, and a halo. M: where the building stands
  const glow=(x,y,z,r,s,L)=>{for(const[a,b,c,w,h,t=0]of L){const X=x+(Math.cos(r)*a+Math.sin(r)*c)*s,Z=z+(-Math.sin(r)*a+Math.cos(r)*c)*s;lights.push(...place([P(box(w,h,.12),WARM,[0,0,0],[0,t,0])],X,y+b*s,Z,r,s));}},
   frame=L=>L.flatMap(([a,b,c,w,h,t=0])=>[P(box(w+.34,h+.3,.1),CREAM,[a,b,c-.02*Math.cos(t)],[0,t,0]),P(box(.1,h,.18),CREAM,[a,b,c+.02],[0,t,0]),P(box(w+.6,.2,.4),SNOW,[a,b-h/2-.16,c+.1],[0,t,0])]),
@@ -748,17 +748,17 @@ function peakMarks({B,put,lamp,lamps,lights,flag,stand,land,inCreek,bed,ice,CAVE
 
 /* ---------- choosing a track ---------- */
 const TRACKS=[
- {n:'Driftwood Beach',id:'beach',icon:'<path fill="#7fdde0" d="M0 0h32v32H0z"/><circle cx="22" cy="10" r="5" fill="#ffc22e"/><path fill="#12a5a8" d="M0 16h32v7H0z"/><path fill="#f6dca0" d="M0 23q9-6 18-2t14 0v11H0z"/>',key:'best2',dust:0xf0d294,haze:0xcdeee6,fog:[170,820],hemi:[0xd9f1ff,0xe8c48c,.70],sun:[0xffe6b8,.70,-70,62,-45],dark:0x8f9cc4,shine:[0xc4ecff,0xd9b98a],area:[-20,-10,470],soft:1.3,map:[-13*Z,-10*Z,.72/Z],build:beach,
+ {n:'Driftwood Beach',id:'beach',icon:'<path fill="#7fdde0" d="M0 0h32v32H0z"/><circle cx="22" cy="10" r="5" fill="#ffc22e"/><path fill="#12a5a8" d="M0 16h32v7H0z"/><path fill="#f6dca0" d="M0 23q9-6 18-2t14 0v11H0z"/>',key:'best2',dust:0xf0d294,haze:0xcdeee6,fog:[170,820],hemi:[0xd9f1ff,0xe8c48c,.70],sun:[0xffe6b8,.70,-70,62,-45],dark:0x8f9cc4,rut:0xb08d56,shine:[0xc4ecff,0xd9b98a],area:[-20,-10,470],soft:1.3,map:[-13*Z,-10*Z,.72/Z],build:beach,
   plan(){const ctrl=[[0,74],[48,73],[88,60],[104,26],[88,-8],[54,-14],[34,-36],[46,-66],[26,-94],[-14,-92],[-34,-64],[-30,-28],[-48,-2],[-82,-10],[-116,-6],[-130,28],[-108,62],[-56,74]];
    const curve=new T.CatmullRomCurve3(ctrl.map(p=>new T.Vector3(p[0]*Z,0,p[1]*Z)),true,'centripetal'),N=600,DS=curve.getLength()/N;
    return{N,DS,PT:dress(curve.getSpacedPoints(N).slice(0,N).map(p=>({x:p.x,z:p.z})),DS),HILL:false,JUMPS:[],high:()=>0,grade:()=>0,PADS:[{s:52,l:-3},{s:352,l:2},{s:560,l:3}],ROWS:[34,165,300,425]}}},
- {n:'Snowdrift Peak',id:'peak',icon:'<path fill="#7db4ee" d="M0 0h32v32H0z"/><path fill="#8995b3" d="M-2 30 13 6l15 24z"/><path fill="#fff" d="m13 6 6 9.500-3-1.500-3 3-3-3-3 1.500z"/><path fill="#f3f8ff" d="M0 25q10-5 18-1t14-1v9H0z"/>',key:'best_peak',dust:0xffffff,haze:0xcbb9e0,fog:[150,760],dark:0xa3a8de,shine:[0xe6cdf2,0x8f8ac0],area:[9,0,440],soft:1.8,hemi:[0xd6dcff,0xb9a4d4,.74],sun:[0xffc191,.66,95,56,-30],map:[10,0,.53],build:mountain,plan:peakPlan}];
+ {n:'Snowdrift Peak',id:'peak',icon:'<path fill="#7db4ee" d="M0 0h32v32H0z"/><path fill="#8995b3" d="M-2 30 13 6l15 24z"/><path fill="#fff" d="m13 6 6 9.500-3-1.500-3 3-3-3-3 1.500z"/><path fill="#f3f8ff" d="M0 25q10-5 18-1t14-1v9H0z"/>',key:'best_peak',dust:0xffffff,haze:0xcbb9e0,fog:[150,760],dark:0xbbbfe9,rut:0x8b9fcb,shine:[0xe6cdf2,0x8f8ac0],area:[9,0,440],soft:1.8,hemi:[0xd6dcff,0xb9a4d4,.74],sun:[0xffc191,.66,95,56,-30],map:[10,0,.53],build:mountain,plan:peakPlan}];
 // flip: race it mirrored. The scenery is the same, turned over like a reflection, with the writing turned back so it still reads properly
 const trackName=(i,flip)=>TRACKS[i].n+(flip?', mirrored':''),bestKey=()=>TRK.key+(FLIP?'_mirror':'');
 function useTrack(i,flip=false){const t=TRACKS[i]||TRACKS[0],set=p=>({N,DS,PT,PADS,ROWS,JUMPS,HILL,high,grade}=p);if(TRK)TRK.g.visible=false;TRK=t;FLIP=flip;set(t.p=t.p||t.plan());
  S.fog.color.set(t.haze);S.fog.near=t.fog[0];S.fog.far=t.fog[1];hemi.color.set(t.hemi[0]);hemi.groundColor.set(t.hemi[1]);hemi.intensity=t.hemi[2];sun.color.set(t.sun[0]);sun.intensity=t.sun[1];sun.position.set(flip?-t.sun[2]:t.sun[2],t.sun[3],t.sun[4]);
  if(!t.g){t.signs=[];t.cast=[];t.hi=[];t.tick=[];t.fall=[t.sun[2]/t.sun[3],t.sun[4]/t.sun[3]];t.g=new T.Group();S.add(t.g);W=t.g;t.build();W=S;bake(t,...t.area,t.soft)}for(const m of t.hi)m.visible=!U.lo.value;
- U.shade.value=t.shade;U.box.value.set(...t.box,flip?-1:1);U.dark.value.set(t.dark);U.fall.value.set(...t.fall);U.fall2.value.set(flip?-t.fall[0]:t.fall[0],t.fall[1]);U.gA.value.set(t.shine[0]);U.gB.value.set(t.shine[1]);U.sunD.value.copy(sun.position).normalize();t.g.visible=true;t.g.scale.x=flip?-1:1;for(const b of t.signs)b.scale.x=flip?-1:1;if(flip)set(t.q=t.q||mirror(t.p));best=mem.get(bestKey(),null);placeBalls();drawMap()}
+ U.shade.value=t.shade;U.box.value.set(...t.box,flip?-1:1);U.dark.value.set(t.dark);rutC.value.set(t.rut);U.fall.value.set(...t.fall);U.fall2.value.set(flip?-t.fall[0]:t.fall[0],t.fall[1]);U.gA.value.set(t.shine[0]);U.gB.value.set(t.shine[1]);U.sunD.value.copy(sun.position).normalize();t.g.visible=true;t.g.scale.x=flip?-1:1;for(const b of t.signs)b.scale.x=flip?-1:1;if(flip)set(t.q=t.q||mirror(t.p));best=mem.get(bestKey(),null);placeBalls();drawMap()}
 
 /* ---------- shared best times ---------- */
 // which online lists to use (Google Firebase). project and key switch on shared best times, and db (the live database's address) also switches on racing friends.
@@ -799,7 +799,7 @@ const mb=new T.SphereGeometry(1,14,10),sb=new T.SphereGeometry(1,9,7),shadeOf=(c
 const on=(j,gl,parts,fl=0)=>parts.map(p=>({...p,mv:[j,gl,fl]}));
 // a rod between two points
 const rod=(a,b,r,c,r2=r,n=7)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),L=d.length(),p=P(new T.CylinderGeometry(r2,r,L,n),c);p.m.compose(A.add(B).multiplyScalar(.5),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()),new T.Vector3(1,1,1));return p};
-const rbox=(w,h,d,r=.06)=>{const s=new T.Shape(),a=w/2-r,b=h/2-r,q=r*.9;s.moveTo(-a+q,-b);s.lineTo(a-q,-b);s.quadraticCurveTo(a,-b,a,-b+q);s.lineTo(a,b-q);s.quadraticCurveTo(a,b,a-q,b);s.lineTo(-a+q,b);s.quadraticCurveTo(-a,b,-a,b-q);s.lineTo(-a,-b+q);s.quadraticCurveTo(-a,-b,-a+q,-b);const g=new T.ExtrudeGeometry(s,{depth:d-2*r,bevelSize:r,bevelThickness:r,bevelSegments:2,curveSegments:2});g.translate(0,0,-d/2+r);return g};
+const rbox=(w,h,d,r=.06)=>{const s=new T.Shape(),a=w/2-r,b=h/2-r,q=r*.9;s.moveTo(-a+q,-b);s.lineTo(a-q,-b);s.quadraticCurveTo(a,-b,a,-b+q);s.lineTo(a,b-q);s.quadraticCurveTo(a,b,a-q,b);s.lineTo(-a+q,b);s.quadraticCurveTo(-a,b,-a,b-q);s.lineTo(-a,-b+q);s.quadraticCurveTo(-a,-b,-a+q,-b);const g=new T.ExtrudeGeometry(s,{depth:d-2*r,bevelSize:r,bevelThickness:r,bevelSegments:2,curveSegments:2});g.translate(0,0,-d/2+r);g.sz=[w,h,d];return g};
 // a smooth shell through a row of slices. Each slice: [place along, half width, bottom, top]
 function shell(L,{x=0,grow=0,wide=1,p=2.7,m=18}={}){const v=[],ix=[];L.forEach(([z,w,b,t],i)=>{for(let j=0;j<=m;j++){const a=j/m*6.28319,c=Math.cos(a),s=Math.sin(a),f=q=>Math.sign(q)*Math.abs(q)**(2/p);v.push(x+(w+grow)*wide*f(c),(b+t)/2+((t-b)/2+grow)*f(s),z);if(i&&j){const k=i*(m+1)+j;ix.push(k-1,k-m-2,k,k,k-m-2,k-m-1)}}});
  for(const i of[0,L.length-1]){const o=v.length/3,[z,w,b,t]=L[i];v.push(x,(b+t)/2,z);for(let j=0;j<m;j++){const k=i*(m+1)+j;i?ix.push(o,k,k+1):ix.push(o,k+1,k)}}
@@ -855,8 +855,8 @@ function body(w,look){const k=w.kart,dark=shadeOf(k,.7),lite=mixOf(k,0xffffff,.3
    ...on(0,2,[P(rbox(.78,.62,.15,.06),IR,[0,.94,-.66],[-.2,0,0]),P(rbox(.7,.14,.6,.06),IR,[0,.6,-.36]),...[-1,1].map(s=>P(rbox(.1,.4,.34,.045),0x3a444d,[s*.38,.84,-.54],[-.2,0,0])),rod([0,.86,.62],[0,1.09,.35],.035,IR)]),...on(0,1,[P(rbox(.56,.05,.02,.008),lite,[0,1.19,-.77],[-.2,0,0])]),...on(9,2,[P(new T.TorusGeometry(.2,.036,7,20),IR,[0,1.1,.33],[-.6,0,0]),P(box(.34,.035,.03),ST,[0,1.1,.33],[-.6,0,0]),P(sb,k,[0,1.105,.34],[-.6,0,0],[.06,.06,.03])])];
  return[...style,...frame,...driver(w),...wheelP(.32,hub,5),...wheelP(.32,hub,6),...wheelP(.44,hub,7),...wheelP(.44,hub,8)]}
 // a rough copy for casting shadows: tiny parts left out and round parts simplified
-const rough=(L,big=.13)=>L.filter(p=>{const e=p.m.elements;p.g.boundingSphere||p.g.computeBoundingSphere();return p.g.boundingSphere.radius*Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]))>big}).map(p=>({...p,g:p.g===ball||p.g===mb?(big<.1?sb:dot):p.g===sb?(big<.1?dot:bit):p.g}));
-const looks={},rig0=()=>JOINTS.map(()=>new T.Matrix4()),model=(i,look)=>{const id=i+'_'+look;if(!looks[id]){const L=body(WHO[i],look);looks[id]=[merge(L),merge(rough(L)),merge(rough(L,.09))]}return looks[id]};
+const rough=(L,big=.13)=>L.filter(p=>{const e=p.m.elements;p.g.boundingSphere||p.g.computeBoundingSphere();return p.g.boundingSphere.radius*Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]))>big}).map(p=>({...p,g:p.g===ball||p.g===mb?(big<.1?sb:dot):p.g===sb?(big<.1?dot:bit):big>.1&&p.g.sz?box(...p.g.sz):big>.1&&p.g.type==='LatheGeometry'?(p.g.p=p.g.p||(p.g.computeBoundingBox(),cyl(.37,.37,p.g.boundingBox.max.y-p.g.boundingBox.min.y,9))):p.g}));
+const looks={},rig0=()=>JOINTS.map(()=>new T.Matrix4()),model=(i,look)=>{const id=i+'_'+look;if(!looks[id]){const L=body(WHO[i],look);looks[id]=[merge(L),merge(rough(L,.2)),merge(rough(L,.09))]}return looks[id]};
 // put a design on one driver's kart
 function wear(i,look){const m=models[i];if(m.look===look)return;m.look=look;[m.full,m.low.geometry,m.far]=model(i,look);m.skin.geometry=m.full}
 // paint and metal pick up the sky, fur catches the light at its edges, and everything darkens as it passes through shade
@@ -882,19 +882,19 @@ function makeKart(w,i){const g=new T.Group(),b=new T.Object3D(),bone=rig0(),[G,Q
 const tidy=m=>{m.b.rotation.set(0,0,0);m.b.position.y=0;m.b.scale.set(1,1,1);m.ring.visible=m.dizzy.visible=false;Object.assign(m.a,{lean:0,fwd:0,yaw:0,nod:0,tilt:0,up:0,steer:0})}; // no wobble, ring or stars left over from a race
 // work out where every joint is
 const jq=new T.Quaternion(),je=new T.Euler(),jp=new T.Vector3(),j1=new T.Vector3(1,1,1),jx=new T.Vector3(0,.565,.825);
-function rig(m){const J=m.bone,a=m.a,b=m.b,put=(n,from)=>{const p=JOINTS[n];jp.set(-p[0],-p[1],-p[2]).applyQuaternion(jq);J[n].makeRotationFromQuaternion(jq);J[n].setPosition(p[0]+jp.x,p[1]+jp.y,p[2]+jp.z);J[n].premultiply(J[from])},turn=(n,from,x,y,z)=>{jq.setFromEuler(je.set(x,y,z,'YXZ'));put(n,from)},hop=Math.sin(a.beat*9);
+function rig(m){const J=m.bone,a=m.a,b=m.b,put=(n,from)=>{const p=JOINTS[n];jp.set(-p[0],-p[1],-p[2]).applyQuaternion(jq);J[n].makeRotationFromQuaternion(jq);J[n].setPosition(p[0]+jp.x,p[1]+jp.y,p[2]+jp.z);J[n].premultiply(J[from])},turn=(n,from,x,y,z,o='YXZ')=>{jq.setFromEuler(je.set(x,y,z,o));put(n,from)},hop=Math.sin(a.beat*9);
  b.updateMatrix();J[0].copy(b.matrix);turn(1,0,a.fwd-a.up*.08,0,a.lean);J[1].elements[13]+=a.up*Math.abs(hop)*.1;turn(2,1,a.nod-a.up*.12+a.up*hop*.08,a.yaw,a.tilt);
- for(const s of[-1,1]){const n=s<0?3:4,u=a.up*(s<0||a.up>.6?1:.25);m.crab?turn(n,1,-u*.25,0,s*(u*.3*hop-a.steer*s*.12)-u*s*.15):turn(n,1,-u*(1.9+.35*hop*s)+a.steer*s*.2,0,s*u*.42)}jq.setFromAxisAngle(jx,-a.steer*1.3);put(9,0);
+ for(const s of[-1,1]){const n=s<0?3:4,u=a.up*(s<0||a.up>.6?1:.25);m.crab?turn(n,1,-u*.25,0,s*(u*.3*hop-a.steer*s*.12)-u*s*.15):turn(n,1,-u*(1.75+.2*hop*s)+a.steer*s*.2,0,-s*u*(.95-.25*hop),'ZYX')}jq.setFromAxisAngle(jx,-a.steer*1.3);put(9,0);
  for(let i=0;i<4;i++){jq.setFromEuler(je.set(m.wh[i].m.rotation.x,m.wh[i].h.rotation.y,0,'YXZ'));J[5+i].compose(jp.set(...JOINTS[5+i]),jq,j1)}}
 // what the driver does: leans into drifts, looks into bends and at anyone close by, holds on over jumps, and celebrates a win
 function act(k,dt){const a=k.mod.a,r=k.r,h=r.mv-r.slide,s=Math.sin(h),c=Math.cos(h),e=ease(7,dt);let yaw=-k.steer*.45-k.dir*.25,best=81,up=0;a.beat+=dt;
  for(const o of all)if(o!==k){const dx=o.r.x-r.x,dz=o.r.z-r.z,d=dx*dx+dz*dz;if(d<best&&Math.abs(o.r.gy-r.gy)<3){const w=Math.atan2(dx*c-dz*s,dx*s+dz*c);if(Math.abs(w)<1.9||(Math.abs(w)<2.7&&Math.sin(a.beat*1.3)>.2)){best=d;yaw=clamp(w,-1.25,1.25)}}}
  if(k.fin!=null){const n=all.filter(o=>o!==k&&o.fin!=null&&o.fin<k.fin).length;up=n?n<3?.5:0:1;if(up)yaw=Math.sin(a.beat*1.6)*.5}else if(k.hurt>0)up=.9;else if(r.y>.9)up=.75;
- if(calm&&k.fin!=null)up=Math.min(up,.4);const L=rush(k);a.yaw+=(yaw-a.yaw)*e;a.up+=(up-a.up)*ease(9,dt);a.steer+=(k.steer-a.steer)*ease(12,dt);a.lean+=((k.dir?-k.dir*(.2+.1*k.steer*k.dir):-k.steer*.1*clamp(k.v/20,0,1))-a.lean)*ease(8,dt);a.fwd+=((L?-.06-.05*L:k.dir?.07:0)-a.fwd)*ease(6,dt);a.tilt+=(-a.lean*.55-a.tilt)*e;a.nod+=((L?.05:0)+k.bob*.05*Math.sin(clock*24)-a.nod)*e}
+ if(calm&&k.fin!=null)up=Math.min(up,.4);const L=rush(k);a.yaw+=(yaw-a.yaw)*e;a.up+=(up-a.up)*ease(9,dt);a.steer+=(k.steer-a.steer)*ease(12,dt);a.lean+=((k.dir?k.dir*(.2+.1*k.steer*k.dir):k.steer*.1*clamp(k.v/20,0,1))-a.lean)*ease(8,dt);a.fwd+=((L?-.06-.05*L:k.dir?.07:0)-a.fwd)*ease(6,dt);a.tilt+=(-a.lean*.55-a.tilt)*e;a.nod+=((L?.05:0)+k.bob*.05*Math.sin(clock*24)-a.nod)*e}
 
 /* ---------- podium ---------- */
 const STAGE=15,STEPS=[[0,1.75],[2.85,1.2],[-2.85,.75]],stage=new T.Group(); // where it stands on the beach; for 1st, 2nd and 3rd: how far to the side and how high
-for(const[i,[l,y]]of STEPS.entries()){const c=[0xffc22e,0xd7e3ea,0xe39a5b][i],m=new T.Mesh(merge([P(box(2.75,y,4.1),0xffffff,[-l,y/2,0]),P(box(2.85,.16,4.2),c,[-l,y-.08,0])]),dMat),n=new T.Mesh(new T.PlaneGeometry(y*.72,y*.72),new T.MeshLambertMaterial({transparent:true,map:tex(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#07363d';g.font='800 116px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,w/2,h/2+8)})}));n.position.set(-l,y*.46,2.07);stage.add(m,n)}
+for(const[i,[l,y]]of STEPS.entries()){const c=[0xffc22e,0xd7e3ea,0xe39a5b][i],m=new T.Mesh(merge([P(box(2.75,y,4.1),0xffffff,[-l,y/2,0]),P(box(2.85,.16,4.2),c,[-l,y-.07,0])]),dMat),n=new T.Mesh(new T.PlaneGeometry(y*.72,y*.72),new T.MeshLambertMaterial({transparent:true,map:tex(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#07363d';g.font='800 116px Figtree, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,w/2,h/2+8)})}));n.position.set(-l,y*.46,2.07);stage.add(m,n)}
 stage.visible=false;S.add(stage);
 
 /* ---------- particles and skid marks ---------- */
@@ -925,8 +925,10 @@ function stepPuffs(dt){let i=0;for(const p of ps){if(p.l<=0)continue;p.l-=dt;if(
  pq.instanceCount=i;for(const n of['a','v','c'])pq.attributes[n].needsUpdate=true}
 const smoke=(x,y,z,vx,vz,s,c,f=0,l=.55,up=1.6)=>puff(x,y,z,vx,up,vz,rnd(l*.7,l*1.2),s*rnd(.75,1.25),c,-.8,f,SMOKE);
 const ringAt=(x,y,z,s,c,f=0,l=.35)=>puff(x,y,z,0,0,0,l,s,c,0,f,RING);
-const SN=360,sp=new Float32Array(SN*18),sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));const skid=new T.Mesh(sg,new T.MeshBasicMaterial({color:0x232c38,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide}));skid.frustumCulled=false;S.add(skid);let si=0;
-function mark(a,b,h){const w=.17,rx=-Math.cos(h)*w,rz=Math.sin(h)*w,o=si*18,y=a.y+.13,e=b.y+.13;sp.set([a.x-rx,y,a.z-rz,a.x+rx,y,a.z+rz,b.x-rx,e,b.z-rz,b.x-rx,e,b.z-rz,a.x+rx,y,a.z+rz,b.x+rx,e,b.z+rz],o);si=(si+1)%SN;sg.attributes.position.needsUpdate=true}
+// marks left by tyres: rubber on the road, ruts in sand and snow. The oldest fade away as new ones are laid
+const SN=360,sp=new Float32Array(SN*18),se=new Float32Array(SN*18).map((_,i)=>i%3===0?[-1,1,-1,-1,1,1][i%18/3]:i%3===1?i/18|0:0),sg=new T.BufferGeometry(),sNow={value:0},rutC={value:new T.Color()};sg.setAttribute('position',new T.BufferAttribute(sp,3));sg.setAttribute('e',new T.BufferAttribute(se,3));
+const skid=new T.Mesh(sg,patch(new T.MeshBasicMaterial({color:0x1d2430,transparent:true,opacity:.5,depthWrite:false,side:T.DoubleSide}),'skid',{v0:'attribute vec3 e;varying vec3 vE;',v:'vE=e;',f0:'varying vec3 vE;uniform float now;uniform vec3 rut;',c:`{float a=mod(now-vE.y+${SN}.,${SN}.)/${SN}.,x=abs(vE.x);diffuseColor.a*=smoothstep(1.,.45,x)*smoothstep(1.,.7,a);if(vE.z>.5)diffuseColor=vec4(rut,diffuseColor.a*1.5);}`},{now:sNow,rut:rutC}));skid.frustumCulled=false;S.add(skid);let si=0;
+function mark(a,b,h,loose){const w=loose?.26:.2,rx=-Math.cos(h)*w,rz=Math.sin(h)*w,o=si*18,y=a.y+.13,e=b.y+.13;sp.set([a.x-rx,y,a.z-rz,a.x+rx,y,a.z+rz,b.x-rx,e,b.z-rz,b.x-rx,e,b.z-rz,a.x+rx,y,a.z+rz,b.x+rx,e,b.z+rz],o);for(let i=2;i<18;i+=3)se[o+i]=loose?1:0;sNow.value=si;si=(si+1)%SN;sg.attributes.position.needsUpdate=sg.attributes.e.needsUpdate=true}
 
 /* ---------- sound ---------- */
 // everything goes through one volume limiter: sfx (engine, effects) and mus (music) each have their own switch
@@ -1295,7 +1297,7 @@ function pose(k,dt){const m=k.mod,r=k.r,h=r.mv-r.slide;m.g.position.set(r.x,r.gy
  k.spin+=k.v*dt/.37;k.ws=(k.ws||0)+((k.dir?k.steer*.4-k.dir*.25:k.steer*.42)-(k.ws||0))*ease(14,dt);m.wh.forEach((w,i)=>{w.m.rotation.x=k.spin;w.h.rotation.y=i<2?-k.ws:0});
  m.sh.position.set(r.x,0,r.z);m.idx=k.idx;if(dt)act(k,dt);
  if(!dt)return;const f=dt*60;
- if((k.dir||Math.abs(r.slide)>.2)&&r.y<=.02&&k.v>8){const a=wp(k,-.8,-.95),b=wp(k,.8,-.95);if(k.sa){const d=Math.hypot(a.x-k.sa.x,a.z-k.sa.z);if(d>.45){if(d<4){mark(k.sa,a,r.mv);mark(k.sb,b,r.mv)}k.sa=a;k.sb=b}}else{k.sa=a;k.sb=b}
+ if((k.dir||Math.abs(r.slide)>.2||k.off)&&r.y<=.02&&k.v>8){const a=wp(k,-.8,-.95),b=wp(k,.8,-.95);if(k.sa){const d=Math.hypot(a.x-k.sa.x,a.z-k.sa.z);if(d>.45){if(d<4){mark(k.sa,a,r.mv,k.off);mark(k.sb,b,r.mv,k.off)}k.sa=a;k.sb=b}}else{k.sa=a;k.sb=b}
   // drifting: plain tyre smoke first, then sparks that grow and change colour with each boost level
   if(k.dir){const n=k.lvl,c=n?LV[n-1]:0,bx=-Math.sin(r.mv),bz=-Math.cos(r.mv);for(const[q,o]of[[a,-1],[b,1]]){const ox=Math.cos(h)*o,oz=-Math.sin(h)*o;
     if(Math.random()<[.5,.2,.22,.3][n]*f)smoke(q.x,.25,q.z,bx*3+rnd(-1,1),bz*3+rnd(-1,1),[.4,.34,.4,.5][n],n===3?0xffd3e6:TRK.dust,q.y,.5,1.2);
