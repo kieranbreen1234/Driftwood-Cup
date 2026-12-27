@@ -228,7 +228,7 @@ const WHO=[
 const DIFF=[
  {n:'Easy',p:.94,gap:[1,.985,.965],mix:false,up:.07,dn:.09,far:0,cap:9,line:[115,5],bend:3.4,boost:[[.9,.7],[1.8,.7]],pow:1.12,pads:0,risk:.25,cool:15,dodge:.3,get:.35,smart:false,slip:0,go:0,beach:1,peak:1},
  {n:'Medium',p:1.11,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,risk:.5,cool:10,dodge:.65,get:.55,smart:true,slip:.05,go:.35,beach:1.02,peak:.975},
- {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:1.02,peak:.97}];
+ {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:1.02,peak:.974}];
 // snow: how the same item looks and what it's called on Snowdrift Peak. It works the same way
 const RINGPIC=c=>`<circle cx="32" cy="32" r="19" fill="none" stroke="${c}" stroke-width="16"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="14.920 14.920"/><g fill="none" stroke="#07363d" stroke-width="2.500"><circle cx="32" cy="32" r="27.500"/><circle cx="32" cy="32" r="10.500"/></g>`;
 const ITEM={
@@ -1304,7 +1304,7 @@ k.since+=dt;
   // the drift direction is locked. The thumb only opens or closes the arc
   let t=k.steer*k.dir;if(t>0){const q=clamp(k.dt/TUNE.soften,0,1);t*=.15+.85*q*q*(3-2*q)}
   const into=(t+1)/2,wide=TUNE.driftWide,tight=TUNE.driftTight*pref.tight/100*w.han;let mid=TUNE.driftMid;
-  if(helpOn){const q=PT[(i+6)%N],e=wrap(k.mv-q.h)*k.dir,z=Math.min(1,rw/HW),near=clamp((rl*k.dir-rw+5*z)/(4*z),0,1); // z: narrow lanes have narrower edgesmid=lerp(mid,k.v/c*q.k*k.dir,.65)+clamp(e*.9,-.3,.3)   // centred thumb roughly follows the bend
+  if(helpOn){const q=PT[(i+6)%N],e=wrap(k.mv-q.h)*k.dir,z=Math.min(1,rw/HW),near=clamp((rl*k.dir-rw+5*z)/(4*z),0,1);mid=lerp(mid,k.v/c*q.k*k.dir,.65)+clamp(e*.9,-.3,.3)   // centred thumb roughly follows the bend. z: narrow lanes have narrower edges
    -.6*near+.35*clamp((-rl*k.dir-rw+3*z)/(3*z),0,1);mid=clamp(mid,lerp(.7,.44,near),1.65)}
   want=k.dir*(t>=0?lerp(mid,Math.max(tight,mid),t):lerp(mid,wide,-t))*c;side=k.dir*(TUNE.slide+TUNE.slideSteer*t);rate=TUNE.driftGrip;
   if(!k.off&&k.y<=0){k.chg+=dt*(.7+.55*into)*w.chg;const l=k.chg>=TUNE.levels[2]?3:k.chg>=TUNE.levels[1]?2:k.chg>=TUNE.levels[0]?1:0;if(l>k.lvl){k.lvl=l;if(k.you)SFX.charge(l)}}
@@ -1578,7 +1578,9 @@ function view(dt){const w=innerWidth,h=innerHeight,p=h>w;cam.up.set(0,1,0);
   // follow where the kart is going, glance into the drift, and peek a little at the bend ahead
   const peek=Math.cos(r.mv-q0.h)>.2?clamp(wrap(q0.h-r.mv),-.6,.6)*.2:0;
   let to=r.mv-r.slide*.1+peek*(k.dir?.5:1);to=cy+wrap(to-cy);[cy,cyv]=damp(cy,to,cyv,state==='end'?.8:.26,dt);
-  const D0=(p?7.9:6.9)+clamp(k.v/TUNE.top,0,1)*.7+[0,.5,.8,1.4][b];cd=cd==null?D0:cd+(D0-cd)*ease(3,dt);[wide1,wideV]=damp(wide1,k.fly?1:0,wideV,.5,dt);const D=cd+wide1*1.3,H=(p?4:3.2)+wide1*.9; // a little further back in the air, to see where you are going to landfov+=((p?70:w/h<1.5?62:57)+[0,5,8,14][b]+(k.slip>0&&!b&&!calm?2.5:0)-(k.hurt>0&&!calm?4:0)-fov)*ease(3.5,dt);cam.fov=fov;
+  const D0=(p?7.9:6.9)+clamp(k.v/TUNE.top,0,1)*.7+[0,.5,.8,1.4][b];cd=cd==null?D0:cd+(D0-cd)*ease(3,dt);[wide1,wideV]=damp(wide1,k.fly?1:0,wideV,.5,dt);const D=cd+wide1*1.3,H=(p?4:3.2)+wide1*.9;
+ // wide1: a little further back in the air, to see where you are going to land
+ fov+=((p?70:w/h<1.5?62:57)+[0,5,8,14][b]+(k.slip>0&&!b&&!calm?2.5:0)-(k.hurt>0&&!calm?4:0)-fov)*ease(3.5,dt);cam.fov=fov;
   const a=state==='end'?cy+(ang+=dt*.4):cy;if(state!=='end')ang=0;const e=state==='end'?0:6;
   const[u,f]=LIFT?camHeight(dt,a,D,e,H):[r.y*.12,r.y*.12];cam.position.set(r.x-Math.sin(a)*D,H+u,r.z-Math.cos(a)*D);look.set(r.x+Math.sin(a)*e,1.2+f,r.z+Math.cos(a)*e);
   // on a wall the camera and the spot it looks at follow the wall's surface, like the karts, but it tilts a little less than they do
