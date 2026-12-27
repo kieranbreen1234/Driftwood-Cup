@@ -1789,7 +1789,8 @@ function heard(k,str){const q=str.split(',').map(Number);if(q.length!==11||!q.ev
 function glide(g,dt){g.age+=dt;const c=at(g.s).k;if(g.age<.3){g.a+=(g.yr-c*g.v)*dt;g.v+=g.up*dt;g.up*=1-Math.min(1,5*dt)}else g.a-=wrap(g.a)*Math.min(1,4*dt);if(g.age>.8)g.v-=g.v*Math.min(1,1.2*dt);
  g.vl=g.v*Math.sin(g.a);g.vs=g.v*Math.cos(g.a)/DS/(1-clamp(c*g.l,-.4,.4));g.s+=g.vs*dt;g.l=clamp(g.l+g.vl*dt,-WIDEST,WIDEST)}
 function remote(k,dt){const g=k.g;if(!g)return;glide(g,dt);[k.es,k.vs]=damp(k.es,0,k.vs,.22,dt);[k.el,k.vl]=damp(k.el,0,k.vl,.22,dt);k.ea*=Math.exp(-9*dt);
- k.total=g.s+k.es;k.lat=g.l+k.el;const p=at(k.total,k.lat);k.x=p.x;k.z=p.z;k.mv=p.h-g.a-k.ea;k.idx=((Math.round(k.total)%N)+N)%N;k.v+=(g.v-k.v)*ease(14,dt);k.steer+=(g.steer-k.steer)*ease(12,dt);[k.slide,k.sv]=damp(k.slide,g.slide,k.sv,.12,dt);
+ k.total=g.s+k.es;k.lat=g.l+k.el;{const q=road(k.total,k.lat);k.lat=clamp(k.lat,q.lo,q.hi)}const p=at(k.total,k.lat);k.x=p.x;k.z=p.z;k.mv=p.h-g.a-k.ea;k.idx=((Math.round(k.total)%N)+N)%N;k.v+=(g.v-k.v)*ease(14,dt);k.steer+=(g.steer-k.steer)*ease(12,dt);[k.slide,k.sv]=damp(k.slide,g.slide,k.sv,.12,dt);
+ // kept to the road's limits, so a friend is never drawn inside an island or through a rope
  if(g.dir&&!k.dir&&k.y<=0)k.vy=TUNE.hop;k.dir=k.hurt>0?0:g.dir;k.lvl=g.lvl;k.boost=g.boost?.2:0;k.bc=g.bc;k.ring=g.ring&&!(clock<k.bare)?5:0;k.wash=Math.max(0,k.wash-dt);{const g=road(k.total,k.lat);k.off=Math.abs(k.lat-g.c)>g.w+1.2&&k.y<=0&&!k.fly}
  k.quiet=g.age>1.5;if(k.quiet)k.safe=Math.max(k.safe,.2);if(!LIFT)fall(k,dt)} // no news for a while: the kart blinks, and you can drive through it
 // items: tell the others what we threw, dropped or were hit by
@@ -1803,9 +1804,9 @@ const struck=(q,h)=>tell(h>1?'b':'h',ms(),q.by.seat,q.nid||q.id),caught=(w,h)=>t
 function touching(c,k,dt){if(c.past===k)return true;c.wait=(c.wait||0)+dt;if(c.wait>.5){c.past=k;c.wait=0;return true}c.s=Math.min(c.s,k.total);return false}
 function told(k,str){const q=str.split(','),n=q.map(Number),late=clamp(clock-n[1]/1000,0,3);
  if(q[0]==='f')k.fin=n[2]?n[1]/1000:1e5-k.total/1e3;
- else if(q[0]==='c'){const c=cocos.find(o=>!o.on)||cocos[0];Object.assign(c,{on:true,id:q[2],s:n[3]+56*cls()*late/DS,l:clamp(n[4],-HW,HW),t:late,by:k,to:net.karts[n[5]]||null,rot:0,vy:0,past:null,wait:0});c.y=high(c.s);c.m.visible=true}
+ else if(q[0]==='c'){const c=cocos.find(o=>!o.on)||cocos[0];Object.assign(c,{on:true,id:q[2],s:n[3]+56*cls()*late/DS,l:clamp(n[4],-WALL,WALL),t:late,by:k,to:net.karts[n[5]]||null,rot:0,vy:0,past:null,wait:0});c.y=high(c.s);c.m.visible=true}
  else if(q[0]==='s'){const o=slicks.find(o=>!o.on)||slicks.reduce((a,b)=>a.id<b.id?a:b);Object.assign(o,{on:true,nid:q[2],s:n[3],l:n[4],x:n[5],z:n[6],t:late,by:k,id:++sid});o.y=high(o.s);o.m.position.set(o.x,o.y,o.z);o.m.rotation.y=n[7];lay(o.m,o.s,n[7]);o.m.scale.setScalar(.3);o.m.visible=true}
- else if(q[0]==='w'){if(late<WAVE.life-.3)roll(k,n[3],clamp(n[4],-HW,HW),late).id=q[2]}
+ else if(q[0]==='w'){if(late<WAVE.life-.3)roll(k,n[3],clamp(n[4],-WALL,WALL),late).id=q[2]}
  else if(q[0]==='p')swept(k,n[4]<0?-1:1,net.karts[n[2]]);
  else if(q[0]==='h'||q[0]==='b'){for(const o of[...cocos,...slicks])if(o.on&&(o.nid||o.id)===q[3]){o.on=false;o.m.visible=false}burst(k.x,.9,k.z,crumbs(),14,k.gy,6,.26);k.hurt=k.safe=0;const by=net.karts[n[2]];if(q[0]==='h'){k.ring=0;hit(k,by)}else{k.ring=1;hit(k,by);k.bare=clock+.4}}
  if(q[0]==='f'&&state==='end')results()}
