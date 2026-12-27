@@ -43,6 +43,21 @@
 - Saved on the phone as `dwc_times`, `dwc_send`, `dwc_nick`, `dwc_phone` (this phone's anonymous pass) and `dwc_looked`. Losing `dwc_phone` means the player can't update their old row.
 - Test against the Firebase emulator (`firebase-tools`, needs Java 25), never by sending made-up laps to the real lists.
 
+## Racing friends live
+- 2 to 4 people, each on their own phone, in a room with a four-letter code. No rivals in these races. Friends button on the menu, all the code is under "racing friends live" in `index.html`.
+- It uses Firebase's Realtime Database, in the same project as Best times (which uses Firestore). `ONLINE.db` holds its address. While that is empty, the Friends button is hidden and nothing is loaded.
+- `friends-rules.txt` is pasted by the owner into Firebase (Realtime Database, Rules, Publish). Changing the file alone does nothing.
+- Each phone drives its own kart, with the same code as racing alone. Never make the player's own kart wait for, or be moved by, messages from the internet.
+- Phones report ten times a second. Friends' karts are drawn where they should be now (`glide`), then eased onto each new report (`heard`, `remote`). Don't switch to showing them late: karts side by side must look side by side on both phones.
+- Whoever is hit decides it was a hit, on their own phone, and tells the others. Keep it that way, or items hit people who dodged.
+- All phones share the database's clock (`sync`). A clock that is 50 ms out draws karts nearly 2 m wrong.
+- The person who has the lowest place in the room is the host: they pick the track and start. If they leave, the next one takes over by itself.
+- Two people can't have the same driver, because there is one model per driver.
+- If someone drops out, their kart goes, and it comes back if they reconnect. If a phone goes quiet, its kart blinks and can't be bumped. 45 seconds after the first finish, time is called (`LIMIT`).
+- If a change means phones with the old game can't race phones with the new one, raise `VERSION`.
+- Test with the Firebase emulator (auth and database) and several browser pages in real time, with a made-up delay of about 80 to 140 ms each way. Expect friends' karts to be typically under 1 m out. The fake delay must keep messages in order.
+- Also check: leaving, the host leaving, a dropout and return, joining late, a full room, a wrong code, and no internet.
+
 ## Things already learned
 - A pad that follows or re-centers on the thumb made players steer the wrong way. Don't bring it back.
 - The game runs in fixed 1/120 second steps, and the picture blends between them. Keep it that way.
@@ -65,6 +80,6 @@
 
 ## Next steps, in order
 1. Music, better sounds, start boost, slipstream
-2. Switch on shared best times (built, waiting for the owner's Firebase project), then live multiplayer last
+2. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
 
 Maybe later: a night city track

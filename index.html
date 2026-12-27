@@ -43,9 +43,9 @@ h1{font:400 clamp(44px,13vw,76px)/.92 Shrikhand,Georgia,serif;margin:0;padding:m
 #bio b::before{content:"";display:block;height:100%;width:var(--v);background:var(--sea);border-radius:4px}
 .go{display:grid;grid-template-columns:1fr;gap:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #how{margin:12px 0 0;font-size:14px;line-height:1.4;min-height:4.2em}#how.hint{font-weight:800;color:#a82a1a}
-#cup{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c98f00}#cup:active{box-shadow:0 1px 0 #c98f00}#cup:disabled{background:#b9c9c8;box-shadow:0 5px 0 #8fa3a2}#menu .go .big{padding:0 6px}#cup small{display:block;font:800 13px/1.2 Figtree,system-ui,sans-serif;margin-top:1px}
+#cup{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c98f00}#cup:active{box-shadow:0 1px 0 #c98f00}#cup:disabled{background:#b9c9c8;box-shadow:0 5px 0 #8fa3a2}#friends{background:#0b7f86;box-shadow:0 5px 0 #075a60}#friends:active{box-shadow:0 1px 0 #075a60}#menu .go .big{padding:0 6px}#menu .three{grid-template-columns:1.32fr .84fr 1fr}#menu .three .big{padding:0 3px;font-size:clamp(16px,5.4vw,23px)}#cup small,#friends small{display:block;font:800 13px/1.2 Figtree,system-ui,sans-serif;margin-top:1px}
 @media (orientation:landscape){
-#menu{flex-direction:row;justify-content:space-between;align-items:stretch}
+#menu .three .big{font-size:clamp(15px,2.5vw,23px)}#menu{flex-direction:row;justify-content:space-between;align-items:stretch}
 h1{font-size:clamp(40px,8vw,84px);width:52%}
 .sheet{width:min(46%,460px);max-height:none;border-radius:26px 0 0 26px;display:flex;flex-direction:column;padding-block:14px}
 .sheet::before,.sheet::after{content:"";margin:auto}
@@ -65,7 +65,7 @@ h1{font-size:clamp(40px,8vw,84px);width:52%}
     <div id="who" role="group" aria-label="Choose a driver"></div>
     <div id="look" role="group" aria-label="Choose a kart design"></div>
     <div id="bio"></div>
-    <div class="go"><div class="row"><button class="big" id="race" disabled>Loading…</button><button class="big" id="cup" disabled>Cup</button></div>
+    <div class="go"><div class="row"><button class="big" id="race" disabled>Loading…</button><button class="big" id="cup" disabled>Cup</button><button class="big" id="friends" hidden>Friends<small>Live race</small></button></div>
     <div class="row tri"><button class="alt" id="prac" disabled>Practice</button><button class="alt" id="dif"></button><button class="alt" id="tbtn">Best times</button><button class="alt" id="setb">Settings</button></div></div>
     <p id="how"></p>
   </div></div>
@@ -94,7 +94,7 @@ h1{font-size:clamp(40px,8vw,84px);width:52%}
 #item{position:absolute;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:#07363d55;border:3px solid #ffffff99;pointer-events:auto;touch-action:none;display:grid;place-items:center}
 #item svg{width:50px;height:50px;pointer-events:none}#item.full{background:#fff;border-color:var(--sun);box-shadow:0 0 0 4px #ffc22e88}#item.roll{background:#fff}
 #warn{position:absolute;left:50%;top:calc(19% + 58px);transform:translateX(-50%);background:var(--coral);padding:7px 14px;border-radius:12px;text-shadow:none;white-space:nowrap;font-size:15px}
-#wrong{position:absolute;left:50%;top:34%;transform:translateX(-50%);background:var(--coral);padding:8px 18px;border-radius:12px;text-shadow:none;white-space:nowrap}
+#tags span{position:absolute;left:0;top:0;font-size:14px;white-space:nowrap;opacity:0}#wrong{position:absolute;left:50%;top:34%;transform:translateX(-50%);background:var(--coral);padding:8px 18px;border-radius:12px;text-shadow:none;white-space:nowrap}
 #meter{position:absolute;left:0;top:0;display:flex;gap:4px;margin:0 0 0 -63px;opacity:0}
 #meter.on{opacity:1}
 #meter i{width:39px;height:11px;border-radius:6px;background:#07363dbb;border:2px solid #fff;overflow:hidden}
@@ -117,7 +117,7 @@ h1{font-size:clamp(40px,8vw,84px);width:52%}
 .card label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:700}
 .card label span{font-variant-numeric:tabular-nums}
 input[type=text]{-webkit-user-select:text;user-select:text;touch-action:auto;font:800 20px/1 Figtree,system-ui,sans-serif;color:inherit;width:100%;min-height:52px;padding:0 14px;border:3px solid #b5d8d5;border-radius:14px;background:#fff}
-#times .card{gap:10px}#times .seg button{min-height:40px;font-size:14px;line-height:1.1}#tseg{grid-template-columns:1fr 1fr}#tpick{display:grid;gap:6px;align-content:start}#tlist li{padding:3px 10px;min-height:29px;align-items:center}#tlist li>:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tlist li small{color:#3d6469;font-weight:500;margin-left:7px}#tlist .me small{color:inherit}#tnote{font-size:14px;line-height:1.35}#tform{display:grid;gap:12px}#terr{color:#a82a1a;font-weight:800}#tstop[hidden]+#tlook,#tnick[hidden]+#tback{grid-column:1/-1}
+#times .card,#room .card{gap:10px}#times .seg button,#room .seg button{min-height:40px;font-size:14px;line-height:1.1}#tseg,#rtrk{grid-template-columns:1fr 1fr}#rjoin,#rin{display:grid;gap:12px}#rin{gap:10px}#rname{letter-spacing:.06em}#rcode{text-transform:uppercase;letter-spacing:.2em;text-align:center}#rgo{min-height:52px}#rerr{color:#a82a1a;font-weight:800}#rin .alt{padding:0 6px;font-size:15px}#rnote{font-size:15px;line-height:1.35}#rlist li{grid-template-columns:30px 1fr auto;padding:6px 10px;align-items:center}#rlist small{color:#3d6469;font-weight:500;margin-left:7px}#rlist .me small{color:inherit}#rlist i{display:block;width:20px;height:20px;border-radius:50%;border:5px solid}#rlist .none{color:#3d6469;font-weight:500}#tpick,#rpick{display:grid;gap:6px;align-content:start}#tlist li{padding:3px 10px;min-height:29px;align-items:center}#tlist li>:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tlist li small{color:#3d6469;font-weight:500;margin-left:7px}#tlist .me small{color:inherit}#tnote{font-size:14px;line-height:1.35}#tform{display:grid;gap:12px}#terr{color:#a82a1a;font-weight:800}#again2[hidden]+#quit2,#tstop[hidden]+#tlook,#tnick[hidden]+#tback{grid-column:1/-1}
 input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--coral);touch-action:pan-x}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sets{display:grid;gap:10px 18px}.seg button{font-size:15px;min-height:44px;border-radius:12px;background:#e2f4f2;font-weight:800}
 .seg [aria-pressed=true],.row [aria-pressed=true]{background:var(--ink);color:#fff}.seg button:disabled:not([aria-pressed=true]){opacity:.45}
@@ -125,7 +125,7 @@ input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:
 .rank{list-style:none;margin:0;padding:0}.rank li{display:grid;grid-template-columns:34px 1fr auto;padding:9px 10px;border-radius:10px;font-weight:700;font-variant-numeric:tabular-nums}
 .rank.pts li{grid-template-columns:34px 1fr 76px 52px}.rank.pts li>:nth-child(n+3){text-align:right}.rank .hd{padding-block:0 2px!important;font-size:13px;color:#3d6469}.rank .me{background:var(--sun)}#sum,.card p{margin:0}
 #legs{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-weight:700}#legs li{padding:5px 10px;border-radius:9px;background:#e2f4f2}#legs .on{background:var(--ink);color:#fff}#cupc .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
-@media (max-height:460px){.card{gap:8px;padding:14px 18px;width:min(620px,100%)}.card h2{font-size:26px}.rank li{padding:4px 10px}#end.cup .btns,#cupc .btns{grid-template-columns:1.3fr 1fr;gap:10px}#end.cup .alt,#cupc .btns .alt{padding:0 8px}#legs{grid-template-columns:1fr 1fr;font-size:14px}#tview{grid-template-columns:1fr 1fr;column-gap:20px}#tview .btns{grid-column:1;align-self:end}#tlist{grid-column:2;grid-row:1/span 4}#tlist li{min-height:30px}#pos{font-size:48px}#map{width:84px;height:84px}
+@media (max-height:460px){.card{gap:8px;padding:14px 18px;width:min(620px,100%)}.card h2{font-size:26px}.rank li{padding:4px 10px}#end.cup .btns,#cupc .btns{grid-template-columns:1.3fr 1fr;gap:10px}#end.cup .alt,#cupc .btns .alt{padding:0 8px}#legs{grid-template-columns:1fr 1fr;font-size:14px}#tview{grid-template-columns:1fr 1fr;column-gap:20px}#tview .btns{grid-column:1;align-self:end}#rjoin,#rin{gap:8px}#rin{grid-template-columns:1fr 1fr;column-gap:18px}#rin h2{align-self:center}#rlist{grid-column:2;grid-row:1/span 3}#rin .last{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}#tlist{grid-column:2;grid-row:1/span 4}#tlist li{min-height:30px}#pos{font-size:48px}#map{width:84px;height:84px}
 .wide{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}}
 </style>
 <div id="touch" hidden>
@@ -133,6 +133,7 @@ input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:
   <div id="drift">Drift</div><button id="brake" aria-label="Brake and reverse">Brake</button>
 </div>
 <div id="hud" hidden>
+  <div id="tags"><span></span><span></span><span></span></div>
   <div id="tl"><div id="pos"></div><div id="lap"></div><div id="time"></div></div>
   <div id="tr"><button id="pbtn" aria-label="Pause"><i></i><i></i></button><canvas id="map" width="208" height="208"></canvas></div>
   <div id="msg"></div><div id="warn" hidden>Coconut behind you</div><button id="item" aria-label="Use item"></button><div id="wrong" hidden>Wrong way</div><div id="tip" hidden></div>
@@ -156,9 +157,20 @@ input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:
     <div id="tpick"><div class="seg" id="tseg" role="group" aria-label="Track"></div><div class="seg" id="vseg" role="group" aria-label="Race speed"></div></div>
     <ol class="rank" id="tlist"></ol><p id="tnote"></p>
     <div class="btns"><button class="alt" id="tnick"></button><button class="alt" id="tback">Back</button></div></div>
-  <div id="tform" hidden><h2>Nickname</h2><p>Everyone who plays can see it, so don't use your real name.</p>
+  <div id="tform" hidden><h2>Nickname</h2><p>This is your name on Best times and in races with friends. Everyone who plays can see it, so don't use your real name.</p>
     <input type="text" id="nick" aria-label="Nickname" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><p id="terr" hidden></p>
     <button class="big" id="tsave">Save</button><div class="row"><button class="alt" id="tstop">Stop sharing</button><button class="alt" id="tlook">Just look</button></div></div>
+</div></div>
+<div class="veil" id="room" hidden><div class="card">
+  <div id="rjoin"><h2>Race friends</h2><p>A live race for 2 to 4 people, each on their own phone.</p>
+    <button class="big" id="rmake">Make a room</button><p class="lab">Or type a friend's room code:</p>
+    <div class="row"><input type="text" id="rcode" aria-label="Room code" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="big" id="rgo">Join</button></div>
+    <p id="rerr" hidden></p><button class="alt" id="rback">Back</button></div>
+  <div id="rin" hidden><h2>Room <span id="rname"></span></h2>
+    <ol class="rank" id="rlist"></ol>
+    <div id="rpick"><div class="seg" id="rtrk" role="group" aria-label="Track"></div><div class="seg" id="rspd" role="group" aria-label="Race speed"></div></div><p id="rnote"></p>
+    <div class="row"><button class="alt" id="rshare">Share code</button><button class="alt" id="rdrv">Change driver</button></div>
+    <div class="btns last"><button class="big" id="rstart">Start race</button><button class="alt" id="rleave">Leave room</button></div></div>
 </div></div>
 <div class="veil" id="cupc" hidden><div class="card">
   <h2 id="ct">Cup</h2><p id="cs"></p>
@@ -446,8 +458,9 @@ function useTrack(i,flip=false){const t=TRACKS[i]||TRACKS[0],set=p=>({N,DS,PT,PA
  if(!t.g){t.signs=[];t.g=new T.Group();S.add(t.g);W=t.g;t.build();W=S}t.g.visible=true;t.g.scale.x=flip?-1:1;for(const b of t.signs)b.scale.x=flip?-1:1;if(flip)set(t.q=t.q||mirror(t.p));best=mem.get(bestKey(),null);placeBalls();drawMap()}
 
 /* ---------- shared best times ---------- */
-// which online list to use (Google Firebase). These two values are not secret: the rules in shared-times-rules.txt decide what anybody may do. Left empty, the game keeps times on this phone only
-const ONLINE={project:'',key:''},online=!!(ONLINE.project&&ONLINE.key);
+// which online lists to use (Google Firebase). project and key switch on shared best times, and db (the live database's address) also switches on racing friends.
+// These values are not secret: the rules in shared-times-rules.txt and friends-rules.txt decide what anybody may do. Left empty, the game keeps times on this phone only
+const ONLINE={project:'',key:'',db:''},online=!!(ONLINE.project&&ONLINE.key);
 const SPEED=[[.84,'relaxed','Relaxed'],[1,'standard','Standard'],[1.18,'fast','Fast']]; // each race speed has its own lists, because it changes lap times
 // quickest lap that could possibly be real, in milliseconds: a perfect lap with a soda rocket running all the way round. shared-times-rules.txt has the same numbers
 const FLOOR={beach:{relaxed:22500,standard:19000,fast:16000},peak:{relaxed:30000,standard:25000,fast:21500}};
@@ -560,11 +573,11 @@ $('brake').addEventListener('pointerdown',e=>{tch.brk=true;$('brake').classList.
 $('item').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fire()});$('item').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 const fire=()=>{if(state==='race'&&me)useItem(me)};
 const drop=()=>{tch.sid=tch.did=null;tch.v=0;tch.brk=false;for(const k in key)key[k]=0;$('drift').classList.remove('on');stick(0)};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(/^(Arrow|Space)/.test(e.code)&&(state==='race'||state==='count'))e.preventDefault();key[e.code]=1;if(!e.repeat&&/^(KeyE|KeyX|Enter|ArrowUp|KeyW)$/.test(e.code)&&state==='race'&&e.target.tagName!=='BUTTON')fire();if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){if(state==='race'||state==='count')pause();else if(state==='pause')resume()}});addEventListener('keyup',e=>{key[e.code]=0});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(/^(Arrow|Space)/.test(e.code)&&(state==='race'||state==='count'))e.preventDefault();key[e.code]=1;if(!e.repeat&&/^(KeyE|KeyX|Enter|ArrowUp|KeyW)$/.test(e.code)&&state==='race'&&e.target.tagName!=='BUTTON')fire();if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){if(net&&!$('pause').hidden)resume();else if(state==='race'||state==='count')pause();else if(state==='pause')resume()}});addEventListener('keyup',e=>{key[e.code]=0});
 function read(){let k=(key.ArrowRight||key.KeyD?1:0)-(key.ArrowLeft||key.KeyA?1:0);const m=Math.max(0,Math.abs(tch.v)-.09)/.91,t=Math.sign(tch.v)*(.75*m+.25*m*m);inp.keys=!!k;inp.steer=k||clamp(t*pref.sens/100,-1,1);inp.drift=tch.did!==null||!!(key.Space||key.ShiftLeft||key.ShiftRight);inp.brake=tch.brk||!!(key.ArrowDown||key.KeyS)}
 
 /* ---------- race state ---------- */
-let state='menu',mode='race',before='race',clock=0,count=0,lastBeep=9,me=null,all=[],wrong=0,shake=0,best=null;
+let state='menu',mode='race',before='race',clock=0,count=0,lastBeep=9,me=null,all=[],wrong=0,shake=0,best=null,net=null; // net: the race with friends being driven, if there is one
 const models=WHO.map(makeKart);
 /* ---------- the cup: four races, points decide ---------- */
 const CUP=[[0,false],[1,false],[0,true],[1,true]],POINTS=[10,7,5,3]; // track number and whether it's mirrored; points for 1st to 4th
@@ -575,6 +588,7 @@ const keepCup=c=>{cup=c;mem.set('cup',c)};
 const points=i=>cup.hist.reduce((a,o)=>a+POINTS[o.indexOf(i)],0);
 // most points first. If two are level, the better finish in the last race wins
 const standings=()=>{const o=cup.hist[cup.hist.length-1]||[cup.who,...cup.riv];return[...o].sort((a,b)=>points(b)-points(a)||o.indexOf(a)-o.indexOf(b))};
+const cls=()=>net?net.c:pref.cls; // race speed. A race with friends uses the room's
 const level=()=>DIFF[cupOn?cup.diff:pref.diff]; // a cup keeps the rival level it started with
 // the other three of the first four drivers. If you drive the fifth, one of the four sits out
 function rivals(who){const o=[0,1,2,3].filter(i=>i!==who);if(o.length>3)o.splice(Math.random()*4|0,1);return o}
@@ -584,14 +598,16 @@ function score(o){cup.hist.push(o.map(k=>k.i));if(cup.hist.length===CUP.length&&
 function racer(i,s,l,you){const w=WHO[i],p=at(s,l);return{w,i,you,mod:models[i],x:p.x,z:p.z,y:0,vy:0,mv:p.h,v:0,steer:0,slide:0,dir:0,chg:0,lvl:0,boost:0,bp:0,used:false,idx:((s%N)+N)%N|0,total:s,lat:l,off:false,fin:null,laps:[],lapT:0,spin:0,lean:0,auto:!you,hold:0,own:0,yr:0,sv:0,lv:0,px:0,pz:0,since:9,was:0,hurt:0,safe:0,item:null,roll:0,think:0,held2:0,pitch:0,bob:0,
  gy:high(s),gv:0,air:false,flew:0,tx:grade(s)*Math.sin(p.h),tz:grade(s)*Math.cos(p.h),sq:0,sqv:0, // hills: ground height, how fast it rises, in the air off a ramp, time in the air, tilt, squash on landing
  o:{x:p.x,y:0,z:p.z,mv:p.h,slide:0,gy:high(s),tx:0,tz:0,sq:0},r:{x:p.x,y:0,z:p.z,mv:p.h,slide:0,gy:high(s),tx:0,tz:0,sq:0}}}
-function setup(m){mode=m;clock=0;count=3.6;lastBeep=9;wrong=0;shake=0;all=[];const mine=cupOn?cup.who:pref.who,others=cupOn?cup.riv:rivals(mine);models.forEach((_,i)=>wear(i,i===mine?pref.look:0));
+function setup(m){mode=m;clock=0;count=3.6;lastBeep=9;wrong=0;shake=0;all=[];const mine=cupOn?cup.who:pref.who,others=cupOn?cup.riv:rivals(mine);if(net)return grid();models.forEach((_,i)=>wear(i,i===mine?pref.look:0));
  if(m==='race')others.forEach((o,j)=>{const r=racer(o,-5-j*4.5,j%2?-3:3,false);r.own=[-2.6,2.4,.2][j];r.pace=level().gap[j];all.push(r)});
  if(level().mix&&all.length){const g=[...level().gap];for(const r of all)r.pace=g.splice(Math.random()*g.length|0,1)[0]}
- clearItems();itip=0;warnMe=null;me=racer(mine,m==='race'?-5-3*4.5:-5,m==='race'?-3:0,true);all.push(me);
+ me=racer(mine,m==='race'?-5-3*4.5:-5,m==='race'?-3:0,true);all.push(me);line()}
+// everyone is on the grid: get the screen ready and start the countdown
+function line(){clearItems();itip=0;warnMe=null;
  models.forEach((q,i)=>{q.g.visible=q.sh.visible=all.some(r=>r.i===i)});sp.fill(0);sg.attributes.position.needsUpdate=true;
  regrip(0);cy=me.mv;cyv=0;acc=0;cd=null;hc=null;for(const r of all)pose(r,0);drop();
- show('hud');$('touch').hidden=!touchy;$('pos').hidden=m!=='race';state='count';hudT=0}
-function show(...ids){stage.visible=ids.includes('podium');for(const i of['menu','hud','pause','end','touch','cupc','podium','times'])if(i!=='touch'||!ids.includes('hud'))$(i).hidden=!ids.includes(i)}
+ show('hud');$('touch').hidden=!touchy;$('pos').hidden=mode!=='race';state='count';hudT=0}
+function show(...ids){stage.visible=ids.includes('podium');for(const i of['menu','hud','pause','end','touch','cupc','podium','times','room'])if(i!=='touch'||!ids.includes('hud'))$(i).hidden=!ids.includes(i)}
 
 function endDrift(k,win){if(!k.dir)return;if(win&&k.lvl){if(k.you&&coach<4){coach++;mem.set('coach2',coach)}k.boost=Math.max(k.boost,TUNE.boost[k.lvl-1]);k.bc=LV[k.lvl-1];if(k.you){say(LN[k.lvl-1],k.bc);beep(260+k.lvl*90,.35,.3,700+k.lvl*260,'sawtooth')}}k.was=k.dir;k.since=0;k.dir=0;k.chg=0;k.lvl=0;k.latch=false;if(k.you&&!k.auto)regrip(0)}
 // height above the ground: hops, ramps and landings
@@ -615,7 +631,7 @@ function stayOn(k,want,p,i,c,ouch){const G=TUNE.guard[pref.help]*c*(k.dir||k.sin
  want+=d;return k.dir?k.dir*Math.max(.26*c,want*k.dir):want}
 const bendAt=i=>{let q=0;for(let j=4;j<21;j+=2)q+=PT[(i+j)%N].k;return q/9}; // average bend over the next second or so
 function drive(k,dt){
- const c=pref.cls,w=k.w,MAX=TUNE.top*c*w.top;
+ const c=cls(),w=k.w,MAX=TUNE.top*c*w.top;
  k.steer+=(inp.steer-k.steer)*ease(inp.keys?9:28,dt);
  // where am I on the track
  const i=nearest(k.x,k.z,k.idx),p=PT[i];let d=i-k.idx;if(d>N/2)d-=N;if(d<-N/2)d+=N;k.idx=i;k.base=(k.base??Math.floor(k.total/N)*N+(((k.total%N)+N)%N|0))+d;
@@ -674,13 +690,13 @@ function drive(k,dt){
  const back=Math.cos(k.mv-p.h)<-.3&&k.v>4;wrong=back?wrong+dt:0}
 function finish(k){k.fin=clock;if(!k.you)return;k.auto=true;k.pace=.9;k.own=0;endDrift(k,false);state='end';hush();beep(523,.5,.3,1046);
  for(let i=0;i<70;i++)puff(k.x+rnd(-5,5),rnd(3,8),k.z+rnd(-5,5),rnd(-4,4),rnd(2,9),rnd(-4,4),rnd(1,2),rnd(.12,.22),[0xff5440,0xffc22e,0x1fd6ff,0xff9fbd][i%4],7,k.gy);
- const o=order(),n=o.indexOf(k);if(cupOn)score(o);sendLaps();setTimeout(()=>{if(state!=='end')return;$('end').classList.toggle('cup',cupOn);$('rank').classList.toggle('pts',cupOn);$('leg').hidden=!cupOn;$('again').textContent='Race again';if(cupOn)return cupEnd(n);$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('rank').innerHTML=o.map((r,i)=>`<li class="${r.you?'me':''}"><span>${i+1}</span><span>${r.w.n}${r.you?' (you)':''}</span><span>${r.fin!=null?mmss(r.fin):'still racing'}</span></li>`).join('');$('sum').textContent='Your best lap this race: '+mmss(Math.min(...k.laps))+'. All-time best: '+mmss(best)+'.'+(online&&!nick?' Add a nickname under Best times to share your laps.':'');show('end')},1500)}
+ const o=order(),n=o.indexOf(k);if(cupOn)score(o);sendLaps();if(net)return over(k);setTimeout(()=>{if(state!=='end')return;$('end').classList.toggle('cup',cupOn);$('rank').classList.toggle('pts',cupOn);$('leg').hidden=!cupOn;$('again').textContent='Race again';if(cupOn)return cupEnd(n);$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('rank').innerHTML=o.map((r,i)=>`<li class="${r.you?'me':''}"><span>${i+1}</span><span>${r.w.n}${r.you?' (you)':''}</span><span>${r.fin!=null?mmss(r.fin):'still racing'}</span></li>`).join('');$('sum').textContent='Your best lap this race: '+mmss(Math.min(...k.laps))+'. All-time best: '+mmss(best)+'.'+(online&&!nick?' Add a nickname under Best times to share your laps.':'');show('end')},1500)}
 const table=(o,last)=>`<li class="hd"><span></span><span></span><span>${last?'This race':''}</span><span>Points</span></li>`+o.map((i,p)=>`<li class="${i===cup.who?'me':''}"><span>${p+1}</span><span>${WHO[i].n}${i===cup.who?' (you)':''}</span><span>${last?'+'+POINTS[last.indexOf(i)]:''}</span><span>${points(i)}</span></li>`).join('');
 function cupEnd(n){const r=cup.hist.length,left=CUP[r];$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('leg').textContent=`Race ${r} of ${CUP.length}, ${trackName(...CUP[r-1])}. Cup standings:`;$('rank').innerHTML=table(standings(),cup.hist[r-1]);
  $('sum').textContent=left?`Next: ${trackName(...left)}. Your cup is saved, so you can stop here and carry on later.`:'That was the last race.';$('again').textContent=left?'Next race':'See the podium';show('end')}
-const order=()=>[...all].sort((a,b)=>a.fin!=null||b.fin!=null?(a.fin??1e9)-(b.fin??1e9):b.total-a.total);
+const order=()=>[...all,...(net?net.out.filter(k=>k.fin!=null):[])].sort((a,b)=>a.fin!=null||b.fin!=null?(a.fin??1e9)-(b.fin??1e9):b.total-a.total);
 // rivals follow the racing line, drift through bends and earn small boosts
-function rival(k,dt){const c=pref.cls,D=level(),ah=at(k.total+14),now=at(k.total),gap=me&&!k.you?(me.total-k.total)*DS:0,bend=Math.abs(now.k);
+function rival(k,dt){const c=cls(),D=level(),ah=at(k.total+14),now=at(k.total),gap=me&&!k.you?(me.total-k.total)*DS:0,bend=Math.abs(now.k);
  let line=clamp(ah.k*D.line[0],-D.line[1],D.line[1])+k.own*(1-Math.min(1,Math.abs(ah.k)*20));
  // pull out early to go around someone in front
  for(const o of all)if(o!==k){const d=(o.total-k.total)*DS,s=k.lat-o.lat;if(d>-1.5&&d<11&&Math.abs(s)<3.2&&(o.v<k.v+1.5))line+=(s>=0?1:-1)*(3.4-Math.abs(s))*(d>0?1:.5)}
@@ -701,8 +717,8 @@ function rival(k,dt){const c=pref.cls,D=level(),ah=at(k.total+14),now=at(k.total
  [k.slide,k.sv]=damp(k.slide,k.dir?k.dir*.38:0,k.sv,.25,dt);k.idx=((Math.round(k.total)%N)+N)%N;if(k.you&&!HILL)k.y=0;
  if(!k.you&&k.fin==null&&k.total>=N*TUNE.laps)finish(k)}
 // karts lean on each other and drift apart; nobody gets teleported
-function bumps(dt){for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>2.3||d<.001||Math.abs(a.gy+a.y-b.gy-b.y)>1.3)continue;const o=2.3-d;
- for(const[k,s]of[[a,-1],[b,1]]){const nx=dx/d*s,nz=dz/d*s;if(k.auto){const p=PT[k.idx];k.lv+=(nx*p.rx+nz*p.rz)*o*95*dt;k.v-=k.v*(nx*p.tx+nz*p.tz<0?.5:0)*dt}else{const p=PT[k.idx],q=nx*p.rx+nz*p.rz;k.px+=p.rx*q*o*110*dt;k.pz+=p.rz*q*o*110*dt;if(!(k.bumpT>0)&&o>.25){beep(170,.08,.16,100);k.bumpT=.5}}}}
+function bumps(dt){for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>2.3||a.quiet||b.quiet||d<.001||Math.abs(a.gy+a.y-b.gy-b.y)>1.3)continue;const o=2.3-d;
+ for(const[k,s]of[[a,-1],[b,1]]){if(k.net)continue;const nx=dx/d*s,nz=dz/d*s;if(k.auto){const p=PT[k.idx];k.lv+=(nx*p.rx+nz*p.rz)*o*95*dt;k.v-=k.v*(nx*p.tx+nz*p.tz<0?.5:0)*dt}else{const p=PT[k.idx],q=nx*p.rx+nz*p.rz;k.px+=p.rx*q*o*110*dt;k.pz+=p.rz*q*o*110*dt;if(!(k.bumpT>0)&&o>.25){beep(170,.08,.16,100);k.bumpT=.5}}}}
  if(me.bumpT>0)me.bumpT-=dt}
 /* ---------- items ---------- */
 const balls=[],cocos=[],slicks=[];let coolMe=0,sid=0,beepT=0;
@@ -718,16 +734,16 @@ for(let i=0;i<10;i++){const m=new T.Mesh(slickG,vMat);m.visible=false;S.add(m);s
 function clearItems(){coolMe=6;for(const b of balls){b.t=0;b.g=1}for(const q of[...cocos,...slicks]){q.on=false;q.m.visible=false}}
 const burst=(x,y,z,cs,n,f=0,v=6,s=.22)=>{for(let i=0;i<n;i++)puff(x,y,z,rnd(-v,v),rnd(2,v+3),rnd(-v,v),rnd(.3,.7),rnd(s*.6,s*1.2),cs[i%cs.length],14,f)};
 const ahead=k=>{let b=null,bd=80;for(const o of all)if(o!==k&&o.fin==null){const d=(o.total-k.total)*DS;if(d>2&&d<bd){bd=d;b=o}}return b&&{k:b,d:bd}};
-function pick(k){if(mode!=='race')return['soda','coco','sun'][Math.random()*3|0];const n=order().indexOf(k)/(all.length-1),w=[.22+.38*n,n?.45:.12,.38-.3*n];let q=Math.random()*(w[0]+w[1]+w[2]);return(q-=w[0])<0?'soda':(q-=w[1])<0?'coco':'sun'}
+function pick(k){if(mode!=='race')return['soda','coco','sun'][Math.random()*3|0];const n=order().indexOf(k)/Math.max(1,all.length-1),w=[.22+.38*n,n?.45:.12,.38-.3*n];let q=Math.random()*(w[0]+w[1]+w[2]);return(q-=w[0])<0?'soda':(q-=w[1])<0?'coco':'sun'}
 function useItem(k){const it=k.item;if(!it||k.hurt>0||k.fin!=null)return;k.item=null;const you=k.you;
  if(it==='soda'){k.boost=Math.max(k.boost,1.6);k.bc=0x8fe3e4;k.soda=true;burst(k.x,.8,k.z,[0xffffff,0x8fe3e4],14,k.gy+k.y);if(you){say('Soda rocket',0x8fe3e4);beep(260,.6,.3,1300,'sawtooth')}}
- else if(it==='coco'){const c=cocos.find(q=>!q.on)||cocos[0],t=ahead(k);Object.assign(c,{on:true,s:k.total+3/DS,l:clamp(k.lat,-HW,HW),t:0,by:k,to:t&&t.k,rot:0,y:k.gy+k.y,vy:0});c.m.visible=true;if(you)beep(500,.22,.28,180);if(c.to===me)coolMe=level().cool}
- else{const q=slicks.find(o=>!o.on)||slicks.reduce((a,b)=>a.id<b.id?a:b),h=k.mv,x=k.x-Math.sin(h)*3,z=k.z-Math.cos(h)*3;Object.assign(q,{on:true,x,z,s:k.total-3/DS,l:k.lat,t:0,by:k,id:++sid});q.y=high(q.s);q.m.position.set(x,q.y,z);q.m.rotation.y=h+rnd(-1,1);lay(q.m,q.s,q.m.rotation.y);q.m.scale.setScalar(.3);q.m.visible=true;if(you)beep(240,.25,.25,90)}}
+ else if(it==='coco'){const c=cocos.find(q=>!q.on)||cocos[0],t=ahead(k);Object.assign(c,{on:true,s:k.total+3/DS,l:clamp(k.lat,-HW,HW),t:0,by:k,to:t&&t.k,rot:0,y:k.gy+k.y,vy:0});c.m.visible=true;if(you)beep(500,.22,.28,180);if(c.to===me)coolMe=level().cool;if(net&&you)thrown(c)}
+ else{const q=slicks.find(o=>!o.on)||slicks.reduce((a,b)=>a.id<b.id?a:b),h=k.mv,x=k.x-Math.sin(h)*3,z=k.z-Math.cos(h)*3;Object.assign(q,{on:true,x,z,s:k.total-3/DS,l:k.lat,t:0,by:k,id:++sid});q.y=high(q.s);q.m.position.set(x,q.y,z);q.m.rotation.y=h+rnd(-1,1);lay(q.m,q.s,q.m.rotation.y);q.m.scale.setScalar(.3);q.m.visible=true;if(you)beep(240,.25,.25,90);if(net&&you)dropped(q)}}
 function hit(k,by){if(k.hurt>0||k.safe>0||k.fin!=null)return false;endDrift(k,false);k.armed=false;k.boost=0;k.hurt=1.05;k.safe=2.8;
- if(k.you){say('Ouch!',0xffffff);shake=.3;beep(400,.6,.35,90,'square')}else if(by===me){say('Got '+k.w.n+'!',0xffc22e);beep(620,.25,.3,1100)}return true}
+ if(k.you){say('Ouch!',0xffffff);shake=.3;beep(400,.6,.35,90,'square')}else if(by===me){say('Got '+(k.n||k.w.n)+'!',0xffc22e);beep(620,.25,.3,1100)}return true}
 function items(dt){coolMe-=dt;let near=null;
  for(const b of balls){if(b.t>0){b.t-=dt;b.g=0;continue}b.g=Math.min(1,b.g+dt*4);
-  for(const k of all){const dx=k.x-b.x,dz=k.z-b.z;if(dx*dx+dz*dz<3.6&&k.fin==null&&k.y<2.4){b.t=3.5;burst(b.x,1.2,b.z,[0xff5440,0xffc22e,0x12a5a8,0xffffff],10,b.y);if(k.you)beep(700,.12,.25,1200);if(!k.item&&!k.roll&&(k.you||Math.random()<level().get)){k.roll=k.you?.85:.6;k.next=pick(k)}break}}}
+  for(const k of all){const dx=k.x-b.x,dz=k.z-b.z;if(dx*dx+dz*dz<3.6&&k.fin==null&&k.y<2.4){b.t=3.5;burst(b.x,1.2,b.z,[0xff5440,0xffc22e,0x12a5a8,0xffffff],10,b.y);if(k.you)beep(700,.12,.25,1200);if(!k.item&&!k.roll&&!k.net&&(k.you||Math.random()<level().get)){k.roll=k.you?.85:.6;k.next=pick(k)}break}}}
  for(const k of all){k.hurt=Math.max(0,k.hurt-dt);k.safe=Math.max(0,k.safe-dt);
   if(k.roll>0&&(k.roll-=dt)<=0){k.roll=0;k.item=k.next;k.think=rnd(.6,2.6);k.held2=0;if(k.you){beep(880,.16,.25,990);const n=mem.get('tip_'+k.item,0);if(n<2){itip=3.2;mem.set('tip_'+k.item,n+1)}}}
   // rivals choose a sensible moment
@@ -736,15 +752,15 @@ function items(dt){coolMe-=dt;let near=null;
    if(k.item==='soda'){if(Math.abs(at(k.total+12).k)<.012&&open||late)useItem(k)}
    else if(k.item==='coco'){if(t&&t.d>9&&t.d<(late?80:48)&&!(t.k.safe>0)&&(t.k!==me||coolMe<=0))useItem(k)}
    else if(late||all.some(o=>{const d=(k.total-o.total)*DS;return o!==k&&d>6&&d<30&&Math.abs(o.lat-k.lat)<4}))useItem(k)}}}
- for(const c of cocos){if(!c.on)continue;c.t+=dt;c.s+=56*pref.cls*dt/DS;c.rot+=dt*14;
+ for(const c of cocos){if(!c.on)continue;c.t+=dt;c.s+=56*cls()*dt/DS;c.rot+=dt*14;
   if(c.to&&c.to.fin==null){const d=(c.to.total-c.s)*DS;if(d>-2)c.l+=clamp((c.to.lat-c.l)*2.4,-4.6,4.6)*dt;if(c.to===me&&d>0&&d<48)near=d}
   const p=at(c.s,c.l),g=high(c.s);c.x=p.x;c.z=p.z;c.vy-=TUNE.gravity*dt;c.y+=c.vy*dt;if(c.y<g){c.y=g;c.vy=0} // rolls up slopes, drops off ramps
   c.m.position.set(p.x,c.y+.72+Math.abs(Math.sin(c.t*7))*.5,p.z);c.m.rotation.set(c.rot,p.h,0,'YXZ');
-  let gone=c.t>3.6;for(const k of all)if(!(k===c.by&&c.t<.6)&&Math.hypot(k.x-c.x,k.z-c.z)<1.9&&Math.abs(k.gy+k.y-c.y)<1.8&&k.fin==null){hit(k,c.by);gone=true;break}
+  let gone=c.t>3.6;for(const k of all)if(!(k===c.by&&c.t<.6)&&Math.hypot(k.x-c.x,k.z-c.z)<1.9&&Math.abs(k.gy+k.y-c.y)<1.8&&k.fin==null){if(k.net){if(touching(c,k,dt))continue;break}if(hit(k,c.by)&&net)struck(c);gone=true;break}
   if(!gone)for(const q of slicks)if(q.on&&Math.hypot(q.x-c.x,q.z-c.z)<2){q.on=false;q.m.visible=false;gone=true;break}
   if(gone){c.on=false;c.m.visible=false;burst(c.x,.8,c.z,[0x7a4a2c,0xffffff,0xa0683f],12,c.y)}}
  for(const q of slicks){if(!q.on)continue;q.t+=dt;q.m.scale.setScalar(Math.min(1,.3+q.t*3));if(q.t>18){q.on=false;q.m.visible=false;continue}
-  for(const k of all)if(!(k===q.by&&q.t<1)&&k.y<.2&&Math.hypot(k.x-q.x,k.z-q.z)<1.6&&k.fin==null&&!(k.safe>0)){hit(k,q.by);q.on=false;q.m.visible=false;burst(q.x,.4,q.z,[0xfff6dc,0xffffff],14,q.y);break}}
+  for(const k of all)if(!(k===q.by&&q.t<1)&&k.y<.2&&Math.hypot(k.x-q.x,k.z-q.z)<1.6&&k.fin==null&&!(k.safe>0)&&!k.net){if(hit(k,q.by)&&net)struck(q);q.on=false;q.m.visible=false;burst(q.x,.4,q.z,[0xfff6dc,0xffffff],14,q.y);break}}
  warnMe=near;if(near!=null&&(beepT-=dt)<0){beepT=clamp(near/90,.12,.5);beep(980,.07,.18)}}
 let warnMe=null,itip=0;
 function drawBalls(){const t=performance.now()/1000;balls.forEach((b,i)=>{dummy.position.set(b.x,b.y+1.25+Math.sin(t*2.6+i)*.16,b.z);dummy.rotation.set(.35,t*1.7+i,.2);dummy.scale.setScalar(Math.max(.001,b.g));dummy.updateMatrix();ballM.setMatrixAt(i,dummy.matrix);dummy.position.y=b.y+.13;dummy.rotation.set(-Math.PI/2-Math.atan(b.m),b.h,0,'YXZ');dummy.updateMatrix();ballS.setMatrixAt(i,dummy.matrix)});ballM.instanceMatrix.needsUpdate=ballS.instanceMatrix.needsUpdate=true}
@@ -793,7 +809,7 @@ let hudT=0;const mx=$('map').getContext('2d'),mp=(x,z)=>[104-(x-(FLIP?-1:1)*TRK.
 const mbg=document.createElement('canvas');mbg.width=mbg.height=208;function drawMap(){const path=new Path2D(),g=mbg.getContext('2d');PT.forEach((p,i)=>{const q=mp(p.x,p.z);i?path.lineTo(...q):path.moveTo(...q)});path.closePath();g.clearRect(0,0,208,208);g.lineJoin='round';g.strokeStyle='#07363d';g.lineWidth=17;g.stroke(path);g.strokeStyle='#fff';g.lineWidth=9;g.stroke(path)}
 let coach=mem.get('coach2',0),tipT=0;
 const v3=new T.Vector3(),pips=[...$('meter').children],txt=(e,s)=>{if(e._t!==s){e._t=s;e.textContent=s}};
-function hud(dt){const k=me,L=TUNE.levels;
+function hud(dt){const k=me,L=TUNE.levels;tags();
  $('meter').classList.toggle('on',!!k.dir);if(k.dir){v3.set(k.r.x,k.r.gy+(k.air?k.r.y:0)-.1,k.r.z).project(cam);$('meter').style.transform=`translate(${(v3.x+1)/2*innerWidth}px,${(1-v3.y)/2*innerHeight+26}px)`;pips.forEach((e,i)=>e.style.setProperty('--f',clamp((k.chg-(L[i-1]||0))/(L[i]-(L[i-1]||0)),0,1)))}
  $('drift').style.setProperty('--dc',k.dir&&k.lvl?['#0fa9cf','#f09a00','#ff3d8b'][k.lvl-1]:'#ff5440');
  txt($('drift'),k.dir&&k.latch?'Boost':'Drift');$('drift').classList.toggle('on',tch.did!==null||!!(k.dir&&k.latch));
@@ -802,6 +818,7 @@ function hud(dt){const k=me,L=TUNE.levels;
  $('wrong').hidden=wrong<.8;$('tip').classList.toggle('low',state==='count');
  // first few drifts: say what to do at the moment it matters
  if(itip>0&&k.item&&state==='race'){itip-=dt;txt($('tip'),ITEM[k.item].tip);$('tip').hidden=false}
+ else if(net&&!linked){txt($('tip'),'Reconnecting…');$('tip').hidden=false}
  else if(state==='count'&&cupOn){txt($('tip'),`Race ${cup.hist.length+1} of ${CUP.length}: ${trackName(...CUP[cup.hist.length])}`);$('tip').hidden=false}
  else if(coach<4&&state==='race'){const b=PT[(k.idx+16)%N].k,s=k.dir?(k.lvl?(k.latch?'Tap Drift to boost':'Let go to boost'):touchy?'Slide your thumb to tighten or widen':'Steer in to tighten, away to widen'):Math.abs(b)>.02&&k.v>14?`Steer ${b>0?'right':'left'} and press Drift`:'';if(s||(tipT-=dt)<0){if(s)tipT=.5;txt($('tip'),s);$('tip').hidden=!s}}else $('tip').hidden=true;
  $('warn').hidden=warnMe==null;if(warnMe!=null)$('tip').hidden=true;
@@ -813,17 +830,17 @@ function hud(dt){const k=me,L=TUNE.levels;
 
 /* ---------- main loop ---------- */
 function step(dt){
- if(state==='count'){count-=dt;const n=Math.ceil(count-.6);if(n<lastBeep&&n>0&&n<4){lastBeep=n;say(n,0xffffff,true);beep(440,.18,.3)}if(count<=.6){state='race';say('Go!',0xffc22e,true);beep(880,.45,.35)}}
- else if(state==='race'||state==='end'){clock+=dt;for(const k of all){k.auto?rival(k,dt):drive(k,dt);if(HILL)ride(k,dt)}bumps(dt);items(dt)}
+ if(state==='count'){count=net?.6-raceTime():count-dt;const n=Math.ceil(count-.6);if(n<lastBeep&&n>0&&n<4){lastBeep=n;say(n,0xffffff,true);beep(440,.18,.3)}if(count<=.6){state='race';say('Go!',0xffc22e,true);beep(880,.45,.35)}}
+ else if(state==='race'||state==='end'){clock+=dt;for(const k of all){k.net?remote(k,dt):k.auto?rival(k,dt):drive(k,dt);if(HILL)ride(k,dt)}bumps(dt);items(dt)}
 }
 // the game runs in even 1/120 s steps; the picture blends between the last two, so uneven frames don't show
 const FS=1/120;let acc=0;
-function run(dt){acc+=dt;while(acc>=FS){for(const k of all){const o=k.o;o.x=k.x;o.y=k.y;o.z=k.z;o.mv=k.mv;o.slide=k.slide;o.gy=k.gy;o.tx=k.tx;o.tz=k.tz;o.sq=k.sq}step(FS);acc-=FS}
+function run(dt){if(net)beat(dt);acc+=dt;while(acc>=FS){for(const k of all){const o=k.o;o.x=k.x;o.y=k.y;o.z=k.z;o.mv=k.mv;o.slide=k.slide;o.gy=k.gy;o.tx=k.tx;o.tz=k.tz;o.sq=k.sq}step(FS);acc-=FS}
  const t=acc/FS;for(const k of all){const o=k.o,r=k.r;r.x=lerp(o.x,k.x,t);r.y=lerp(o.y,k.y,t);r.z=lerp(o.z,k.z,t);r.mv=o.mv+wrap(k.mv-o.mv)*t;r.slide=lerp(o.slide,k.slide,t);r.gy=lerp(o.gy,k.gy,t);r.tx=lerp(o.tx,k.tx,t);r.tz=lerp(o.tz,k.tz,t);r.sq=lerp(o.sq,k.sq,t);pose(k,dt)}stepPuffs(dt);drawBalls()}
 let last=0,slow=1/60,ct=0,wait=1.5,trial=0;
 function frame(t){requestAnimationFrame(frame);const raw=(t-last)/1000;last=t;let dt=clamp(raw,0,.07);for(const f of[1/120,1/60,1/30])if(Math.abs(dt-f)<f*.14)dt=f;if(window.driftwood.hold)return;
  if(state==='podium')cheer(dt);else if(state!=='pause'&&state!=='menu'){read();run(dt)}
- view(dt);if(state==='race'||state==='count')hud(dt);if(TRK.snow&&!calm)TRK.snow.material.uniforms.t.value=t/1000%600;
+ view(dt);if(state==='race'||state==='count')hud(dt);else if(net)tags();if(TRK.snow&&!calm)TRK.snow.material.uniforms.t.value=t/1000%600;
  if(!calm&&state!=='pause'&&(ct+=dt)>.06){ct=0;const c=TRK.crowd,s=performance.now()/160;TRK.crowdList.forEach((o,i)=>{dummy.position.set(o.x,o.y+Math.abs(Math.sin(s+i*1.7))*.35,o.z);dummy.rotation.set(0,o.r||0,0);dummy.scale.set(o.s,o.s*(o.sy||1),o.s);dummy.updateMatrix();c.setMatrixAt(i,dummy.matrix)});c.instanceMatrix.needsUpdate=true}
  if(ac&&pref.snd&&state==='race'){engG.gain.value=.10;eng.frequency.value=52+Math.abs(me.v)*3.6+(me.boost>0?26:0);scrG.gain.value=me.dir&&me.y<=0?.10:0}
  // keep it smooth on slower phones by lowering the resolution a little
@@ -845,17 +862,17 @@ $('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.
 $('look').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!lookOpen(i))return note(`Win a cup on ${DIFF[i-1].n} to unlock the ${LOOKS[i].n} kart design. Designs only change how your kart looks.`);pref.look=i;save();menu()};
 const HOW=touchy?`Your kart drives itself. Slide your <b>${pref.swap?'right':'left'} thumb</b> to steer. Tap <b>Drift</b> in a turn to slide: steer in to tighten, away to widen, tap again to boost. Hit <b>beach balls</b> to get items.`:'Your kart drives itself. <b>Arrow keys</b> steer, down brakes. Hold <b>Space</b> in a turn to drift: steer in to tighten, away to widen, let go to boost. Hit <b>beach balls</b> for items, <b>E</b> uses them.';
 function note(t){$('how').classList.toggle('hint',!!t);if(t)$('how').textContent=t;else $('how').innerHTML=HOW}
-function pause(){if(state==='pause'||state==='end')return;before=state;state='pause';hush();drop();$('pt').textContent=before==='menu'?'Settings':'Paused';$('resume').textContent=before==='menu'?'Done':'Resume';$('pq').hidden=before==='menu';$('pause').hidden=false;opts()}
-function resume(){$('pause').hidden=true;state=before;audio();layout()}
-function opts(){$('sens').value=pref.sens;$('sensv').textContent=pref.sens+'%';$('tight').value=pref.tight;$('tightv').textContent=pref.tight+'%';for(const b of $('spd').children)b.setAttribute('aria-pressed',+b.dataset.v===pref.cls);for(const b of $('dseg').children){b.setAttribute('aria-pressed',+b.dataset.v===(cupOn?cup.diff:pref.diff));b.disabled=cupOn}$('rl').textContent=cupOn?'Rivals (set for this cup)':'Rivals';$('snd').setAttribute('aria-pressed',pref.snd);$('snd').textContent=pref.snd?'Sound on':'Sound off';$('help').setAttribute('aria-pressed',pref.help>0);$('help').textContent='Steering help '+['off','light','strong'][pref.help];$('swap').setAttribute('aria-pressed',pref.swap);$('swap').textContent=pref.swap?'Steer on right':'Steer on left'}
+function pause(){if(state==='pause'||state==='end')return;if(net)return netPause();$('again2').hidden=false;$('quit2').textContent='Main menu';before=state;state='pause';hush();drop();$('pt').textContent=before==='menu'?'Settings':'Paused';$('resume').textContent=before==='menu'?'Done':'Resume';$('pq').hidden=before==='menu';$('pause').hidden=false;opts()}
+function resume(){$('pause').hidden=true;if(net)return layout();state=before;audio();layout()}
+function opts(){$('sens').value=pref.sens;$('sensv').textContent=pref.sens+'%';$('tight').value=pref.tight;$('tightv').textContent=pref.tight+'%';for(const b of $('spd').children){b.setAttribute('aria-pressed',+b.dataset.v===cls());b.disabled=!!net}for(const b of $('dseg').children){b.setAttribute('aria-pressed',+b.dataset.v===(cupOn?cup.diff:pref.diff));b.disabled=cupOn||!!net}$('rl').textContent=cupOn?'Rivals (set for this cup)':net?'Rivals (none in this race)':'Rivals';$('snd').setAttribute('aria-pressed',pref.snd);$('snd').textContent=pref.snd?'Sound on':'Sound off';$('help').setAttribute('aria-pressed',pref.help>0);$('help').textContent='Steering help '+['off','light','strong'][pref.help];$('swap').setAttribute('aria-pressed',pref.swap);$('swap').textContent=pref.swap?'Steer on right':'Steer on left'}
 for(const i of['sens','tight'])$(i).oninput=e=>{pref[i]=+e.target.value;save();opts()};
 $('spd').onclick=e=>{const b=e.target.closest('button');if(b){pref.cls=+b.dataset.v;save();opts()}};
 $('dseg').onclick=e=>{const b=e.target.closest('button');if(b){pref.diff=+b.dataset.v;save();opts();rivalsLabel()}};
 const rivalsLabel=()=>{$('dif').innerHTML='Rivals:<br>'+DIFF[pref.diff].n};rivalsLabel();$('dif').onclick=()=>{pref.diff=(pref.diff+1)%3;save();rivalsLabel()};
 $('snd').onclick=()=>{pref.snd=!pref.snd;save();opts();pref.snd?audio():ac?.suspend()};$('swap').onclick=()=>{pref.swap=!pref.swap;save();opts();layout()};
 $('help').onclick=()=>{pref.help=(pref.help+2)%3;save();opts()};$('setb').onclick=pause;$('pbtn').onclick=pause;$('resume').onclick=resume;
-const start=m=>{audio();setup(m)};$('race').onclick=()=>start('race');$('prac').onclick=()=>start('practice');$('again').onclick=()=>cupOn?(cup.hist.length<CUP.length?cupRace():podium()):start('race');$('again2').onclick=()=>cupOn?cupRace():start(mode);$('quit').onclick=$('quit2').onclick=home;
-function home(){cupOn=false;useTrack(pref.track);menu()} // back to the track picked on the menu
+const start=m=>{audio();setup(m)};$('race').onclick=()=>start('race');$('prac').onclick=()=>start('practice');$('again').onclick=()=>net?roomCard():cupOn?(cup.hist.length<CUP.length?cupRace():podium()):start('race');$('again2').onclick=()=>cupOn?cupRace():start(mode);$('quit').onclick=$('quit2').onclick=()=>home();
+function home(){leaveRoom();cupOn=false;useTrack(pref.track);menu()} // back to the track picked on the menu
 function cupRace(){audio();cupOn=true;useTrack(...CUP[cup.hist.length]);setup('race')}
 // the card behind the Cup button: start a new cup, or carry on with a saved one
 let fresh=false;
@@ -877,14 +894,15 @@ function timesCard(){const b=boardId(tb.t,tb.flip,tb.v),me=mine[b],L=$('tlist'),
  if(!online)return fill(only,own+'Sharing with friends is not switched on yet, so this shows this phone only.');
  fill([],'Loading…');sendLaps().then(()=>readList(b)).then(rows=>{if(turnNow!==turn)return;for(const q of rows)q.me=!!phone&&q.id===phone.id;
    fill(rows,rows.length?(rows.some(q=>q.me)?'':own+(me&&!nick?'Add a nickname to share it.':'')):own+(me&&!nick?'Add a nickname to be first on the list.':'Nobody is on this list yet.'))}).catch(()=>{if(turnNow===turn)fill(only,own+'Can\'t reach the shared list right now. Your times are safe on this phone'+(nick?' and will be sent later.':'.'))})}
-function nickCard(){turn++;$('tview').hidden=true;$('tform').hidden=false;$('terr').hidden=true;$('nick').value=nick||NEWNICK();$('tstop').hidden=!nick;$('tlook').textContent=nick?'Back':'Just look';show('menu','times')}
+let nickThen=null; // what to open once there is a nickname
+function nickCard(then){turn++;nickThen=then||null;$('tview').hidden=true;$('tform').hidden=false;$('terr').hidden=true;$('nick').value=nick||NEWNICK();$('tstop').hidden=!nick;$('tlook').textContent=nick||then?'Back':'Just look';show('menu','times')}
 const nickSays=t=>{$('terr').textContent=t;$('terr').hidden=!t};
 $('tbtn').onclick=()=>{tb={t:pref.track,flip:false,v:Math.max(0,SPEED.findIndex(q=>q[0]===pref.cls))};online&&!nick&&!mem.get('looked',false)?nickCard():timesCard()};
 $('tseg').onclick=e=>{const q=e.target.closest('button');if(q){tb.t=q.dataset.i%2;tb.flip=q.dataset.i>1;timesCard()}};$('vseg').onclick=e=>{const q=e.target.closest('button');if(q){tb.v=+q.dataset.i;timesCard()}};
-$('tnick').onclick=nickCard;$('tback').onclick=()=>{turn++;show('menu')};$('tlook').onclick=()=>{mem.set('looked',true);$('nick').blur();timesCard()};
+$('tnick').onclick=()=>nickCard();$('tback').onclick=()=>{turn++;show('menu')};$('tlook').onclick=()=>{$('nick').blur();if(nickThen)return show('menu');mem.set('looked',true);timesCard()};
 $('nick').onblur=()=>scrollTo(0,0);$('nick').onkeydown=e=>{if(e.key==='Enter')$('tsave').click()};
 // saving a nickname sends every lap this phone has, so a new name also replaces the old one
-$('tsave').onclick=()=>{const n=$('nick').value.replace(/\s+/g,' ').trim(),bad=nickFault(n);if(bad)return nickSays(bad);$('nick').blur();if(n!==nick){nick=n;mem.set('nick',nick);for(const b in mine)unsent[b]=0;mem.set('send',unsent)}timesCard()};
+$('tsave').onclick=()=>{const n=$('nick').value.replace(/\s+/g,' ').trim(),bad=nickFault(n);if(bad)return nickSays(bad);$('nick').blur();if(n!==nick){nick=n;mem.set('nick',nick);for(const b in mine)unsent[b]=0;mem.set('send',unsent)}(nickThen||timesCard)()};
 // stop sharing: take this phone's times off the shared lists and forget the nickname. They stay on the phone
 $('tstop').onclick=async()=>{nickSays('Removing your times…');try{if(phone){const key=await signIn();await ask(API+':commit',{writes:Object.keys(mine).map(b=>({delete:row(b)}))},key)}nick='';unsent={};mem.set('nick','');mem.set('send',unsent);timesCard()}catch{nickSays('No connection. Try again when you have internet.')}};
 // the podium: always on the beach, in front of the start arch
@@ -895,10 +913,129 @@ function podium(){const s=standings(),n=s.indexOf(cup.who);cupOn=false;useTrack(
  $('pdr').classList.add('pts');$('pdr').innerHTML=table(s);show('podium');size();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>state==='podium'&&beep(f,i>2?.6:.2,.3,f),i*170))}
 $('pdq').onclick=()=>{keepCup(null);home()};$('pdn').onclick=()=>{keepCup(null);home();cupCard()};
 let conf=0;function cheer(dt){if(!calm&&(conf-=dt)<0){conf=.07;const a=at(STAGE),l=rnd(-6,6),d=rnd(-2,4);puff(a.x-Math.cos(a.h)*l+Math.sin(a.h)*d,7.5,a.z+Math.sin(a.h)*l+Math.cos(a.h)*d,rnd(-1,1),rnd(-1,0),rnd(-1,1),2.6,rnd(.1,.17),[0xff5440,0xffc22e,0x1fd6ff,0xff9fbd,0xffffff][Math.random()*5|0],1.6)}stepPuffs(dt)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='race'||state==='count'))pause()});
+/* ---------- racing friends live ---------- */
+// Every phone drives its own kart and tells the others where it is ten times a second, through Google's live database. So your own steering never waits for the internet.
+// Friends' karts are drawn where they should be right now, worked out from the last message. Whoever is hit by an item decides that it hit, on their own phone.
+const live=online&&!!ONLINE.db,SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-',VERSION=1; // raise VERSION when phones with the old game could no longer race phones with the new one
+const LETTERS='BCDFGHJKMNPQRSTVWXYZ'; // no vowels, so codes don't spell anything
+const SEND=.1,LIMIT=45; // seconds between messages; seconds the others get once the first kart is home
+let fb=null,loading=null,skew=0,linked=false,room=null,idle=0,wake=[],timed=false; // room: {code, seat, seats, set, go, n, off}. n: number of the last race driven, w: my driver, off: how to stop listening
+const now=()=>Date.now()+skew,raceTime=()=>(now()-net.at)/1000; // the same clock on every phone
+const soon=(p,s=12)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),s*1000))]);
+// load Google's library the first time it's needed, and get this phone an anonymous pass
+const connect=()=>loading=loading||(async()=>{const[a,u,d]=await Promise.all(['app','auth','database'].map(q=>import(SDK+q+'.js')));
+ const app=a.initializeApp({apiKey:ONLINE.key,projectId:ONLINE.project,databaseURL:ONLINE.db},'live'),au=u.initializeAuth(app,{persistence:u.browserLocalPersistence});await au.authStateReady();d.forceWebSockets(); // the slower fallback is no good for racing, and trying it first makes coming back after a dropout slow
+
+ const id=(au.currentUser||(await u.signInAnonymously(au)).user).uid,db=d.getDatabase(app);fb={...d,db,id};
+ d.onValue(d.ref(db,'.info/serverTimeOffset'),q=>{if(!timed)skew=q.val()||0});
+ d.onValue(d.ref(db,'.info/connected'),q=>{const was=linked;linked=!!q.val();if(!linked&&room)room.sat=false;if(linked)for(const f of wake.splice(0))f();if(linked&&!was&&room&&room.up)sit().catch(()=>{});if(room&&!$('room').hidden)roomCard()})})().catch(e=>{loading=null;throw e});
+const spot=(...p)=>fb.ref(fb.db,['rooms',room.code,...p].join('/'));
+const mySeat=()=>({id:fb.id,n:nick,w:room.w,l:room.w===pref.who?pref.look:0,r:!!(net&&me&&me.fin==null)});
+// find out what time the database says it is. Ask a few times and trust the quickest answer, so phones agree to within a few hundredths of a second
+async function sync(){const p=spot('p',fb.id);let v=0,best=1e9;const off=fb.onValue(p,q=>{v=q.val()});try{for(let i=0;i<6;i++){const a=Date.now();await fb.set(p,fb.serverTimestamp());const b=Date.now();if(v&&b-a<best){best=b-a;skew=v-(a+b)/2;timed=true}}}finally{off();fb.remove(p).catch(()=>{})}}
+// take a seat. If the connection drops, the database empties it for us
+async function sit(){const free=[room.seat,0,1,2,3].filter((q,i,a)=>q>=0&&a.indexOf(q)===i);
+ const s=(await fb.get(spot('s'))).val()||{},mine=[0,1,2,3].find(i=>s[i]?.id===fb.id);if(mine!=null)free.unshift(mine);
+ for(const i of free){if(s[i]&&s[i].id!==fb.id)continue;try{await fb.set(spot('s',i),mySeat());room.seat=i;for(const q of[spot('s',i),spot('k',fb.id),spot('e',fb.id)])fb.onDisconnect(q).remove();room.sat=true;sync().catch(()=>{});if(net&&me.fin!=null)finished();return}catch{}}
+ throw new Error('full')}
+async function enter(code){clearTimeout(idle);await soon(connect(),15);fb.goOnline(fb.db);if(!linked)await soon(new Promise(ok=>wake.push(ok)));const make=!code;
+ for(let i=0;make&&i<6;i++){code=Array.from({length:4},()=>LETTERS[Math.random()*LETTERS.length|0]).join('');if(!(await soon(fb.get(fb.ref(fb.db,'rooms/'+code+'/s')))).exists())break}
+ room={code,seat:-1,seats:[],set:null,go:null,n:0,w:pref.who,off:[]};
+ try{if(!make){const s=(await soon(fb.get(spot('s')))).val(),v=(await soon(fb.get(spot('set')))).val();if(!s||!v)throw new Error('none');if(v.v!==VERSION)throw new Error('old')}
+  await soon(sit());if(make){await soon(fb.remove(spot('go')));await soon(fb.set(spot('set'),{v:VERSION,t:pref.track,f:false,c:Math.max(0,SPEED.findIndex(q=>q[0]===pref.cls))}))}}
+ catch(e){const q=room;room=null;if(q.seat>=0){room=q;leaveRoom()}else fb.goOffline(fb.db);throw e}
+ room.up=true;const on=(p,f)=>room.off.push(fb.onValue(spot(p),q=>{if(room)f(q.val())}));
+ on('set',v=>{if(!v)return;room.set=v;if(!net)roomCard()});on('s',seats);on('go',begin)}
+const host=()=>room.seats.findIndex(Boolean)===room.seat; // whoever has sat there longest picks the track and starts the race
+function seats(v){v=v||{};room.seats=[0,1,2,3].map(i=>v[i]||null);const others=room.seats.filter(q=>q&&q.id!==fb.id);
+ // two people can't share a driver: the later seat takes the next free one
+ if(room.seats.some((q,i)=>q&&i<room.seat&&q.id!==fb.id&&q.w===room.w)&&!net){room.w=WHO.findIndex((_,i)=>whoOpen(i)&&!others.some(q=>q.w===i));fb.set(spot('s',room.seat),mySeat()).catch(()=>{})}
+ if(net)for(const k of net.karts){if(k.you)continue;const here=others.some(q=>q.id===k.id),i=all.indexOf(k);
+  if(!here&&i>=0){all.splice(i,1);net.out.push(k);k.mod.g.visible=k.mod.sh.visible=false;for(const c of cocos)if(c.to===k)c.to=null;if(state!=='end')say(k.n+' left',0xffffff)}
+  else if(here&&i<0){net.out.splice(net.out.indexOf(k),1);all.unshift(k);k.mod.g.visible=k.mod.sh.visible=true;k.snap=k.quiet=true;k.safe=1;if(k.g)k.g.age=9;if(state!=='end')say(k.n+' is back',0xffffff)}}
+ if(net&&state==='end')results();if(!net)roomCard()}
+// the start: everyone gets the same start time and grid
+const racing=()=>room.go&&now()<room.go.at+3e5&&room.seats.some(q=>q&&q.r);
+function startLive(){const g=room.seats.filter(Boolean).map(({id,n,w,l})=>({id,n,w,l}));if(g.length<2||racing())return;for(let i=g.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[g[i],g[j]]=[g[j],g[i]]}
+ const{t,f,c}=room.set;fb.set(spot('go'),{n:(room.go?.n||0)+1,at:Math.round(now()+5500),t,f,c,g}).catch(()=>{})}
+function begin(v){room.go=v;if(!v||v.n===room.n||now()>v.at+12000){if(!net)roomCard();return}const g=Object.values(v.g||{}),used=new Set();if(!g.some(q=>q.id===fb.id)||!SPEED[v.c]||!TRACKS[v.t])return net||roomCard();
+ for(const q of g){if(!WHO[q.w]||used.has(q.w))q.w=WHO.findIndex((_,i)=>!used.has(i));used.add(q.w)}
+ room.n=v.n;stopRace();audio();cupOn=false;useTrack(v.t,v.f);net={n:v.n,at:v.at,c:SPEED[v.c][0],g,karts:[],out:[],off:[],t:0,q:0};setup('race');
+ fb.remove(spot('e',fb.id)).catch(()=>{});fb.update(spot('s',room.seat),{r:true}).catch(()=>{});
+ for(const k of net.karts)if(!k.you){net.off.push(fb.onValue(spot('k',k.id),q=>{if(net&&q.val())heard(k,q.val())}),fb.onChildAdded(spot('e',k.id),q=>{if(net&&q.key.startsWith(net.n+'_'))told(k,q.val())}))}}
+const stopRace=()=>{if(net)for(const f of net.off)f();net=null};
+function grid(){const m=(net.g.length-1)/2;models.forEach((_,i)=>wear(i,LOOKS[net.g.find(q=>q.w===i)?.l]?net.g.find(q=>q.w===i).l:0));
+ net.karts=net.g.map((q,j)=>Object.assign(racer(q.w,-5,(j-m)*3.3,q.id===fb.id),{n:q.n,id:q.id,net:q.id!==fb.id,seat:j,es:0,vs:0,el:0,vl:0,ea:0,T:-9}));me=net.karts.find(k=>k.you);all=[...net.karts.filter(k=>k!==me),me];line()}
+// once a frame: keep to the shared clock, send our position, and call time on anyone too far behind
+function beat(dt){if(state==='count')return;const d=raceTime()-clock;clock+=Math.abs(d)>.3?d:d*Math.min(1,dt*3);
+ if((net.t-=dt)<=0&&linked&&room.sat){net.t=Math.max(0,net.t+SEND);fb.set(spot('k',fb.id),report()).catch(()=>{})}
+ if(me.fin==null){const first=Math.min(...net.karts.map(k=>k.fin??1e9));if(clock>first+LIMIT)finish(me)}}
+// where we are, as one short line of numbers
+function report(){const k=me,p=at(k.total),t=clock-(net.pt??clock),up=t>.05?clamp((k.v-net.pv)/t,-30,30):0,f=(x,n)=>+x.toFixed(n),MAX=TUNE.top*cls()*k.w.top;net.pt=clock;net.pv=k.v;
+ return[net.n,Math.round(clock*1000),f(k.total,2),f(k.lat,2),f(wrap(p.h-k.mv),3),f(k.v,1),f(k.auto?p.k*k.v:k.yr*clamp(k.v/(MAX*.35),-1,1),2),f(k.slide,2),f(k.steer,2),k.dir+1+k.lvl*4+(k.boost>0?16:0)+Math.max(0,[0xffb300,0x1fd6ff,0xff3d8b,0x8fe3e4].indexOf(k.bc))*32,f(up,1)].join()}
+function heard(k,str){const q=str.split(',').map(Number);if(q.length!==11||!q.every(isFinite)||q[0]!==net.n||q[1]/1000<=k.T)return;k.T=q[1]/1000;const o=k.g,[,,s,l,a,v,yr,slide,steer,b,up]=q;
+ const g={s,l:clamp(l,-WALL,WALL),a,v:clamp(v,-12,70),yr:clamp(yr,-4,4),up:clamp(up,-30,30),slide,steer,dir:(b&3)-1,lvl:b>>2&3,boost:b&16,bc:[0xffb300,0x1fd6ff,0xff3d8b,0x8fe3e4][b>>5&3],age:0,vs:0,vl:0};
+ for(let t=clamp(clock-k.T,0,.6);t>0;t-=.02)glide(g,Math.min(.02,t));glide(g,0);
+ // carry on from where the kart is drawn, at the speed it was moving, and settle onto the new path. So nothing jumps
+ k.es=k.total-g.s;k.vs+=(o?o.vs:0)-g.vs;k.el=k.lat-g.l;k.vl+=(o?o.vl:0)-g.vl;k.ea=wrap(at(k.total).h-k.mv-g.a);if(k.snap||Math.abs(k.es*DS)>40){k.snap=false;k.es=k.vs=k.el=k.vl=k.ea=0;k.gy=high(g.s);k.gv=0}k.g=g}
+// move a friend's kart on from the last message. When messages stop, it follows the road and slows down
+function glide(g,dt){g.age+=dt;const c=at(g.s).k;if(g.age<.3){g.a+=(g.yr-c*g.v)*dt;g.v+=g.up*dt;g.up*=1-Math.min(1,5*dt)}else g.a-=wrap(g.a)*Math.min(1,4*dt);if(g.age>.8)g.v-=g.v*Math.min(1,1.2*dt);
+ g.vl=g.v*Math.sin(g.a);g.vs=g.v*Math.cos(g.a)/DS/(1-clamp(c*g.l,-.4,.4));g.s+=g.vs*dt;g.l=clamp(g.l+g.vl*dt,-WALL,WALL)}
+function remote(k,dt){const g=k.g;if(!g)return;glide(g,dt);[k.es,k.vs]=damp(k.es,0,k.vs,.22,dt);[k.el,k.vl]=damp(k.el,0,k.vl,.22,dt);k.ea*=Math.exp(-9*dt);
+ k.total=g.s+k.es;k.lat=g.l+k.el;const p=at(k.total,k.lat);k.x=p.x;k.z=p.z;k.mv=p.h-g.a-k.ea;k.idx=((Math.round(k.total)%N)+N)%N;k.v+=(g.v-k.v)*ease(14,dt);k.steer+=(g.steer-k.steer)*ease(12,dt);[k.slide,k.sv]=damp(k.slide,g.slide,k.sv,.12,dt);
+ if(g.dir&&!k.dir&&k.y<=0)k.vy=TUNE.hop;k.dir=k.hurt>0?0:g.dir;k.lvl=g.lvl;k.boost=g.boost?.2:0;k.bc=g.bc;k.off=Math.abs(k.lat)>HW+1.2&&k.y<=0;
+ k.quiet=g.age>1.5;if(k.quiet)k.safe=Math.max(k.safe,.2);if(!HILL)fall(k,dt)} // no news for a while: the kart blinks, and you can drive through it
+// items: tell the others what we threw, dropped or were hit by
+const tell=(...a)=>fb.set(spot('e',fb.id,net.n+'_'+(++net.q)),a.join()).catch(()=>{}),ms=()=>Math.round(clock*1000);
+function thrown(c){c.past=null;c.wait=0;c.id=me.seat+'_'+net.q;tell('c',ms(),c.id,c.s.toFixed(2),c.l.toFixed(2),c.to?c.to.seat:-1)}
+function dropped(q){q.nid=me.seat+'_'+net.q;tell('s',ms(),q.nid,q.s.toFixed(2),q.l.toFixed(2),q.x.toFixed(2),q.z.toFixed(2),q.m.rotation.y.toFixed(2))}
+const struck=q=>tell('h',ms(),q.by.seat,q.nid||q.id);
+// our coconut has reached a friend. Hold it there a moment while their phone says whether it hit. If it didn't, it rolls on
+function touching(c,k,dt){if(c.past===k)return true;c.wait=(c.wait||0)+dt;if(c.wait>.5){c.past=k;c.wait=0;return true}c.s=Math.min(c.s,k.total);return false}
+function told(k,str){const q=str.split(','),n=q.map(Number),late=clamp(clock-n[1]/1000,0,3);
+ if(q[0]==='f')k.fin=n[2]?n[1]/1000:1e5-k.total/1e3;
+ else if(q[0]==='c'){const c=cocos.find(o=>!o.on)||cocos[0];Object.assign(c,{on:true,id:q[2],s:n[3]+56*cls()*late/DS,l:clamp(n[4],-HW,HW),t:late,by:k,to:net.karts[n[5]]||null,rot:0,vy:0,past:null,wait:0});c.y=high(c.s);c.m.visible=true}
+ else if(q[0]==='s'){const o=slicks.find(o=>!o.on)||slicks.reduce((a,b)=>a.id<b.id?a:b);Object.assign(o,{on:true,nid:q[2],s:n[3],l:n[4],x:n[5],z:n[6],t:late,by:k,id:++sid});o.y=high(o.s);o.m.position.set(o.x,o.y,o.z);o.m.rotation.y=n[7];lay(o.m,o.s,n[7]);o.m.scale.setScalar(.3);o.m.visible=true}
+ else if(q[0]==='h'){for(const o of[...cocos,...slicks])if(o.on&&(o.nid||o.id)===q[3]){o.on=false;o.m.visible=false}burst(k.x,.8,k.z,[0x7a4a2c,0xffffff,0xa0683f],12,k.gy);k.hurt=k.safe=0;hit(k,net.karts[n[2]])}
+ if(q[0]==='f'&&state==='end')results()}
+// our race is over. The list keeps updating while the others come in
+const finished=()=>tell('f',me.fin<9e4?Math.round(me.fin*1000):ms(),me.fin<9e4?1:0); // said again after a dropout, in case it got lost
+function over(k){if(Math.floor(k.total/N)<TUNE.laps)k.fin=1e5-k.total/1e3;finished();fb.update(spot('s',room.seat),{r:false}).catch(()=>{});const n=net;
+ setTimeout(()=>{if(net!==n||state!=='end')return;$('pause').hidden=true;$('end').classList.remove('cup');$('rank').classList.remove('pts');$('leg').hidden=true;$('again').textContent='Back to the room';$('quit').textContent='Leave room';results();show('end')},1500)}
+function results(){const o=order(),gone=net.out.filter(k=>k.fin==null),n=o.indexOf(me),L=$('rank');$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];L.textContent='';
+ [...o,...gone].forEach((k,i)=>{const li=document.createElement('li');if(k.you)li.className='me';for(const t of[i+1,k.n+(k.you?' (you)':''),k.fin==null?(gone.includes(k)?'left':'still racing'):k.fin>9e4?'out of time':mmss(k.fin)]){const e=document.createElement('span');e.textContent=t;li.append(e)}L.append(li)});
+ $('sum').textContent=me.laps.length?'Your best lap this race: '+mmss(Math.min(...me.laps))+'.':'The race is over.'}
+// friends' names above their karts
+function tags(){const f=net?all.filter(k=>k.net):[];[...$('tags').children].forEach((e,i)=>{const k=f[i],r=k&&k.r;let on=false;if(k){v3.set(r.x,r.gy+r.y+2.9,r.z);const d=v3.distanceTo(cam.position);v3.project(cam);on=v3.z<1&&d<75&&Math.abs(v3.x)<1.1;if(on){txt(e,k.n);e.style.transform=`translate(${(v3.x+1)/2*innerWidth}px,${(1-v3.y)/2*innerHeight}px) translate(-50%,-50%)`}}if(e._on!==on){e._on=on;e.style.opacity=on?1:0}})}
+function netPause(){drop();$('pt').textContent='The race is still going';$('resume').textContent='Back to the race';$('pq').hidden=false;$('again2').hidden=true;$('quit2').textContent='Leave room';$('pause').hidden=false;opts()}
+function leaveRoom(){if(!room)return;stopRace();const q=room;for(const f of q.off)f();if(q.seat>=0){for(const p of[spot('k',fb.id),spot('e',fb.id),spot('s',q.seat)]){fb.onDisconnect(p).cancel();fb.remove(p).catch(()=>{})}}room=null;clearTimeout(idle);idle=setTimeout(()=>fb.goOffline(fb.db),1500);$('quit').textContent='Main menu'}
+// the card behind the Friends button
+const roomSays=t=>{$('rerr').textContent=t;$('rerr').hidden=!t};
+function friendsCard(){if(!nick)return nickCard(friendsCard);roomSays('');$('rjoin').hidden=false;$('rin').hidden=true;busy(false);show('menu','room')}
+const busy=b=>{$('rmake').disabled=$('rgo').disabled=b;$('rmake').textContent=b?'Connecting…':'Make a room'};
+async function go(code){audio();roomSays('');busy(true);try{await enter(code)}catch(e){roomSays({none:'No room with that code. Check it with your friend.',full:'That room is full. Four is the most.',old:'One of you has an older version of the game. Close it and open it again.'}[e.message]||'Can\'t connect. Check your internet and try again.')}busy(false)}
+function roomCard(){if(!room||!room.set||!room.up)return;stopRace();const{t,f,c}=room.set,mine=host(),n=room.seats.filter(Boolean).length,wait=racing();
+ if(state!=='menu'||TRK!==TRACKS[t]||FLIP!==f){useTrack(t,f);menu()}
+ $('rjoin').hidden=true;$('rin').hidden=false;$('rname').textContent=room.code;const L=$('rlist'),first=room.seats.findIndex(Boolean);L.textContent='';
+ room.seats.filter(Boolean).concat(Array(4-n).fill(null)).forEach(q=>{const li=document.createElement('li'),c=x=>{const e=document.createElement('span');if(x)e.textContent=x;li.append(e);return e};L.append(li);if(!q){li.className='none';c();c('Free place');c();return}
+  const w=WHO[q.w],hex=x=>'#'+new T.Color(x).getHexString(),dot=document.createElement('i'),d=document.createElement('small');dot.style.background=hex(w.fur);dot.style.borderColor=hex(w.kart);c().append(dot);d.textContent=w.n;c(q.n).append(d);if(q.id===fb.id)li.className='me';c(q.r?'racing':q===room.seats[first]?'host':'')});
+ $('rpick').hidden=!mine;$('rtrk').innerHTML=[0,1,2,3].map(i=>`<button data-i="${i}" aria-pressed="${t===i%2&&f===i>1}">${trackName(i%2,i>1)}</button>`).join('');$('rspd').innerHTML=SPEED.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===c}">${q[2]}</button>`).join('');
+ $('rnote').textContent=!linked?'Reconnecting…':wait?'A race is on. You can start the next one when it ends.':n<2?'Share the code with your friends. You need at least two people.':mine?'':`${trackName(t,f)}, ${SPEED[c][2]} speed. ${room.seats[first]?.n} starts the race.`;$('rnote').hidden=!$('rnote').textContent;
+ $('rstart').disabled=!mine||n<2||wait||!linked;$('rstart').textContent=mine?'Start race':'Waiting to start';show('menu','room')}
+if(live){$('friends').hidden=false;$('friends').parentNode.classList.add('three')}
+$('friends').onclick=friendsCard;$('rback').onclick=()=>show('menu');$('rmake').onclick=()=>go();$('rgo').onclick=()=>{const c=$('rcode').value.toUpperCase().replace(/[^A-Z]/g,'');$('rcode').blur();[...c].every(q=>LETTERS.includes(q))&&c.length===4?go(c):roomSays('Room codes are four letters, with no vowels.')};
+$('rcode').onblur=()=>scrollTo(0,0);$('rcode').onkeydown=e=>{if(e.key==='Enter')$('rgo').click()};
+$('rstart').onclick=()=>{audio();startLive()};$('rleave').onclick=home;
+const setRoom=q=>fb.set(spot('set'),{...room.set,...q}).catch(()=>{});
+$('rtrk').onclick=e=>{const b=e.target.closest('button');if(b)setRoom({t:b.dataset.i%2,f:b.dataset.i>1})};$('rspd').onclick=e=>{const b=e.target.closest('button');if(b)setRoom({c:+b.dataset.i})};
+$('rdrv').onclick=()=>{for(let i=1;i<=WHO.length;i++){const w=(room.w+i)%WHO.length;if(whoOpen(w)&&!room.seats.some(q=>q&&q.id!==fb.id&&q.w===w)){room.w=w;fb.set(spot('s',room.seat),mySeat()).catch(()=>{});break}}};
+$('rshare').onclick=async()=>{const url=location.origin+location.pathname+'?room='+room.code,text=`Race me in Driftwood Cup. Room code ${room.code}`;try{if(navigator.share)await navigator.share({title:'Driftwood Cup',text,url});else{await navigator.clipboard.writeText(text+' '+url);$('rshare').textContent='Link copied';setTimeout(()=>{$('rshare').textContent='Share code'},1800)}}catch{}};
+// opened from a friend's link: fill in the code, ready to tap Join
+function invited(){const c=(new URLSearchParams(location.search).get('room')||'').toUpperCase();if(!live||!/^[A-Z]{4}$/.test(c))return;try{history.replaceState(null,'',location.pathname)}catch{}$('rcode').value=c;friendsCard()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='race'||state==='count'))net?drop():pause()});
 window.claude?.hot?.snapshot?.(()=>({pref}));
-window.driftwood={R,keepLap,sendLaps,nickFault,boardId,readList,get mine(){return mine},get unsent(){return unsent},get nick(){return nick},CUP,WHO,LOOKS,DIFF,won,wear,mirror,standings,points,cupRace,podium,get cup(){return cup},get cupOn(){return cupOn},get FLIP(){return FLIP},order,useItem,cocos,slicks,balls,run,read,cam,get cy(){return cy},TUNE,inp,pref,get PT(){return PT},get N(){return N},get DS(){return DS},get JUMPS(){return JUMPS},high,grade,TRACKS,useTrack,models,step,view,hud,setup,get me(){return me},get all(){return all},get state(){return state},get clock(){return clock},draw(){view(.016);if(me)hud(1);R.render(S,cam)},hold:false};
-useTrack(pref.track);size();menu();R.compile(S,cam);$('race').textContent='Start race';$('race').disabled=$('prac').disabled=$('cup').disabled=false;requestAnimationFrame(frame);
+window.driftwood={R,get net(){return net},get room(){return room},get linked(){return linked},raceTime,enter,roomCard,friendsCard,leaveRoom,startLive,pause,keepLap,sendLaps,nickFault,boardId,readList,get mine(){return mine},get unsent(){return unsent},get nick(){return nick},CUP,WHO,LOOKS,DIFF,won,wear,mirror,standings,points,cupRace,podium,get cup(){return cup},get cupOn(){return cupOn},get FLIP(){return FLIP},order,useItem,cocos,slicks,balls,run,read,cam,get cy(){return cy},TUNE,inp,pref,get PT(){return PT},get N(){return N},get DS(){return DS},get JUMPS(){return JUMPS},high,grade,TRACKS,useTrack,models,step,view,hud,setup,get me(){return me},get all(){return all},get state(){return state},get clock(){return clock},draw(){view(.016);if(me)hud(1);R.render(S,cam)},hold:false};
+useTrack(pref.track);size();menu();R.compile(S,cam);$('race').textContent='Start race';$('race').disabled=$('prac').disabled=$('cup').disabled=false;invited();requestAnimationFrame(frame);
 }}
 </script>
 </body></html>

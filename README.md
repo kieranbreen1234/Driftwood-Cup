@@ -45,3 +45,4 @@ Designs only change how a kart looks.
 7. Cup mode with points, a podium, mirrored tracks, unlockable kart designs and a fifth driver
 8. Harder rivals on Medium and Hard
 9. Shared best times (needs a free Firebase project to switch on)
+10. Live races with friends (needs the same Firebase project)
