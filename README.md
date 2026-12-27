@@ -34,7 +34,7 @@ Drive through a striped ball to get one.
 - **Driftwood Beach**: fast and open, with wide sweeping corners over two islands. Cross the wooden bridge to Cockle Island, dodge the harbor crane and the waves, come back over the suspension bridge, drive along the side of a shipwreck, glide over the lagoon, and pick a side of the sandcastle.
 - **Snowdrift Peak**: a mountain at sunset. Climb from the village through tight turns, past the snowplow and giant snowballs, and up the wall of the ice cave. Then glide off the top into a second village and race all the way down, with a jump over a frozen stream.
 - **Lantern City**: a harbor city at night. Race along the quay and down a wide avenue with a tram crossing it, then zigzag through the kite makers' streets, the garden terraces and the night market. Drive up the side of a round tower and glide home over the rooftops.
-- **Mossfall Temple**: jungle ruins with long drifting corners beside a river. Jump a broken bridge, time the stone doors in the frog gate, drive along the temple wall and burst out through a waterfall, glide across the canyon, then get past the swinging logs.
+- **Mossfall Temple**: jungle ruins with long drifting corners that run into each other. Jump a broken bridge, time the stone doors in the frog gate, drop into the river canyon and climb back out, drive along the temple wall and burst out through a waterfall, glide across the second canyon, then get past the swinging logs.
 
 Swipe the pictures on the main menu to pick one. The small button on a picture flips the track. Best laps are kept separately for each track.
 
@@ -69,3 +69,4 @@ Designs only change how a kart looks.
 13. Moving obstacles, glides, wall driving and split roads on both tracks, with new best laps (the old ones are kept)
 14. Third track, Lantern City, and a simpler menu with track pictures to swipe
 15. Fourth track, Mossfall Temple, and two cups: the four tracks, and the same four flipped
+16. All four tracks made longer, with new places to drive through and new best laps (the old ones are kept)
