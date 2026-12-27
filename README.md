@@ -31,10 +31,12 @@ Drive through a striped ball to get one.
 
 ## Tracks
 
-- **Driftwood Beach**: flat, sunny and quick.
-- **Snowdrift Peak**: a longer mountain lap with hills, long drifting corners and two jumps, one over a frozen stream.
+- **Driftwood Beach**: flat, sunny and quick, past a pier, a lighthouse, a surf village and a shipwreck.
+- **Snowdrift Peak**: a longer mountain lap with hills, long drifting corners and two jumps, one over a frozen stream. It runs through a lit-up village and an ice cave at sunset.
 
 Pick one at the top of the main menu. Best laps are kept separately for each track.
+
+Graphics can be set to High or Low in Settings. The game switches to Low by itself if a phone can't keep up.
 
 ## Cup
 
@@ -61,3 +63,4 @@ Designs only change how a kart looks.
 9. Shared best times (needs a free Firebase project to switch on)
 10. Live races with friends (needs the same Firebase project)
 11. Start boost, slipstream, two new items, snowy items on the mountain, better effects, music and sound
+12. New look: landmarks round both laps, moving water, sunset on the mountain, real shadows, more detailed karts and drivers, and a High or Low graphics setting

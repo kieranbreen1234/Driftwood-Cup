@@ -34,6 +34,22 @@
 - Bumps, hits and landings wobble the picture of the kart only (`k.j`), never its steering, path or the camera. The old random camera shake is gone. Don't bring it back.
 - Nothing here changes steering, drifting or how fast a drift charges. To check: drive alone with the same steering in the old and new version, and every number must match.
 
+## Looks
+- Looks never change how anything drives. Scenery uses its own random numbers (`sr`, `sn`). Nothing new that only draws may call `Math.random`, or races come out differently.
+- Beach: midday, warm sun. Round the lap: pier with a big wheel, lighthouse, surf village, shipwreck, lagoon with a bridge, sea arch, sandcastle. Built in `beach()` and `landmarks()`.
+- Mountain: sunset. Round the lap: village and clock tower, frozen waterfall, ice cave, ice arches, ski lift, giant snowman, Cocoa Lodge. Built in `mountain()` and `peakMarks()`.
+- Scenery shadows are drawn once into a picture of the ground when a track first loads (`bake`), then only looked up (`lit`). Anything new that should cast a shadow needs `cast` when it is added (`scatter`, `batch`). If a phone drops that picture in the background, it is drawn again.
+- Kart shadows are the karts' real shapes, drawn from the sun into a small picture every frame (`shadows`). They slide away from the kart in a jump.
+- Each kart is one jointed model (`JOINTS`, `rig`). `act` makes the driver lean into drifts, look at anyone close by, hold on over jumps and celebrate. `pastime` does the menu and podium. Keep drivers leaning into the drift, not out of it.
+- Each design has three copies: full, a simpler one for karts further off, and a rough one for shadows (`model`, `rough`).
+- Moving scenery (palms, flags, crowd, boats) is moved by the graphics chip through `mv` on each point, so it costs nothing to run. Turning things and birds are in `TRK.tick`.
+- Scenery is split into areas so the phone skips what is out of sight. Long strips that go right round the lap go through `lengths`. Small plants and rocks use bigger areas, because many tiny pieces cost more than a few big ones.
+- Shared scenery material `dMat`: every copy needs a colour, or the 3D library crashes. `scatter` sees to that.
+- Graphics setting (`gfx` in `dwc_pref`): 1 High until the phone struggles, 0 Low, 2 High because the player chose it. Low hides everything in `TRK.hi`, drops blowing sand and snow, moving clouds and water sparkle, and draws less sharply.
+- A slow phone first gets a slightly less sharp picture, then Low (`smooth`). Each step is kept only if it helps, so an iPhone in Low Power Mode, which is held at 30 pictures a second, goes back to High.
+- Drawing per frame, thousands of triangles and separate draws, average of six spots. Version 11: beach 263 and 53 to 56, mountain 231 and 52. Version 12: beach upright 197 and 50, sideways 227 and 59; mountain upright 195 and 61, sideways 228 and 71. The busiest spot is 304 and 90. Count the shadow drawing too when measuring again.
+- Keep the road, corner boards, rivals and items brighter or stronger in colour than what is behind them, also in shade.
+
 ## Items
 - Five, in `ITEM`: soda, coconut, sunscreen, life ring, wave. `snow` in each is its name and picture on Snowdrift Peak (hot cocoa, snowball, ice patch, snow tube, avalanche). They work exactly the same on both tracks.
 - Life ring: blocks one coconut, sunscreen or wave, and lasts 16 s if nothing hits it (`RINGT`).
@@ -94,9 +110,9 @@
 - Karts only leave the ground at ramps. Ordinary crests must not cause hops, because a hop pauses the drift charge.
 - Landings ease down over the last metre or so, and the camera's height goes through springs. Keep both, or landings feel like a thud.
 - Speed is the same uphill and downhill, so the driving feel matches the beach.
-- Mirrored tracks are the same scenery flipped over, not a second copy, so they cost no extra loading. Any new sign with writing on it must be added to `TRK.signs`, or it reads backwards when mirrored.
+- Mirrored tracks are the same scenery flipped over, not a second copy, so they cost no extra loading. Any new sign with writing on it must be added to `TRK.signs`, or it reads backwards when mirrored. Painted shapes on the road have no writing for the same reason.
 - The menu is almost full at 390 x 680. Held sideways, the kart designs sit under the kart instead of in the white panel. Anything new on the menu needs something else to give way.
-- When comparing two versions of the game, use the same random numbers from the very first race. The count of dropped sunscreens carries over from one race to the next and changes how rivals dodge.
+- When comparing two versions of the game, load both tracks first, then set the same random numbers from the very first race. (Up to version 11, building a track used up random numbers.) The count of dropped sunscreens carries over from one race to the next and changes how rivals dodge.
 
 ## Before finishing any change
 - Load the game at 390 x 680 and 844 x 390 and check for errors and overlapping buttons.
@@ -107,6 +123,6 @@
 
 ## Next steps, in order
 1. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
-2. Scenery: the owner has called this a separate job, so wait for their brief
+2. See how version 12 runs on the owner's iPhone, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
 
 Maybe later: a night city track
