@@ -71,14 +71,14 @@ LOOK.sky=()=>{const m=new T.Mesh(new T.SphereGeometry(1300,48,24),new T.ShaderMa
  fragmentShader:'uniform float t;uniform sampler2D noi;'+KLIB()+`
  float hill(float a,float s){return .5+.27*sin(a*3.+s)+.18*sin(a*7.+s*2.3)+.10*sin(a*13.+s*3.1);}
  // one sheet of paper: white where it was torn, and a shadow on what lies behind it
- vec3 sheet(vec3 c,vec3 p,float a,float el,float base,float hgt,float s,vec2 u){float r=(texture2D(noi,u*vec2(9.,3.)+s).g-.5)*.32+(texture2D(noi,u*vec2(41.,9.)+s).r-.5)*.16,H=base+hgt*hill(a,s),Hs=base+hgt*hill(a+.022,s)+.55;c*=1.-.34*smoothstep(Hs+.55,Hs-.7,el);float e=el-H-r*.55,w=fwidth(el)*.8+.01;c=mix(c,vec3(.93,.90,.86),smoothstep(w,-w,e-.17-r*.22));return mix(c,p*(.92+.16*texture2D(kDet,u*vec2(46.,6.)).a),smoothstep(w,-w,e));}
+ vec3 sheet(vec3 c,vec3 p,float a,float el,float base,float hgt,float s,vec2 u){float r=(texture2D(noi,u*vec2(9.,3.)+s).g-.5)*.32+(texture2D(noi,u*vec2(41.,9.)+s).r-.5)*.16,H=base+hgt*hill(a,s),Hs=base+hgt*hill(a+.022,s)+.55;c*=1.-.34*smoothstep(Hs+.55,Hs-.7,el);float e=el-H-r*.55,w=fwidth(el)*.8+.01;c=mix(c,vec3(.95,.92,.87),smoothstep(w,-w,e-.24-r*.30));return mix(c,p*(.92+.16*texture2D(kDet,u*vec2(46.,6.)).a),smoothstep(w,-w,e));}
  void main(){vec3 e=normalize(kP-cameraPosition);float a=atan(e.x,e.z),el=asin(clamp(e.y,-1.,1.))*57.29578;vec2 u=vec2(a/6.2831853,el/57.);float pa=texture2D(kDet,vec2(a*7.3,el*.127)).a,fi=texture2D(kDet,vec2(a*1.9,el*.033)).g;
   vec3 c=kSkyC(vec3(e.x,max(e.y,0.),e.z));float br=texture2D(kDet,vec2(a*.9,el*.028)).b;c*=(.95+.10*pa)*(.955+.09*br)*(.98+.05*fi);
   // the sun: a disc on a wheel of points, each its own piece of card
   vec2 q=vec2((a+.541)*57.29578*cos(el/57.3),el-13.5);for(int i=0;i<3;i++){float f=float(i),R=i==0?7.6:i==1?5.9:4.1,am=i==0?.90:i==1?.62:0.;vec2 z=q-vec2(-.35,-.42)*(i==2?.8:1.),z2=q;float sp=t*(i==0?.05:-.04)+f;
    float an=atan(z.y,z.x)+sp,rr=length(z),e1=rr-(R+am*(abs(fract(an*(i==0?2.8648:2.5465))-.5)*4.-1.));c*=1.-.30*smoothstep(.75,-.55,e1);an=atan(z2.y,z2.x)+sp;rr=length(z2);e1=rr-(R+am*(abs(fract(an*(i==0?2.8648:2.5465))-.5)*4.-1.));float w=fwidth(el)*.8+.01;
    vec3 p=i==0?${gl3('#f6a04d',1.)}:i==1?${gl3('#fbc65a',1.)}:${gl3('#ffe9a8',1.02)};c=mix(c,vec3(.98,.95,.88),smoothstep(w,-w,e1));c=mix(c,p*(.92+.16*pa),smoothstep(w,-w,e1+.10));}
-  c=sheet(c,${gl3('#a9cfd0',.98)},a,el,2.8,7.4,1.3,u);c=sheet(c,${gl3('#7fb7b4',.98)},a,el,1.2,5.2,4.1,u);c=sheet(c,${gl3('#8fbf8c',.98)},a,el,-.2,3.6,8.2,u);
+  c=sheet(c,${gl3('#a3cdd6',.98)},a,el,3.4,8.0,1.3,u);c=sheet(c,${gl3('#5fa9ae',.98)},a,el,1.6,5.8,4.1,u);c=sheet(c,${gl3('#7fb872',.98)},a,el,-.2,4.2,8.2,u);
   vec4 k=kCloud(e,0.);vec4 ks=kCloud(normalize(e+vec3(-.012,.012,.004)),2.);c*=1.-ks.a*.20;c=c*(1.-k.a)+k.rgb;gl_FragColor=vec4(c,1.);}`}));m.material.lkOwn=1;m.material.lkSky=1;m.renderOrder=-3;m.frustumCulled=false;W.add(m)};
 LOOK.clouds=()=>{};LOOK.ridges=()=>{};
 // the sea: clear resin poured over sand and paint, with a wool edge
@@ -96,8 +96,8 @@ LOOK.water=still=>{const m=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...
   gl_FragColor=vec4(kHaze(o,kP),kDepth(kP));}`});m.lkOwn=1;m.lkWater=1;return m};
 LOOK.puffF=`uniform vec3 kSunC;void main(){float d=length(q),a;vec3 o=kLin(k);vec3 N=vec3(q,sqrt(max(.02,1.-min(1.,dot(q,q)))));float lt=clamp(dot(N,normalize(vec3(-.55,.7,.45))),0.,1.);
   if(n<1.){a=(1.-abs(q.x))*(1.-q.y*q.y);a=smoothstep(0.,.5,a);gl_FragColor=vec4(o*1.8*a,a);return;}
-  if(n<2.){float m=texture2D(noi,q*.33+j*7.).r*.6+texture2D(noi,q*1.1+j*3.).g*.4,r=d+(m-.5)*.55;a=smoothstep(.92,.62,r)*smoothstep(0.,.45,l)*.93;o=mix(o,vec3(.96,.94,.90),.72)*(.50+.62*lt)*(.84+.32*m);gl_FragColor=vec4(o*a,a);return;}
-  if(n<3.){float m=texture2D(noi,q*.4+j*7.).r,r=d+(m-.5)*.7;a=smoothstep(.95,.7,r)*smoothstep(0.,.3,l);o=mix(o*1.15,vec3(1.,.86,.45),smoothstep(.62,.30,r))*(.7+.5*lt);gl_FragColor=vec4(o*a*1.25,a);return;}
+  if(n<2.){float m=texture2D(noi,q*.33+j*7.).r*.6+texture2D(noi,q*1.1+j*3.).g*.4,r=d+(m-.5)*.5;a=smoothstep(.90,.66,r)*smoothstep(0.,.45,l)*.95;o=mix(o,vec3(1.,.98,.95),.86)*(.66+.42*lt)*(.88+.24*m);gl_FragColor=vec4(o*a,a);return;}
+  if(n<3.){float w=atan(q.y,q.x),r=d*(1.+.13*cos(w*7.+j*20.));a=smoothstep(.88,.84,r)*smoothstep(0.,.12,l);float i1=smoothstep(.60,.57,r),i2=smoothstep(.34,.31,r),pg=.92+.16*texture2D(noi,q*1.7+j).a;o=mix(mix(vec3(.86,.20,.09),o,.35),vec3(1.,.62,.13),i1)*(1.-.35*smoothstep(.72,.60,r)*(1.-i1));o=mix(o,vec3(1.,.90,.52),i2)*(1.-.30*smoothstep(.45,.34,r)*(1.-i2)*i1);gl_FragColor=vec4(o*pg*(.82+.34*lt)*a,a);return;}
   if(n<4.){a=step(max(abs(q.x),abs(q.y))+abs(q.x*q.y)*.35,.92);o*=1.05;}
   else if(n<5.){a=smoothstep(.58,.70,d)*(1.-smoothstep(.88,1.,d))*l;}
   else if(n<6.){a=smoothstep(.2,.7,1.-abs(q.x))*smoothstep(1.,.6,abs(q.y))*.8*smoothstep(0.,.3,l)*smoothstep(1.,.8,l)*step(.35,fract(q.y*7.));gl_FragColor=vec4(vec3(.97,.95,.9)*a,a);return;}
@@ -112,5 +112,5 @@ LOOK.finalM=finalPass(`uniform sampler2D far;
   vec4 f=texture2D(far,u);float k=smoothstep(75.,300.,z);c=mix(c,f.rgb,smoothstep(.02,.30,k));
   vec3 g=texture2D(glow,u).rgb;c+=g*.016;float l=dot(c,vec3(.25,.6,.15));c=mix(vec3(l),c,1.12);c=pow(max(c,0.),vec3(1.10,1.11,1.12))*1.07;
   vec2 v=u-.5;c*=1.06-dot(v,v)*.62;c=tone(c);c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));gl_FragColor=vec4(c+(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.067,.0058))))-.5)/255.,1.);}`,{far:{value:null}});
-LOOK.mid=(o,f)=>{lkPass(cocM,o.main,o.more[0]);bokM.uniforms.r.value=o.h/300;lkPass(bokM,o.more[0],o.more[1]);f.uniforms.far.value=o.more[1].texture;f.uniforms.a.value=o.main.texture};
+LOOK.mid=(o,f)=>{lkPass(cocM,o.main,o.more[0]);bokM.uniforms.r.value=Math.min(o.w,o.h)/430;lkPass(bokM,o.more[0],o.more[1]);f.uniforms.far.value=o.more[1].texture;f.uniforms.a.value=o.main.texture};
 LU.kCld.value=artT('clouds',{premultiplyAlpha:true});

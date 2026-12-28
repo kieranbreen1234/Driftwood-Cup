@@ -1,0 +1,9 @@
+/* ink and watercolour, drawn by hand */
+#hud{text-shadow:none!important}#pos{color:#fffaf0;-webkit-text-stroke:0;transform:rotate(-3deg);text-shadow:0 0 0 #2b2a5c,2px 2px 0 #2b2a5c,-2px 1px 0 #2b2a5c,1px -2px 0 #2b2a5c,-1px 3px 0 #2b2a5c,3px 4px 0 #2b2a5c!important}
+#lap{color:#2b2a5c;display:inline-block;padding:1px 14px 2px 10px;background:linear-gradient(94deg,#fff9e8f2,#fff4d6e6 70%,#fff4d600);border-radius:14px 60px 40px 10px/20px 14px 30px 12px;transform:rotate(-1.5deg)}
+#pbtn{border-radius:46% 54% 50% 50%/55% 46% 54% 45%;background:radial-gradient(circle at 35% 30%,#fffdf4,#fdeecb);border:3px solid #2b2a5c}#pbtn i{background:#2b2a5c;border-radius:4px 2px 5px 2px}
+#stick,#stick.dr{background:radial-gradient(ellipse at 22% 35%,#7fe0dccc,transparent 60%),radial-gradient(ellipse at 80% 70%,#1f93b4cc,#2fa9bbb3 70%);border:3px solid #2b2a5c;border-radius:38px 30px 36px 28px/30px 40px 28px 38px}#stick u{background:#2b2a5c88}
+#knob{background:radial-gradient(circle at 36% 30%,#fffef8,#ffeec9 75%);border:3px solid #2b2a5c;border-radius:52% 48% 47% 53%/48% 54% 46% 52%;box-shadow:none}
+#drift{border:4px solid #2b2a5c;border-radius:53% 47% 51% 49%/47% 54% 46% 53%;background:radial-gradient(circle at 32% 26%,#ff9f7a,transparent 46%),radial-gradient(circle at 74% 78%,#d8353f,transparent 55%),#f4573f;text-shadow:2px 2px 0 #8c1f3b}
+#brake{border:3px solid #2b2a5c;border-radius:48% 52% 53% 47%/54% 47% 53% 46%;background:radial-gradient(circle at 36% 30%,#fffef8,#fdeecb);color:#2b2a5c}
+#item{border:3px solid #2b2a5c99;background:#fff6dc66;border-radius:51% 49% 48% 52%/48% 53% 47% 52%}#meter i{border:2.5px solid #2b2a5c;background:#fff6dccc;border-radius:8px 5px 9px 4px}

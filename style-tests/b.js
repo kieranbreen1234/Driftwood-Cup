@@ -40,7 +40,7 @@ LOOK.surf={
   m.r=mix(mix(.27,.44,g),.8,dust);m.c=.45*(1.-dust)*(1.-gap);`,
  planks:EM+'float g=texture2D(kDet,vec2(vR.x*.085,vR.y*.19)).r;m.a*=mix(.66,1.26,g);m.r=.42;m.c=.3;',
  deck:EM+'float g=texture2D(kDet,vec2(vG.x*.09+vG.y*.06,vG.y*.2)).r;m.a*=mix(.78,1.18,g);m.r=.4;m.c=.35;',
- kerb:EM+'m.r=.38;m.c=.45;',paint:EM+'m.r=.5;m.c=.15;',
+ kerb:EM+`float dd=vR.y,w=fwidth(dd)*.7+.01,f=abs(fract(dd/per)-.5)*per-per*.25;vec3 kc=mix(${gl3('#e0301f',1.)},${gl3('#fff1de',1.)},smoothstep(-w,w,f));m.a=mix(m.a,kc*(.86+.2*texture2D(noi,vR.xy*.31).b),.85);m.r=.92;m.c=0.;em=m.a*.10;`,paint:EM+'m.r=.5;m.c=.15;',
  sand:EM+`float near=smoothstep(60.,8.,fogDepth);vec4 n=texture2D(noi,vG*.021),w=texture2D(noi,vG*.13),f=texture2D(kDet,vG*.35);float grass=smoothstep(.40,.56,vC.z+(w.r-.5)*.62);
   float rp=texture2D(noi,vG*.06).g*2.6,ph=dot(vG,vec2(1.25,1.9))+rp*3.+w.r*1.7,h=pow(.5+.5*sin(ph*1.7),1.6)*.045*(1.-grass)*smoothstep(.2,.6,n.b)+f.a*.012+w.g*.10;
   m.n=kBump(kP,m.n,h*near);m.a*=mix(vec3(1.),vec3(.98,.90,.80),1.-grass)*(.90+.2*f.a);m.r=.92;m.f=.12;
@@ -75,7 +75,7 @@ LOOK.fur={n:8,len:.042,fine:88,shade:'mix(.84,1.12,vH)*mix(.94,1.06,h)'};LOOK.su
 LOOK.water=still=>{const m=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...U,...LU,...(still?{tide:{value:-.36}}:{}),skyC:{value:new T.Color(0xc6ecec)},still:{value:still?1:0}},vertexShader:'attribute vec3 gd;varying vec3 vC,kP,kO;varying vec2 vG,kM;uniform float t;void main(){vC=gd;vG=position.xz;kO=vec3(0.);kM=vec2(0.);vec3 p=position;p.y+=.075*sin(t*.8+p.x*.035)+.05*sin(t*.53+p.z*.05);vec4 w=modelMatrix*vec4(p,1.);kP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'varying vec3 vC;varying vec2 vG;uniform float t,lo,tide;uniform sampler2D noi;'+KLIB()+`void main(){vec3 e=kP-cameraPosition;float far=length(e);vec3 V=-e/far;float dp=max(tide-vC.x+.04,0.),d=dp<3.64?sqrt(max(0.,dp+.36)*25.)-3.:7.+(dp-3.64)*5.;
   vec4 a=texture2D(kWav,vG*.017+t*vec2(.008,.0045)),b=texture2D(kWav,vG.yx*.047+t*vec2(-.013,.010)),c=texture2D(kWav,vG*.16+t*vec2(.026,-.021));float fd=smoothstep(12.,240.,far),sh=smoothstep(.1,2.2,dp);
-  vec2 s=((a.rg*2.-1.)*.17+(b.rg*2.-1.)*.17*(1.-fd*.5)+(c.rg*2.-1.)*.13*(1.-fd))*mix(.45,1.,sh);vec3 N=normalize(vec3(-s.x,1.,-s.y));float nv=max(dot(N,V),.02),F=.02+.90*pow(1.-min(1.,nv+.07+.09*fd),5.);
+  vec2 s=((a.rg*2.-1.)*.17+(b.rg*2.-1.)*.15*(1.-fd*.6)+(c.rg*2.-1.)*.10*(1.-fd))*mix(.45,1.,sh);vec3 N=normalize(vec3(-s.x,1.,-s.y));float nv=max(dot(N,V),.02),F=.02+.90*pow(1.-min(1.,nv+.07+.09*fd),5.);
   vec3 R=reflect(-V,N);R.y=abs(R.y)+.05+.20*fd;vec3 rf=kEnv(normalize(R),.0,kP);vec2 su=gl_FragCoord.xy/kRes;vec4 q=textureLod(kRef,clamp(su+vec2(s.x*.10,-abs(s.y)*.16)*mix(1.,.35,fd),.002,.998),1.+fd);rf=mix(rf,min(q.rgb,vec3(6.)),1.-smoothstep(.90,.96,q.a));
   vec3 L=${gl3('#ffc27a',3.7)},sand=${gl3('#f0cf9c',1.)}*(.8+.35*texture2D(noi,vG*.11).r),ex=exp(-dp*vec3(1.05,.30,.24)*(1.+.6/max(V.y+.25,.3)));
   float net=min(texture2D(kWav,vG*.085+t*.010).a,texture2D(kWav,vG*.11-t*.012+.3).a);
