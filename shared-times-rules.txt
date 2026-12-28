@@ -11,8 +11,8 @@ service cloud.firestore {
           'peak4_mirror_relaxed': 39700, 'peak4_mirror_standard': 33500, 'peak4_mirror_fast': 28350,
           'lantern3_relaxed': 39500, 'lantern3_standard': 33200, 'lantern3_fast': 28000,
           'lantern3_mirror_relaxed': 39500, 'lantern3_mirror_standard': 33200, 'lantern3_mirror_fast': 28000,
-          'moss2_relaxed': 39600, 'moss2_standard': 33200, 'moss2_fast': 28200,
-          'moss2_mirror_relaxed': 39600, 'moss2_mirror_standard': 33200, 'moss2_mirror_fast': 28200
+          'moss3_relaxed': 39600, 'moss3_standard': 33100, 'moss3_fast': 28000,
+          'moss3_mirror_relaxed': 39600, 'moss3_mirror_standard': 33100, 'moss3_mirror_fast': 28000
         };
       }
       // each phone can only touch its own time
