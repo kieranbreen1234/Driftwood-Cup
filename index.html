@@ -483,7 +483,7 @@ ${c}
  ${glow?`col=m.a*${glow.toFixed(2)};`:`${s??SURF[key]??SURF[kind]??SURF.plain}
  if(sh<0.)sh=kShade(kP,gn,away);col=kLight(m,V,sh)+em;`}
  ${e}
- col=kHaze(col,-V,kF);${see?KSEE:KEND}}`,transparent:!!see,...o});if(see)seeThrough(m);if(map)m.pics=[map];m.name=key;return m}
+ col=kHaze(col,-V,min(kF,210.+kF*.16));${see?KSEE:KEND}}`,transparent:!!see,...o});if(see)seeThrough(m);if(map)m.pics=[map];m.name=key;return m}
 // see-through things must leave the distance beside each dot as it is
 function seeThrough(m){if(m.blending===T.NormalBlending){m.blendSrc=T.SrcAlphaFactor;m.blendDst=T.OneMinusSrcAlphaFactor}else if(m.blending===T.AdditiveBlending){m.blendSrc=T.SrcAlphaFactor;m.blendDst=T.OneFactor}else if(m.blending===T.MultiplyBlending){m.blendSrc=T.ZeroFactor;m.blendDst=T.SrcColorFactor}m.blending=T.CustomBlending;m.blendSrcAlpha=T.ZeroFactor;m.blendDstAlpha=T.OneFactor;m.transparent=true;return m}
 // what each kind of surface looks like. kO: where on its own part a dot lies, in metres, longest side first. kM: what it is made of, and a number that differs from part to part
@@ -520,10 +520,10 @@ SURF={plain:'m.r=.55;m.c=.15;',flat:'m.r=.95;',
  planksin:'{float g=texture2D(kDet,vec2(vR.x*.085,vR.y*.19)).r;m.a*=mix(.66,1.26,g);m.r=.42;m.c=.3;m.o=.4;em=m.a*vec3(1.2,.68,.34)*.55;}',
  kerb:`{float dd=vR.y,w=fwidth(dd)*.7+.01,f=abs(fract(dd/per)-.5)*per-per*.25;vec3 kc=mix(${glv('#e0301f')},${glv('#fff1de')},smoothstep(-w,w,f));m.a=mix(m.a,kc*(.86+.2*texture2D(noi,vR.xy*.31).b),.85);m.r=.92;em=m.a*.10;}`,
  paint:'m.r=.5;m.c=.15;',
- sand:`if(lo>.5){m.a*=vec3(.98,.90,.80);m.r=.92;float d=smoothstep(3.8,.6,vC.x);m.a*=mix(1.,.62,d);m.c=d*.9;}else{float near=smoothstep(60.,8.,kD)*(1.-lo);vec4 n=texture2D(noi,vG*.021),w=texture2D(noi,vG*.13),f=texture2D(kDet,vG*.35);float grass=smoothstep(.40,.56,vC.z+(w.r-.5)*.62);
+ sand:`if(lo>.5){m.a*=vec3(.98,.90,.80);m.r=.92;float d=smoothstep(3.4,.6,vC.x);m.a*=mix(1.,.72,d);m.c=d*.9;}else{float near=smoothstep(60.,8.,kD)*(1.-lo);vec4 n=texture2D(noi,vG*.021),w=texture2D(noi,vG*.13),f=texture2D(kDet,vG*.35);float grass=smoothstep(.40,.56,vC.z+(w.r-.5)*.62);
   float rp=texture2D(noi,vG*.06).g*2.6,ph=dot(vG,vec2(1.25,1.9))+rp*3.+w.r*1.7,h=pow(.5+.5*sin(ph*1.7),1.6)*.045*(1.-grass)*smoothstep(.2,.6,n.b)+f.a*.004+w.g*.10;
   if(near>0.)m.n=kBump(m.n,h*near);m.a*=mix(vec3(1.),vec3(.98,.90,.80),1.-grass)*(.90+.2*f.a);m.r=.92;m.f=.12;
-  float damp=smoothstep(6.4,1.0,vC.x+(w.g-.5)*2.6)*step(-90.,vP.y),mir=smoothstep(3.6,.8,vC.x+(w.g-.5)*1.6)*smoothstep(.955,.992,abs(gn.y));m.a*=mix(1.,.62,damp);m.r=mix(m.r,.16,mir);m.c=mir*.9;m.n=normalize(mix(m.n,vec3(0.,1.,0.),mir*.85));
+  float damp=smoothstep(4.4,.6,vC.x+(w.g-.5)*2.4)*step(-90.,vP.y),mir=smoothstep(3.6,.8,vC.x+(w.g-.5)*1.6)*smoothstep(.955,.992,abs(gn.y));m.a*=mix(vec3(1.),vec3(.72,.69,.66),damp);m.r=mix(m.r,.16,mir);m.c=mir*.9;m.n=normalize(mix(m.n,vec3(0.,1.,0.),mir*.85));
   float sp=step(.9965,texture2D(noi,vG*3.1).a)*step(.4,texture2D(noi,vG*1.7+cameraPosition.xz*.02).b);em=vec3(1.,.85,.6)*sp*near*2.2*(1.-grass)*(1.-damp);}
   {float low=smoothstep(-.35,-1.3,vP.y+(texture2D(noi,vG*.13).g-.5)*.6);if(low>0.){M s=m;m.n=gn;m.f=0.;${BEDS}m.a=mix(s.a,m.a,low);m.n=normalize(mix(s.n,m.n,low));m.r=mix(s.r,m.r,low);m.c=mix(s.c,m.c,low);m.f=s.f*(1.-low);}}`,
  bed:BEDS,
@@ -970,7 +970,7 @@ function beach(){seed=4117;
  clouds(17,'#fffdf6','#b9d3e6',55,250,170);
  ridges([[1160,126,0x8fc3d6,0xcdeee6,.5,.44],[1020,104,0x5fa9b8,0xbfe6de,.8,.55],[880,70,0x3f9a86,0x9ad8c9,1,.66]]);for(const m of W.children.slice(k0))m.position.x=MX} // centred on the middle of the lap, so the sky stays in reach of the camera on both islands
  // the ground: a grid that knows how far each point is from the water and from the road
- const X0=-252,Z0=-264,G=6.2,NX=122,NZ=75,MID=75,P0=[],C0=[],D0=[];for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=X0+i*G,z=Z0+j*G,c=shore(x,z),d=clear(x,z),e=toSea(x,z),h=dune(x,z,c,d,e);P0.push([x,h,z]);C0.push([e[0]<34?Math.min(c,Math.max(-20,3+h*5)):c,d,0]);D0.push([h,0,0])}
+ const X0=-252,Z0=-264,G=6.2,NX=122,NZ=75,MID=75,P0=[],C0=[],D0=[];for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=X0+i*G,z=Z0+j*G,c=shore(x,z),d=clear(x,z),e=toSea(x,z),h=dune(x,z,c,d,e);P0.push([x,h,z,e[0]]);C0.push([e[0]<34?Math.min(c,Math.max(-20,3+h*5)):c,d,0]);D0.push([h,0,0])}
  const grove=[],near=(x,z,r)=>grove.some(q=>(q.x-x)**2+(q.z-z)**2<r*r);
  // what stands where, so trees keep out of the way: [x, z, radius]
  const KEEP=[[150,-62,20],[96,-62,31],[6,-136,30],[36,-128,17],[-30,-120,16],[-172,100,24],[-46,66,30],[150,112,15],[5,36,8],[-101,62,15],[300,84,10],[331,118,14],[352,122,14],[374,117,14],[316,-141,15],[440,-2,14],[430,-22,12]];
@@ -979,12 +979,18 @@ function beach(){seed=4117;
  P0.forEach(([x,,z],i)=>{let v=0;for(const q of grove){const d=(q.x-x)**2+(q.z-z)**2;if(d<170)v+=Math.exp(-d/46)}C0[i][2]=Math.min(1,v*.62+.22*(.5+.5*Math.sin(x*.05+2)*Math.cos(z*.043))*sst(18,30,C0[i][1])*sst(8,18,C0[i][0]))});
  // use: which squares of the grid to draw, going by the numbers of their corners. y: all at this height, or null for the ground itself. A: what else each point carries
  // big: join squares by fours where all their corners pass this test
- const grid=(use,y,i0=0,i1=NX,A=C0,big)=>{const v=[],c=[],ix=[],id={},K=NX+1,idx=k=>{if(id[k]==null){id[k]=v.length/3;v.push(P0[k][0],y==null?P0[k][1]:y,P0[k][2]);c.push(...A[k])}return id[k]},put=(a,w)=>{const[e,f,h,k]=[a,a+w*K,a+w,a+w*K+w].map(idx);ix.push(e,f,h,h,f,k)};
-  for(let j=0;j<NZ;j+=2)for(let i=i0;i<i1;i+=2){const a=j*K+i;if(big&&j+1<NZ&&i+1<i1&&[0,1,2,K,K+1,K+2,2*K,2*K+1,2*K+2].every(d=>big(a+d))){put(a,2);continue}for(const[e,f]of[[0,0],[1,0],[0,1],[1,1]])if(j+f<NZ&&i+e<i1&&use([a+f*K+e,a+f*K+e+K,a+f*K+e+1,a+f*K+e+K+1]))put(a+f*K+e,1)}return{v,c,ix}},
+ // Squares that the edge of the water runs through, at high tide or while the sea comes back, are cut into nine near the road (fine), so the shore is a smooth line. Where such a square lies beside a whole one, its edge stays straight
+ const K0=NX+1,spots=new Map(),fine=(i,j)=>{if(i<0||j<0||i>=NX||j>=NZ)return false;const a=j*K0+i,q=[a,a+1,a+K0,a+K0+1],h=q.map(k=>P0[k][1]),u=Math.max(...h),l=Math.min(...h),by=(f,d)=>q.some(k=>f(k)<d);return u>-.62&&l<-.1&&by(k=>C0[k][1],55)||u>-3.7&&l<-3&&by(k=>P0[k][3],30)},
+  spot=(I,J)=>{const id=J*1000+I;let q=spots.get(id);if(q)return q;const i=Math.min(I/3|0,NX-1),j=Math.min(J/3|0,NZ-1),s=(I-i*3)/3,t=(J-j*3)/3,k=j*K0+i,mix2=f=>lerp(lerp(f(k),f(k+1),s),lerp(f(k+K0),f(k+K0+1),s),t),x=X0+I*G/3,z=Z0+J*G/3,line=s===0&&!(fine(i-1,j)&&fine(i,j))||t===0&&!(fine(i,j-1)&&fine(i,j));let h,c,d;
+   if(line){h=mix2(n=>P0[n][1]);c=mix2(n=>C0[n][0]);d=mix2(n=>C0[n][1])}else{c=shore(x,z);d=clear(x,z);const e=toSea(x,z);h=dune(x,z,c,d,e);if(e[0]<34)c=Math.min(c,Math.max(-20,3+h*5))}
+   q=[x,h,z,[c,d,mix2(n=>C0[n][2])],[h,0,0],line?s===0?[k,k+K0,t]:[k,k+1,s]:null];spots.set(id,q);return q};
+ const grid=(use,y,i0=0,i1=NX,A=C0,big)=>{const v=[],c=[],ix=[],id={},st=[],K=NX+1,idx=k=>{if(id[k]==null){id[k]=v.length/3;v.push(P0[k][0],y==null?P0[k][1]:y,P0[k][2]);c.push(...A[k])}return id[k]},put=(a,w)=>{const[e,f,h,k]=[a,a+w*K,a+w,a+w*K+w].map(idx);ix.push(e,f,h,h,f,k)},
+   sub=(I,J)=>{if(I%3===0&&J%3===0)return idx(J/3*K+I/3);const n='f'+(J*1000+I);if(id[n]==null){const q=spot(I,J);id[n]=v.length/3;v.push(q[0],y==null?q[1]:y,q[2]);c.push(...(A===C0?q[3]:q[4]));if(q[5])st.push([id[n],...q[5]])}return id[n]},nine=(i,j)=>{for(let t=0;t<3;t++)for(let s=0;s<3;s++){const I=i*3+s,J=j*3+t,e=sub(I,J),f=sub(I,J+1),h=sub(I+1,J),k=sub(I+1,J+1);ix.push(e,f,h,h,f,k)}};
+  for(let j=0;j<NZ;j+=2)for(let i=i0;i<i1;i+=2){const a=j*K+i;if(big&&j+1<NZ&&i+1<i1&&[0,1,2,K,K+1,K+2,2*K,2*K+1,2*K+2].every(d=>big(a+d))){put(a,2);continue}for(const[e,f]of[[0,0],[1,0],[0,1],[1,1]])if(j+f<NZ&&i+e<i1&&use([a+f*K+e,a+f*K+e+K,a+f*K+e+1,a+f*K+e+K+1]))fine(i+e,j+f)?nine(i+e,j+f):put(a+f*K+e,1)}return{v,c,ix,st:st.map(([n,a,b,t])=>[n,id[a],id[b],t])}},
   // put the squares in order of height, so that the ones hidden by the water (up) or by the ground can be left out. TRK.tides: which squares each sheet shows at which height of the water
   sorted=(o,up)=>{const L=[];for(let q=0;q<o.ix.length;q+=6){const I=o.ix.slice(q,q+6),h=I.map(i=>up?o.v[i*3+1]:o.c[i*3]);L.push([up?-Math.ceil(Math.max(...h)*2)/2:Math.floor(Math.min(...h)*2)/2,I])}L.sort((a,b)=>a[0]-b[0]);o.ix=L.flatMap(q=>q[1]);o.cut=L.map(q=>q[0]);return o},tides=(o,mat,up)=>{const m=new T.Mesh(geom(sorted(o,up)),mat);(TRK.tides=TRK.tides||[]).push({m,cut:o.cut,up,n:-1});return m},
   high1=q=>Math.max(...q.map(k=>P0[k][1])),low1=q=>Math.min(...q.map(k=>P0[k][1])),pond=q=>{const[x,,z]=P0[q[0]];return x>-135&&x<84&&z>0&&z<74}, // pond: the lagoon, which has no tide
-  geom=({v,c,ix})=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('gd',new T.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();return g};
+  geom=({v,c,ix,st=[]})=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('gd',new T.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();const n=g.attributes.normal;for(const[i,a,b,t]of st)if(a!=null&&b!=null)n.setXYZ(i,lerp(n.getX(a),n.getX(b),t),lerp(n.getY(a),n.getY(b),t),lerp(n.getZ(a),n.getZ(b),t));return g};
  // sand: ripples, damp sand by the water, grass round the trees, and wheel tracks beside the road
  const sandM=patch(new T.MeshLambertMaterial({side:T.DoubleSide}),'sand',{v0:'attribute vec3 gd;varying vec3 vC,vP;varying vec2 vG;',v:'vC=gd;vP=position;vG=position.xz;',f0:'varying vec3 vC,vP;varying vec2 vG;'+SEABED,c:`{vec4 n=texture2D(noi,vG*.021),m=texture2D(noi,vG*.13),f=texture2D(noi,vG*.71);
   vec3 c=mix(vec3(.98,.85,.60),vec3(1.,.95,.78),n.r*.75+m.g*.25);c*=.94+.08*m.b+.13*f.a*smoothstep(60.,8.,fogDepth);
