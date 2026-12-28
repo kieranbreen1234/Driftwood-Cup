@@ -9,8 +9,8 @@ service cloud.firestore {
           'beach4_mirror_relaxed': 41400, 'beach4_mirror_standard': 34800, 'beach4_mirror_fast': 29300,
           'peak4_relaxed': 39700, 'peak4_standard': 33500, 'peak4_fast': 28350,
           'peak4_mirror_relaxed': 39700, 'peak4_mirror_standard': 33500, 'peak4_mirror_fast': 28350,
-          'lantern2_relaxed': 39800, 'lantern2_standard': 33400, 'lantern2_fast': 28400,
-          'lantern2_mirror_relaxed': 39800, 'lantern2_mirror_standard': 33400, 'lantern2_mirror_fast': 28400,
+          'lantern3_relaxed': 39500, 'lantern3_standard': 33200, 'lantern3_fast': 28000,
+          'lantern3_mirror_relaxed': 39500, 'lantern3_mirror_standard': 33200, 'lantern3_mirror_fast': 28000,
           'moss2_relaxed': 39600, 'moss2_standard': 33200, 'moss2_fast': 28200,
           'moss2_mirror_relaxed': 39600, 'moss2_mirror_standard': 33200, 'moss2_mirror_fast': 28200
         };
