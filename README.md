@@ -27,14 +27,14 @@ Drive through a striped ball to get one.
 | Coconut | Snowball | Dumpling | Jackfruit | Rolls at the kart ahead and spins it |
 | Sunscreen | Ice patch | Slippery fish | Tree sap | Drops behind you and spins whoever hits it |
 | Life ring | Snow tube | Glow ring | Flower ring | Blocks one hit |
-| Wave | Avalanche | Firecrackers | Frog stampede | Rolls ahead and pushes karts wide |
+| Wave | Snow wave | Firecrackers | Frog stampede | Rolls ahead and pushes karts wide |
 
 ## Tracks
 
 - **Driftwood Beach**: the tide picks your road. Lap 1 is high tide: over two bridges and round Cockle Island, with waves to ride for speed. On lap 2 the sea drains away, and you race across the sea floor, through a coral garden and the inside of a wreck. On lap 3 the water comes back, the wreck floats, and you race over its deck. Hermit crabs in buckets and teapots live here.
-- **Snowdrift Peak**: a mountain at sunset. Climb from the village through tight turns, past the snowplow and giant snowballs, and up the wall of the ice cave. Then glide off the top into a second village and race all the way down, with a jump over a frozen stream.
-- **Lantern City**: a harbor city at night. Race along the quay and down a wide avenue with a tram crossing it, then zigzag through the kite makers' streets, the garden terraces and the night market. Drive up the side of a round tower and glide home over the rooftops.
-- **Mossfall Temple**: jungle ruins with long drifting corners that run into each other. Jump a broken bridge, time the stone doors in the frog gate, drop into the river canyon and climb back out, drive along the temple wall and burst out through a waterfall, glide across the second canyon, then get past the swinging logs.
+- **Snowdrift Peak**: the mountain remembers where you drove. Climb from the village at sunset, glide off the top, and land on an open slope of fresh snow three roads wide. Every kart, skier and snowball leaves a track, and tracks are fast, so everyone builds the quick line together. On lap 3 an avalanche chases you down the slope and wipes it all away. A yeti in a nightcap throws snowballs in his sleep.
+- **Lantern City**: race through a festival parade at night. Tuck in behind trams and floats for extra speed, or drive up over a float. Paper kites dive at the road with an item on their tails. On lap 3 a glowing paper whale comes down with its mouth open, and you race right through it. The way home goes down the wall of a round tower.
+- **Mossfall Temple**: wake a giant frog. Drift over whole rows of glowing stones for a push. On lap 2 the drums start, stone frogs leap across the road on the beat, and lily pads bounce you forward. On lap 3 the mossy hill in the lake stands up, and it was a frog all along: hit the middle of his tongue and he flings you over the canyon. Miss, and he swallows you for a second. There is still a broken bridge to jump and a waterfall to burst through.
 
 Swipe the pictures on the main menu to pick one. The small button on a picture flips the track. Best laps are kept separately for each track.
 
@@ -71,3 +71,6 @@ Designs only change how a kart looks.
 15. Fourth track, Mossfall Temple, and two cups: the four tracks, and the same four flipped
 16. All four tracks made longer, with new places to drive through and new best laps (the old ones are kept)
 17. Driftwood Beach rebuilt around the tide: three laps on three roads, waves to ride, coral, hermit crabs and a wreck that floats
+18. Snowdrift Peak rebuilt around snow that remembers: tracks that get faster, ski racers, a sleepy yeti and an avalanche
+19. Lantern City rebuilt around its festival: trams and floats to tuck in behind, diving kites and a paper whale to drive through
+20. Mossfall Temple rebuilt around a giant frog: glowing stones to drift over, frogs that leap to the drums, lily pads and a tongue that throws you over the canyon
