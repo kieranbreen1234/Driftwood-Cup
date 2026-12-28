@@ -429,7 +429,7 @@ vec3 kGrade(vec3 c){float l=dot(c,vec3(.25,.6,.15));c=mix(vec3(l),c,1.14);c+=vec
 `,KLIN='vec3 kLin(vec3 c){c=max(c,0.);return c*(c*(c*.305306011+.682171111)+.012522878);}\n',
 // shared by everything in the new look. M is a surface: a colour, n which way it faces, r roughness, c lacquer, m metal, t light coming through, f fuzz, o open to the sky
 KLIB=`uniform vec3 sunD,kSunC,kWay,kAU,kAD,kAW,kAC,kG0,kG1,kG2,kSmR,kSmU;uniform vec4 kSmS;uniform vec2 kHz;uniform highp sampler2DShadow kSm;uniform sampler2D kEnvT,kDet;uniform mat4 kSmM;uniform float hdr,face,lo;
-varying vec3 kP,kN,kC,kO;varying vec2 kM;varying float kD;struct M{vec3 a,n;float r,c,m,t,f,o;};
+varying vec3 kP,kN,kC,kO;varying vec2 kM;varying float kD;struct M{vec3 a,n;float r,c,m,t,f,o,g;};
 ${KLIN}${KTONE}float kHash(float n){return fract(sin(n*12.9898)*43758.5453);}
 vec3 kBump(vec3 N,float h){vec3 x=dFdx(kP),y=dFdy(kP),a=cross(y,N),b=cross(N,x);float d=dot(x,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*N-g+N*1e-9);}
 vec3 kGrad(vec3 N,float h){vec3 x=dFdx(kP),y=dFdy(kP),a=cross(y,N),b=cross(N,x);float d=dot(x,a);return(dFdx(h)*a+dFdy(h)*b)/(abs(d)<1e-9?1e-9:d);}
@@ -448,8 +448,8 @@ vec3 kLight(M m,vec3 V,float sh){vec3 N=m.n;float nl=dot(N,sunD),nv=clamp(dot(N,
  if(m.t>0.)c+=m.t*(dif*sqrt(dif+.002)*1.5)*kSunC*sh*(max(-nl,0.)*1.1+pow(bk,4.)*.9)*vec3(1.12,1.04,.62);
  if(lo>.5){float q=max(m.c,m.m);if(q>.2){vec3 R=reflect(-V,N);float nh=max(dot(N,normalize(V+sunD)),0.);nh*=nh;nh*=nh;nh*=nh;nh*=nh;nh*=nh;nh*=nh;c+=mix(kG1,kSky(normalize(vec3(R.x,max(R.y,.004),R.z)),1.5),smoothstep(-.12,.12,R.y))*mix(vec3(q*(.045+.85*pow(1.-nv,5.))),m.a,m.m)+kSunC*nh*d*q*.9;}return c+m.f*dif*pow(1.-nv,2.2)*(am*.7+kSunC*sh*.3);}
  if(m.r<.65||m.c>0.){vec3 H=normalize(V+sunD),f0=mix(vec3(.04),m.a,m.m),R=reflect(-V,N);float nh=max(dot(N,H),0.),vh=max(dot(V,H),0.),k=(m.r+1.)*(m.r+1.)*.125,vis=1./((max(nl,0.)*(1.-k)+k)*(nv*(1.-k)+k)),fr=pow(1.-nv,5.),fs=pow(1.-vh,5.);
-  c+=min(kGGX(nh,m.r)*vis*.785,24.)*(f0+(1.-f0)*fs)*kSunC*d;c+=kEnv(R,m.r)*(f0+(max(vec3(1.-m.r),f0)-f0)*fr)*(m.o*.6+.4)*(1.-.6*m.r);
-  if(m.c>0.){float q=m.c*(.045+.955*fr);c=c*(1.-q)+q*kEnv(R,.04)*(m.o*.5+.5)+m.c*min(kGGX(nh,.10)*vis*.785,40.)*(.045+.955*fs)*kSunC*d;}}
+  c+=min(kGGX(nh,m.r)*vis*.785,24.)*(f0+(1.-f0)*fs)*kSunC*d*m.g;c+=kEnv(R,m.r)*(f0+(max(vec3(1.-m.r),f0)-f0)*fr)*(m.o*.6+.4)*(1.-.6*m.r)*(.2+.8*m.g);
+  if(m.c>0.){float q=m.c*(.045+.955*fr)*(.2+.8*m.g);c=c*(1.-q)+q*kEnv(R,.04)*(m.o*.5+.5)+m.c*min(kGGX(nh,.10)*vis*.785,40.)*(.045+.955*fs)*kSunC*d*m.g;}}
  if(m.f>0.)c+=m.f*(dif*.9+.03)*pow(1.-nv,2.2)*(am*.8+kSunC*sh*(.25+2.2*bk*bk));return c;}
 `,
 // the last line of every solid thing: on High the light as it is with the distance beside it, on Low the finished colour
@@ -479,7 +479,7 @@ uniform float t;uniform sampler2D noi,shade${/kWav/.test(SURF[kind])?',kWav':''}
 void main(){vec4 diffuseColor=vec4(kC${col!=null?'*colr':''},1.);float fogDepth=kD,al=1.;${map?'diffuseColor*=texture2D(map,kU);':''}
 ${c}
  vec3 V=cameraPosition-kP;float kF=length(V);V/=kF;vec3 gn=normalize(kN)*(gl_FrontFacing?face:-face),em=vec3(0.),col;float away=${ground?'lit(vG)':'1.'},sh=-1.;al=diffuseColor.a;
- M m;m.a=kLin(diffuseColor.rgb);m.n=gn;m.r=.75;m.c=0.;m.m=0.;m.t=0.;m.f=0.;m.o=1.;
+ M m;m.a=kLin(diffuseColor.rgb);m.n=gn;m.r=.75;m.c=0.;m.m=0.;m.t=0.;m.f=0.;m.o=1.;m.g=1.;
  ${glow?`col=m.a*${glow.toFixed(2)};`:`${s??SURF[key]??SURF[kind]??SURF.plain}
  if(sh<0.)sh=kShade(kP,gn,away);col=kLight(m,V,sh)+em;`}
  ${e}
@@ -515,11 +515,11 @@ SURF={plain:'m.r=.55;m.c=.15;',flat:'m.r=.95;',
   vec3 gr=kGrad(m.n,d),Td=gr/max(length(gr),1e-4);float dust=smoothstep(5.6,9.6,abs(l)+(texture2D(noi,vR.xy*.105).r-.5)*5.5),fine=1.-smoothstep(.12,.5,fw),e=smoothstep(.34,.5,abs(x));
   m.a*=mix(mix(.72,1.22,g*.65+g2*.35),1.,dust*.8)*vec3(1.02,.97,.90);
   m.n=normalize(m.n+Td*((kHash(id)-.5)*.045+e*e*sign(x)*.22*fine*(1.-dust*.6)));if(near>0.)m.n=kBump(m.n,g*.004*near*(1.-dust));
-  m.r=mix(mix(.34,.5,g),.8,dust);m.c=.22*(1.-dust);float fa=smoothstep(12.,75.,kD);m.r=mix(m.r,.9,fa*.85);m.c*=1.-.85*fa;m.a*=1.-.22*fa*max(-dot(V,sunD),0.);}`,
+  m.r=mix(mix(.34,.5,g),.8,dust);m.c=.22*(1.-dust);float fa=smoothstep(12.,75.,kD);m.r=mix(m.r,.9,fa*.85);m.c*=1.-.85*fa;m.a*=1.-.22*fa*max(-dot(V,sunD),0.);m.g=mix(.8,.05,smoothstep(3.,20.,kD));}`,
  planks:'{float g=texture2D(kDet,vec2(vR.x*.085,vR.y*.19)).r;m.a*=mix(.66,1.26,g);m.r=.42;m.c=.3;}',
  planksin:'{float g=texture2D(kDet,vec2(vR.x*.085,vR.y*.19)).r;m.a*=mix(.66,1.26,g);m.r=.42;m.c=.3;m.o=.4;em=m.a*vec3(1.2,.68,.34)*.55;}',
  kerb:`{float dd=vR.y,w=fwidth(dd)*.7+.01,f=abs(fract(dd/per)-.5)*per-per*.25;vec3 kc=mix(${glv('#e0301f')},${glv('#fff1de')},smoothstep(-w,w,f));m.a=mix(m.a,kc*(.86+.2*texture2D(noi,vR.xy*.31).b),.85);m.r=.92;em=m.a*.10;}`,
- paint:'m.r=.5;m.c=.15;',
+ paint:'m.r=.5;m.c=.15;m.g=mix(.8,.05,smoothstep(3.,20.,kD));em=m.a*.14*smoothstep(6.,40.,kD);',
  sand:`if(lo>.5){m.a*=vec3(.98,.90,.80);m.r=.92;float d=smoothstep(3.4,.6,vC.x);m.a*=mix(1.,.72,d);m.c=d*.9;}else{float near=smoothstep(60.,8.,kD)*(1.-lo);vec4 n=texture2D(noi,vG*.021),w=texture2D(noi,vG*.13),f=texture2D(kDet,vG*.35);float grass=smoothstep(.40,.56,vC.z+(w.r-.5)*.62);
   float rp=texture2D(noi,vG*.06).g*2.6,ph=dot(vG,vec2(1.25,1.9))+rp*3.+w.r*1.7,h=pow(.5+.5*sin(ph*1.7),1.6)*.045*(1.-grass)*smoothstep(.2,.6,n.b)+f.a*.004+w.g*.10;
   if(near>0.)m.n=kBump(m.n,h*near);m.a*=mix(vec3(1.),vec3(.98,.90,.80),1.-grass)*(.90+.2*f.a);m.r=.92;m.f=.12;
