@@ -22,6 +22,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="c"></canvas>
+<style>#c{opacity:0;transition:opacity .7s}body.awake #c{opacity:1}#me{transition:opacity .4s}body:not(.awake) #me{opacity:0}</style>
 
 <style>
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none}
@@ -33,7 +34,7 @@ h1{font:400 clamp(26px,9.2vw,64px)/.92 Shrikhand,Georgia,serif;margin:-.06em -.2
 .sheet{pointer-events:auto;background:var(--paper);box-shadow:var(--rim),0 -8px 34px #3a1f3d4d;border-radius:28px 28px 0 0;padding:16px 18px max(18px,env(safe-area-inset-bottom));max-height:72%;overflow:hidden auto;touch-action:pan-y}
 #home,#garage{display:grid;gap:12px}
 /* the row of tracks: swipe it, and the picture in the middle is the one you race */
-#trk{--cw:196px;display:flex;gap:12px;margin:-5px -18px -16px;padding:10px calc(50% + 18px - var(--cw)/2) 21px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none;overscroll-behavior-x:contain}#trk::-webkit-scrollbar{display:none}
+#trk{--cw:196px;min-height:147px;display:flex;gap:12px;margin:-5px -18px -16px;padding:10px calc(50% + 18px - var(--cw)/2) 21px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none;overscroll-behavior-x:contain}#trk::-webkit-scrollbar{display:none}
 .pic{position:relative;overflow:hidden;border-radius:14px;background:#f0d3b4;font-weight:800;color:#fff;touch-action:inherit}.pic img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;transition:transform .25s}.pic.flip img{transform:scaleX(-1)}
 .pic b{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 6px;text-align:left;line-height:1.1;background:linear-gradient(transparent,#2b1233d9);text-shadow:0 1px 4px #2b1233}
 #trk .pic{width:var(--cw);height:110px;border-radius:20px;font-size:16px;box-shadow:0 0 0 2.5px #fffaf1,0 4px 12px #3a1f3d33;opacity:.7;transform:scale(.94);transition:opacity .2s,transform .25s}#trk .pic[aria-pressed=true]{opacity:1;transform:none;box-shadow:0 0 0 2.5px #fffaf1,0 0 0 6px var(--coral),0 10px 22px #3a1f3d59}
@@ -54,12 +55,12 @@ h1{font:400 clamp(26px,9.2vw,64px)/.92 Shrikhand,Georgia,serif;margin:-.06em -.2
 #how{margin:0;font-size:15px;line-height:1.35;min-height:2.7em}#how.hint{font-weight:800;color:#a82a1a}
 #race{font-size:31px;min-height:64px;border-radius:23px}#cup{--c:linear-gradient(180deg,#ffdf7d,#ffc036 50%,#f79a28);--s:#c97a1a;color:#4a2a16;text-shadow:0 1px 0 #ffffff80}#cup:disabled{--c:linear-gradient(180deg,#d8cbb8,#bfae98);--s:#8a745c80}#friends{--c:linear-gradient(180deg,#27a5a8,#0c7280);--s:#0b5c6b;text-shadow:0 1px 8px #0a4753b3}#home .row .big{padding:0 6px;min-height:52px;font-size:21px}#home .row.one{grid-template-columns:1fr}#cup small,#friends small{font:800 14px/1.2 Figtree,system-ui,sans-serif;margin-left:8px}
 @media (max-width:600px) and (orientation:landscape),(max-width:350px){#tog button,#menu .seg button{font-size:13px}#look button{font-size:12px}}
-@media (orientation:portrait) and (max-height:600px){#cupc.going #cw{display:none}#who button{min-height:68px}#who .f{width:36px;height:36px}.veil .pics .pic{height:44px;font-size:10.5px}#room .btns .big{min-height:52px}#room .btns .alt{min-height:44px}.veil .card{padding:12px 18px;gap:9px}#trk{--cw:164px}#trk .pic{height:88px}#home,#garage{gap:10px}.sheet{padding-top:12px}#race{min-height:54px}#home .row .big{min-height:46px}}
+@media (orientation:portrait) and (max-height:600px){#cupc.going #cw{display:none}#who button{min-height:68px}#who .f{width:36px;height:36px}.veil .pics .pic{height:44px;font-size:10.5px}#room .btns .big{min-height:52px}#room .btns .alt{min-height:44px}.veil .card{padding:12px 18px;gap:9px}#trk{--cw:164px;min-height:125px}#trk .pic{height:88px}#home,#garage{gap:10px}.sheet{padding-top:12px}#race{min-height:54px}#home .row .big{min-height:46px}}
 @media (orientation:landscape){#menu{flex-direction:row}
 .hall{padding-bottom:max(14px,env(safe-area-inset-bottom))}h1{font-size:clamp(24px,4.9vw,68px)}
 .sheet{width:min(47%,470px);max-height:none;border-radius:26px 0 0 26px;display:flex;flex-direction:column;padding:12px max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) 18px}
 .sheet::before,.sheet::after{content:"";margin:auto}}
-@media (orientation:landscape) and (max-height:460px){#trk{--cw:158px}#trk .pic{height:88px;font-size:15px}#home,#garage{gap:9px}#race{min-height:52px;font-size:26px}#home .row .big{min-height:46px}#menu .seg button{min-height:42px}#who button{min-height:58px;padding:5px 2px 4px;gap:3px}#who .f{width:32px;height:32px}#garage .big{min-height:46px}#how{font-size:14px}}
+@media (orientation:landscape) and (max-height:460px){#trk{--cw:158px;min-height:125px}#trk .pic{height:88px;font-size:15px}#home,#garage{gap:9px}#race{min-height:52px;font-size:26px}#home .row .big{min-height:46px}#menu .seg button{min-height:42px}#who button{min-height:58px;padding:5px 2px 4px;gap:3px}#who .f{width:32px;height:32px}#garage .big{min-height:46px}#how{font-size:14px}}
 #podium{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between}
 #podium{pointer-events:none}#podium h2{font:400 clamp(28px,8.4vw,52px)/1.1 Shrikhand,Georgia,serif;margin:0;padding:max(20px,env(safe-area-inset-top)) 20px 0;color:#fff;text-shadow:0 1px 0 #7c3150,0 2px 5px #5a2347cc,0 5px 20px #5a234799;text-align:center}
 #podium .sheet>div{display:grid;gap:12px}#podium .big{padding:0 8px}#got{margin:0;padding:10px 12px;border-radius:14px;background:var(--deep);color:#fff;font-weight:700}
@@ -3967,7 +3968,7 @@ function invited(){const c=(new URLSearchParams(location.search).get('room')||''
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='race'||state==='count'))net?drop():pause();if(ac)document.hidden?ac.suspend():audio()});
 window.claude?.hot?.snapshot?.(()=>({pref}));
 window.driftwood={paint,toWave,tracks,follow,heed,stoneL,arc,taken,GLOW,LILY,LICK,HOP,pulse,get padK(){return padK},get eyeK(){return eyeK},get upK(){return upK},get tonK(){return tonK},get woke(){return woke},get drumP(){return drumP},get drumR(){return drumR},bigs,floats,tramAt,get whaleK(){return whaleK},get chap(){return chap},firm,depth,skiers,inSlide,get high(){return high},get grade(){return grade},drawTraps,trapsAt,dodge,snags,get soil(){return soil},flying,foldP,foldAt,leanAt,FM,forkLine,get trapT(){return trapT},set trapT(v){trapT=v},road,form,get LAY(){return LAY},get PIECES(){return PIECES},say,ITEM,ITEMS,SONGS,cook,SFX,audio,waves,ps,rush,roll,hit,swept,popRing,clearItems,at,play,get ac(){return ac},get tune(){return tune},get jump(){return jump},get count(){return count},get warnMe(){return warnMe},R,get net(){return net},get room(){return room},get linked(){return linked},raceTime,enter,roomCard,friendsCard,leaveRoom,startLive,pause,keepLap,sendLaps,nickFault,boardId,readList,get mine(){return mine},get unsent(){return unsent},get nick(){return nick},CUPS,get legs(){return legs()},WHO,LOOKS,DIFF,won,wear,mirror,standings,points,cupRace,podium,get cup(){return cup},get cupOn(){return cupOn},get FLIP(){return FLIP},order,useItem,cocos,slicks,balls,run,read,cam,get cy(){return cy},TUNE,inp,pref,get PT(){return PT},get N(){return N},get DS(){return DS},get JUMPS(){return JUMPS},TRACKS,useTrack,models,step,view,hud,setup,get me(){return me},get all(){return all},get state(){return state},get clock(){return clock},draw(){view(.016);if(TRK.wet)TRK.wet(trapT,.016);if(me)hud(1);paint(.016)},hold:false};
-useTrack(pref.track,pref.flip);size();menu();R.compile(S,cam);$('cup').disabled=false;invited();requestAnimationFrame(frame);
+useTrack(pref.track,pref.flip);size();menu();R.compile(S,cam);$('cup').disabled=false;invited();requestAnimationFrame(frame);requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('awake')));
 }}
 </script>
 </body></html>
