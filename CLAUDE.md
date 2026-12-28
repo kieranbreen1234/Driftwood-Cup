@@ -155,7 +155,7 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - Pause has only Resume, Restart, Settings and Main menu. Settings is one card (`#sets`), opened from the menu or from a paused race. How to play is inside it.
 - During a race: place, lap, small map, item. The clock shows only when driving alone. The Tighter and Wider labels and the names of small boosts show only while someone is learning (`coach`).
 - Track pictures are in `PICS`: 384 x 214, made from the game itself with everything on screen hidden. They are very long lines, so cut the output short when searching the file.
-- Check at 320 x 568, 375 x 667, 390 x 680, 667 x 375 and 844 x 390. Everything on the menu must fit without scrolling.
+- Check at 320 x 568, 375 x 667, 390 x 680, 667 x 375 and 844 x 390, and with Safari's address bar showing at 667 x 331, 844 x 340 and 568 x 320. Everything on the menu must fit without scrolling.
 
 ## On-screen messages
 - Upright, messages sit just below the small map (`--mt` in the styles). Sideways, they sit between the lap counter and the map. Long ones shrink to fit (`fit`). Check new wording at 320, 375 and 390 wide, and 667 and 844 sideways.
@@ -249,11 +249,11 @@ The owner was shown three looks on the beach (hand-painted storybook, golden lig
 
 **Giving a map the look** (`GOLD` is on while such a map is shown)
 - Its entry in `TRACKS` gets `gold`, like `GOLDEN` for the beach: the sun, the light from the sky, the ground, the sun's side and the other side (`AU`, `AD`, `AW`, `AC`), the haze, the colors of the sky (`skyC`) and a picture of its clouds (`pan`).
-- The clouds are one picture that goes all the way round, 100 to 200 KB, in `art/`. It is loaded only when that map is picked, and the game works without it. `style-tests/tools/sky-beach.js` makes the beach's. Light the clouds from the side where the map's sun is. The `art` folder must always sit beside `index.html`.
+- The clouds are one picture that goes all the way round, 100 to 200 KB, in `art/`. It is loaded only when that map is picked, and the game works without it (the sky is then clear). Keep `crossOrigin` on it, or a strict page host makes the sky go wrong. In a private preview, put the picture inside the page. `style-tests/tools/sky-beach.js` makes the beach's. Light the clouds from the side where the map's sun is. The `art` folder must always sit beside `index.html`.
 - What a part is made of is its `k` (`PAINT`, `WOOD`, `LEAF`, `CLOTH`, `ROCK`, `STRAW`, `METAL`, `GLASS`, `FUR`, `BARK`, `SHINE`, `CORALK`, `HULL`, `INSIDE`, `SAIL`, `PLASTER`, `WATER`, `FOAM`). Without one it is guessed from its color. `SHINE` glows by itself.
 - What each surface looks like is in `SURF`, one entry for each kind of ground and road, and one (`move`) for all the scenery. New materials are made with `gold(name, ...)`. One made by hand needs `isGold = true`, or it is changed a second time and breaks.
 - Materials made while the page loads think the new look is on. The ones for maps with the old look use `patch0`.
-- Many of the same thing go through `herd` (palms, crowd, grass). Rocks, islands and houses have makers of their own (`rockM`, `isleG`, `house2`). New shapes must not use up the scenery's random numbers (`sr`, `sn`), or everything after them moves.
+- Many of the same thing go through `herd` (palms, grass, posts): full close by, simpler further off, and only what is in view. Rocks, islands and houses have makers of their own (`rockM`, `isleG`, `house2`). New shapes must not use up the scenery's random numbers (`sr`, `sn`), or everything after them moves.
 - The crowd and anything with a front must face the road: turn it by the road's direction plus a quarter turn on the right side of the road, and minus a quarter turn on the left. The old maps' crowds probably look away. Put that right when each gets the look.
 
 **What was learned on the beach**
@@ -262,6 +262,9 @@ The owner was shown three looks on the beach (hand-painted storybook, golden lig
 - Items, obstacles and karts stand in much less haze than the scenery, and give off a little light of their own.
 - Shadows are thrown by simpler copies (`cast`), and the shadow picture moves in whole dots, or edges crawl.
 - Where water meets sand near the road, the ground is cut into finer squares. Otherwise the shoreline looks like a saw.
+- Anything dear to draw needs a plain copy (`far`) with the same outline, down to its lumps and branches, or it shows when the two change over. Groups must be small enough to change over at 50 to 60 m (each coral gate is a group of its own). Small things more than 240 m away aren't drawn at all (`end` in `batch`).
+- Something that throws its shadow as a much plainer copy needs `back`, or it shades itself in patches.
+- Fine grain must fade out before it is smaller than a dot on the screen. Bumps on a surface (`kBump`) otherwise turn into little blocks.
 - Far islands may only be so hazy, or they vanish into the sky.
 - After the phone drops its graphics memory, call `letGo()` first, then draw the shadow and sky pictures again.
 
@@ -289,7 +292,7 @@ The owner was shown three looks on the beach (hand-painted storybook, golden lig
 - High draws a picture from the sun for soft shadows, a mirror picture for the water, then glow, sun rays, shade in corners and the grading. Low uses the same surfaces in a simpler way (`lo`), without any of those extra pictures, and still shows planks, grain and simple shadows. Look at both after every change.
 - A slow phone first gets a less sharp picture, then fewer extras (`spare`: 1 leaves out corner shade and the mirror picture, 2 makes shadows smaller as well), then Low. Each step is kept only if it helps, and settles within about 13 s. A phone held at 30 pictures a second goes back to full High.
 - A phone without WebGL 2 shows the beach in the old look.
-- Limits for a map: High 550,000 triangles and 200 separate draws at most, everything counted. Low 360,000 and 140. Beach, lap by lap: High sideways 215,000 to 480,000 and 81 to 175, High upright 206,000 to 457,000 and 73 to 149, Low 145,000 to 354,000 and 48 to 137.
+- Limits for a map: High 550,000 triangles and 200 separate draws at most, everything counted. Low 360,000 and 140. Beach, average of 24 spots, lap by lap: High sideways 326,000 and 106, 330,000 and 118, 324,000 and 120, busiest 490,000 and 180 (the way into the coral garden, 340). High upright 281,000 and 90, 288,000 and 99, 284,000 and 101, busiest 448,000 and 156. Low sideways 209,000 and 67, 212,000 and 79, 220,000 and 81, busiest 348,000 and 126.
 
 ## Four worlds: the plan the owner approved
 Each map is its own world with its own way to race. Built one at a time, and all four are done.
@@ -332,6 +335,7 @@ Each map is its own world with its own way to race. Built one at a time, and all
    - Theme: mossy stone with glowing cracks. Two frog statues whose eyes light up at the start. Tree frogs that join the drums. Drums.
 
 ## Next steps, in order
-1. All four maps are built from the plan above (version 20). Adjust them from what the owner says after playing them
-2. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
-3. See how it runs on the owner's iPhone, the temple above all, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
+1. The owner plays Driftwood Beach in the Golden light look (version 21) and says what to change. It is on the working branch and in a private preview, not in the main game yet
+2. Then the other three maps get the look at the same time, each saved separately: Snowdrift Peak at icy dawn, Lantern City in the rain at night, Mossfall Temple in morning mist
+3. See how it runs on the owner's iPhone, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
+4. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
