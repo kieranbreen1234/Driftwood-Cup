@@ -15,5 +15,6 @@ for(const id of ids.length?ids:['a','b','c']){let s=src;
  s=swap(s,'scatter(merge(boat),dMat,fleet)','scatter(merge(LOOK.boat?LOOK.boat(boat):boat),dMat,fleet)');
  s=swap(s,'\nfunction buildBridge(B,q,{posts,rope,lamps,towers,legs}){','\nfunction buildBridge(B,q,o){if(o.towers&&LOOK.bridge)return LOOK.bridge(B,q,o);return buildBridge0(B,q,o)}\nfunction buildBridge0(B,q,{posts,rope,lamps,towers,legs}){');
  s=swap(s,'\nuseTrack(pref.track,pref.flip);size();menu();','\n/* ===== style test '+id+' ===== */\nconst ART='+JSON.stringify(Object.fromEntries(fs.existsSync(here('art'))?fs.readdirSync(here('art')).filter(f=>f.startsWith(id+'-')||f.startsWith('x-')).map(f=>[f.slice(2).split('.')[0],pic('art/'+f)]):[]))+';\n'+['base.js','models.js',id+'.js'].map(f=>fs.readFileSync(here(f),'utf8')).join('\n')+'\nLOOK.start();\nuseTrack(pref.track,pref.flip);LOOK.ready();size();menu();');
+ s=swap(s,'({...p,mv:[j,gl,fl]})','({...p,mv:[j,gl,fl],kart:1})');
  s=swap(s,'\n/* ---------- renderer and mesh helpers ---------- */','\n'+fs.readFileSync(here('pre.js'),'utf8')+'/* ---------- renderer and mesh helpers ---------- */');
  fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,id+'.html'),s);console.log(id,(s.length/1e6).toFixed(2)+' MB')}

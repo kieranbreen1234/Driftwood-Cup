@@ -30,7 +30,7 @@ LOOK.surf={
   else if(kd==6.){m.m=.92;m.r=.24;}
   else if(kd==7.){m.a*=.35;m.r=.1;m.c=1.;}
   else if(kd==8.){float g=texture2D(kDet,L.xy*.6+h).g;m.f=.9;m.r=.95;m.a*=.75+.5*g;}
-  else if(kd==9.){float g=texture2D(kDet,vec2(L.z*.3,kP.y*.09)).r;m.a*=.6+.75*g;m.r=.85;m.n=kBump(kP,m.n,g*.03*near);}
+  else if(kd==9.){float g=texture2D(kDet,vec2(L.y*1.5,L.x*.13)).r,k=abs(fract(L.x*1.9+.12*sin(L.y*12.6))-.5);m.a*=(.6+.75*g)*mix(.62,1.05,smoothstep(.02,.2,k));m.r=.85;m.n=kBump(kP,m.n,(g*.02+smoothstep(0.,.3,k)*.05)*near);}
   else if(kd==10.){em=m.a*vec3(5.,3.6,1.9);}`,
  road:EM+`float l=vR.x,d=vR.y,pw=.74,q=d/pw,id=floor(q),x=fract(q)-.5,near=smoothstep(55.,7.,fogDepth),fw=fwidth(q),g=texture2D(kDet,vec2(l*.085+kHash(id)*9.,q*.115+kHash(id)*.4)).r,g2=texture2D(kDet,vec2(l*.31+kHash(id+3.)*9.,q*.3)).r;
   vec3 gr=kGrad(kP,m.n,d),Td=gr/max(length(gr),1e-4);float dust=smoothstep(5.6,9.6,abs(l)+(texture2D(noi,vR.xy*.105).r-.5)*5.5),fine=1.-smoothstep(.12,.5,fw),e=smoothstep(.34,.5,abs(x));
@@ -71,6 +71,7 @@ LOOK.puffF=`uniform vec3 kSunC;void main(){float d=length(q),a;vec3 o=kLin(k);
   else if(n<6.){a=smoothstep(0.,1.,1.-abs(q.x))*smoothstep(1.,.0,abs(q.y))*.55*smoothstep(0.,.3,l)*smoothstep(1.,.8,l);gl_FragColor=vec4(vec3(1.,.93,.82)*1.6*a,a*.3);return;}
   else{float w=atan(q.x,q.y),p=abs(mod(w+.6283,1.2566)-.6283),e=.4/max(.4*cos(p)+.76*sin(p),.01)*.98;a=step(d,e);o*=2.;}
   if(a<.01)discard;gl_FragColor=vec4(o*a,a);}`;
+LOOK.fur={n:8,len:.042,fine:88,shade:'mix(.84,1.12,vH)*mix(.94,1.06,h)'};LOOK.surf.fur=EM+`m.f=1.;m.r=.95;em=(m.a+.01)*(${gl3('#ffe6cf',.95)}*pow(max(dot(m.n,normalize(V+vec3(0.,.5,0.))),0.),1.3)+${gl3('#c9c4ff',.12)});`;
 LOOK.water=still=>{const m=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...U,...LU,...(still?{tide:{value:-.36}}:{}),skyC:{value:new T.Color(0xc6ecec)},still:{value:still?1:0}},vertexShader:'attribute vec3 gd;varying vec3 vC,kP,kO;varying vec2 vG,kM;uniform float t;void main(){vC=gd;vG=position.xz;kO=vec3(0.);kM=vec2(0.);vec3 p=position;p.y+=.075*sin(t*.8+p.x*.035)+.05*sin(t*.53+p.z*.05);vec4 w=modelMatrix*vec4(p,1.);kP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'varying vec3 vC;varying vec2 vG;uniform float t,lo,tide;uniform sampler2D noi;'+KLIB()+`void main(){vec3 e=kP-cameraPosition;float far=length(e);vec3 V=-e/far;float dp=max(tide-vC.x+.04,0.),d=dp<3.64?sqrt(max(0.,dp+.36)*25.)-3.:7.+(dp-3.64)*5.;
   vec4 a=texture2D(kWav,vG*.017+t*vec2(.008,.0045)),b=texture2D(kWav,vG.yx*.047+t*vec2(-.013,.010)),c=texture2D(kWav,vG*.16+t*vec2(.026,-.021));float fd=smoothstep(12.,240.,far),sh=smoothstep(.1,2.2,dp);
