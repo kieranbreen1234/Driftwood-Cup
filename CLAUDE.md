@@ -197,7 +197,7 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - The person who has the lowest place in the room is the host: they pick the track and start. If they leave, the next one takes over by itself.
 - Two people can't have the same driver, because there is one model per driver.
 - If someone drops out, their kart goes, and it comes back if they reconnect. If a phone goes quiet, its kart blinks and can't be bumped. 45 seconds after the first finish, time is called (`LIMIT`).
-- If a change means phones with the old game can't race phones with the new one, raise `VERSION`. It is 7 since the beach got its tide. That needed no change to `friends-rules.txt`, which already allows up to ten tracks.
+- If a change means phones with the old game can't race phones with the new one, raise `VERSION`. It is 8 since all four maps were rebuilt. That needed no change to `friends-rules.txt`, which already allows up to ten tracks.
 - The tide turns within 0.02 s on every phone. A friend race's clock starts a hair later than when alone, so to compare the same steering in both, take out the waves and crabs first (`SURF`, `TRAPS`). Then the paths match exactly.
 - When a wave catches someone or a life ring blocks something, that person's phone decides and tells the others, the same as for hits.
 - Friends' karts are kept inside the road's limits too (`remote`), so they are never drawn inside an island. Which side of an island a friend is on comes only from the last place their own phone reported (`side`, `l0`), never from a guess. Guessing put someone who scraped along the island on the wrong side for up to a second.
