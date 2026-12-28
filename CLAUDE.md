@@ -232,6 +232,14 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - All four maps were made longer in version 16, so a good driver takes 40 to 45 s a lap on Standard. Races stay at three laps. Good and average driver, in Medium races: beach 43.8 and 47 s (with the tide), mountain 43.2 and 44.9 s (with the snow), city 42.2 and 44.8 s (with the festival), temple 41.5 and 44.2 s (with the giant). Before: 23.9 and 25.3, 33.5 and 34.9, 30.5 and 32.3, 29.8 and 31.4.
 - Something changes every 5 to 8 seconds: a corner, a new view or a choice. Keep it that way.
 
+## The new look: Golden light (being built)
+The owner was shown three looks on the beach (hand-painted storybook, golden light, handmade miniature) and chose **B, golden light**. The test pages are in `style-tests/` (`b.js`, `b.css`). They are only for reference and are not part of the game.
+- **The order:** Driftwood Beach first, with the karts, drivers, effects, fly-past, finish, menu and race display. Then stop so the owner can play it. The other three maps are done together only after the owner approves the beach, each saved separately. Until then they keep the look they have.
+- **What golden light means:** one low sun does the work. Long soft shadows, light glowing through leaves, cloth and water, shining paint, wet sand, a gentle glow, warm light against cool shade. It does not mean sunset everywhere: each map gets its own hour and weather (for example icy dawn on the mountain, rain at night in the city, morning mist at the temple).
+- **Looks only.** Driving, track layouts, rivals and items stay exactly as they are. The same steering must give exactly the same drive as version 20.
+- **Never:** flashing, camera shake, or a road, rival, item or obstacle that is hard to see at full speed. Watch the road when driving towards the sun: it was the weak spot of the test pages.
+- **Phone first:** aim for 60 pictures a second on High, a simpler Low that still looks good, and an automatic switch between them.
+
 ## Four worlds: the plan the owner approved
 Each map is its own world with its own way to race. Built one at a time, and all four are done.
 
