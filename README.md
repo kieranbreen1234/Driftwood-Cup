@@ -4,7 +4,7 @@ A 3D kart racing game that runs in a phone or computer browser. Three laps, thre
 
 ## Play
 
-Open `index.html` in a browser. It needs an internet connection to load its 3D library and fonts.
+Open `index.html` in a browser. It needs an internet connection to load its 3D library and fonts. Keep the `art` folder beside it: it holds the picture of the clouds.
 
 | | Phone | Keyboard |
 |---|---|---|
@@ -38,7 +38,7 @@ Drive through a striped ball to get one.
 
 Swipe the pictures on the main menu to pick one. The small button on a picture flips the track. Best laps are kept separately for each track.
 
-Graphics can be set to High or Low in Settings. The game switches to Low by itself if a phone can't keep up.
+Graphics can be set to High or Low in Settings. If a phone can't keep up, the game first draws a little less sharply, then leaves out a few extras, and then switches to Low, all by itself.
 
 ## Cup
 
@@ -74,3 +74,4 @@ Designs only change how a kart looks.
 18. Snowdrift Peak rebuilt around snow that remembers: tracks that get faster, ski racers, a sleepy yeti and an avalanche
 19. Lantern City rebuilt around its festival: trams and floats to tuck in behind, diving kites and a paper whale to drive through
 20. Mossfall Temple rebuilt around a giant frog: glowing stones to drift over, frogs that leap to the drums, lily pads and a tongue that throws you over the canyon
+21. Golden light: a new look for Driftwood Beach, the karts, the drivers, the effects and the menu, with a short fly-past before races and a bigger finish. The driving is unchanged. The other three tracks follow

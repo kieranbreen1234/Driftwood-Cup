@@ -5,7 +5,7 @@
 - Phone play comes first (iPhone Safari, portrait and landscape). Keyboard is a bonus.
 
 ## The game
-- One file, `index.html`: HTML, CSS and JavaScript with Three.js r128 from cdnjs. No build step.
+- One file, `index.html`: HTML, CSS and JavaScript with Three.js r128 from cdnjs. No build step. Beside it stands `art/`, with a picture of the clouds for each map in the new look.
 - The numbers that control the feel are in `TUNE` near the top of the script. Rival levels are in `DIFF`.
 - Four tracks, listed in `TRACKS`: Driftwood Beach (two islands and the sea floor between them. The tide picks the road, so each lap goes another way. Set in `SANDS`, `FARSIDE`, `SEAROAD`, `SEA` and `beachPlan()`. See "The tide"), Snowdrift Peak (a winding climb, the game's only glide, then an open slope of snow three roads wide that remembers where everyone drove, and an ordinary ramp on the way home. Set in `PEAK`, `RAMPS` and `peakPlan()`. See "The snow"), Lantern City (a harbor city on the night of its festival: trams to tuck in behind, a parade of paper floats, diving kites, a paper whale you drive through, and the game's only wall, all the way down a round tower. Set in `CITY`, `TRAMWAY`, `WHALE` and `cityPlan()`. See "The festival") and Mossfall Temple (jungle ruins by day: rows of glowing stones to drift over, stone frogs that leap to the drums, lily pads that bounce you on, and a mossy hill that turns out to be a giant frog. Set in `MOSS`, `GAPS`, `GLOW`, `LILY`, `GIANT`, `LICK` and `mossPlan()`. See "The giant"). `useTrack()` swaps everything about a track at once. `useTrack(i, true)` gives the mirrored version.
 - A track is built the first time it is picked, never before. Only the one on screen and the one before it stay in memory (`kept`, `unload`), and the same goes for their tunes. Anything new that a track loads must be let go in `unload`, or phones run out of memory after a lot of swiping.
@@ -107,13 +107,13 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - Slipstream (`TUNE.slip`, `tow`): 1 second close behind a kart gives 7% more speed until 0.9 s after pulling out. It doesn't add to a boost. Worth about 0.5 to 1 s a race. White wind lines show it.
 - Both must stay small. Drifting is worth about 8 s a race.
 - The three boosts must look and sound different: blue puff, orange flames, pink roar with a glow round the screen edge.
-- Sparks, smoke, flames, stars and lines are one set of flat pictures drawn together (`puff`, kinds `SPARK` to `STAR`). Add new effects there, so they cost no extra drawing.
+- Sparks, smoke, flames, stars and lines are one set of flat pictures drawn together (`puff`, kinds `SPARK` to `POOL`). Add new effects there, so they cost no extra drawing.
 - Bumps, hits and landings wobble the picture of the kart only (`k.j`), never its steering, path or the camera. The old random camera shake is gone. Don't bring it back.
 - Nothing here changes steering, drifting or how fast a drift charges. To check: drive alone with the same steering in the old and new version, and every number must match.
 
 ## Looks
 - Looks never change how anything drives. Scenery uses its own random numbers (`sr`, `sn`). Nothing new that only draws may call `Math.random`, or races come out differently.
-- Beach: midday, warm sun. On land the road is a boardwalk, on the sea floor rippled wet sand. High tide: start arch with a tide clock, pier with a big wheel, wooden bridge, Cockle Island (harbor with painted houses, changing huts, rock arch, windmill), suspension bridge, lighthouse, surf village, sea arch, sandcastle. Low tide: boats lying on the sand, coral garden, the wreck, and the crowd down on the sea floor with buckets. Built in `beach()`, `landmarks()` and `seaworks()`. A harbor bell and draining water tell everyone when it changes.
+- Beach: late, golden afternoon (see "The look: Golden light"). On land the road is a boardwalk, on the sea floor rippled wet sand. High tide: start arch with a tide clock, pier with a big wheel, wooden bridge, Cockle Island (harbor with painted houses, changing huts, rock arch, windmill), suspension bridge, lighthouse, surf village, sea arch, sandcastle. Low tide: boats lying on the sand, coral garden, the wreck, and the crowd down on the sea floor with buckets. Built in `beach()`, `landmarks()` and `seaworks()`. A harbor bell and draining water tell everyone when it changes.
 - Mountain: sunset, with the sun straight ahead as you come down the slope. Round the lap: start hut with a big stopwatch, village and clock tower, frozen waterfall, giant snowman, observatory, ice cave, skiers' huts at the top, the open slope with skiers' gates, the sleepy yeti in his nightcap and the great cowbell that rings for every kart, Cocoa Lodge, frozen stream and skating pond. The ski lift runs up beside the slope. Built in `mountain()`, `deepSnow()`, `slopeLife()`, `skiLift()`, `storyBoard()` and `peakMarks()`, with the main places in `PLACE`.
 - Lantern City: night, and the evening of the festival. Round the lap: quay with ships and lantern boats and the paper gate at the start (plain with two painters on lap 1, painted on lap 2, lit on lap 3), old town, Lantern Avenue with blossom trees and people carrying lanterns, the square with the great gong and half-built floats, the kite makers' streets with a great swallow kite, garden terraces with a moon gate and a tea house on a pond, night market, tram sheds, stone bridge with three arches, and the round tower with a giant lantern. Confetti covers the avenue from lap 2, and there are fireworks on lap 3. The paper whale swims in the sky over the harbor on lap 1 and over the square on lap 2. Built in `city()`, `harbour()`, `pageant()` and `paperWhale()`. `OPEN` lists the places without houses, and no house may stand on the rails (`railway`).
 - Mossfall Temple: a bright jungle morning. Round the lap: river, broken bridge, the frog gate (you drive in through a giant stone frog's mouth), water wheel, the canyon road with its drums and stone frogs, a lake with falls down the cliff and frogs that spout from the far bank, an old stone arch with a golden frog on it, the causeway, the giant with palms and a ruined gate on his back, and the round temple with its waterfall. You drive along the gallery behind the falling water and burst out through it, a moment to keep. The road is mossy stone whose cracks begin to glow as the temple wakes (`U.wake`), and throb with the drums (`U.drum`). Two frog statues at the start light their eyes with 3, 2, 1 and turn green at Go. Small bright frogs beside the road puff out their throats to the drums. Built in `temple()`, `jungleLife()` and `giantFrog()`.
@@ -124,14 +124,14 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - Scenery shadows are drawn once into a picture of the ground when a track first loads (`bake`), then only looked up (`lit`). Anything new that should cast a shadow needs `cast` when it is added (`scatter`, `batch`). If a phone drops that picture in the background, it is drawn again.
 - Kart shadows are the karts' real shapes, drawn from the sun into a small picture every frame (`shadows`). They slide away from the kart in a jump.
 - Each kart is one jointed model (`JOINTS`, `rig`). `act` makes the driver lean into drifts, look at anyone close by, hold on over jumps and celebrate. `pastime` does the menu and podium. Keep drivers leaning into the drift, not out of it.
-- Each design has three copies: full, a simpler one for karts further off, and a rough one for shadows (`model`, `rough`).
+- Each design has three copies: full, a simpler one for karts further off, and a rough one for shadows (`model`).
 - Moving scenery (palms, flags, crowd, boats) is moved by the graphics chip through `mv` on each point, so it costs nothing to run. Turning things and birds are in `TRK.tick`.
 - What is far away is drawn more simply or left out (`far` in `scatter`, `thin`), and so are spectators, lanterns and blossom trees (`far` on a part, kept in groups of their own by `batch`). That is how the longer beach costs no more to draw than the short one. All four tracks do this. Nothing may change shape nearer than about 15 m, so keep the first number in `far` at 15 or more.
 - A long, narrow lap gets a wide picture of its shadows and a wide small map: the fourth number in `area`, and the last two in `map`.
 - Scenery is split into areas so the phone skips what is out of sight. Long strips that go right round the lap go through `lengths`. Small plants and rocks use bigger areas, because many tiny pieces cost more than a few big ones.
 - Shared scenery material `dMat`: every copy needs a colour, or the 3D library crashes. `scatter` sees to that.
 - Graphics setting (`gfx` in `dwc_pref`): 1 High until the phone struggles, 0 Low, 2 High because the player chose it. Low hides everything in `TRK.hi`, drops blowing sand and snow, moving clouds and water sparkle, and draws less sharply.
-- A slow phone first gets a slightly less sharp picture, then Low (`smooth`). Each step is kept only if it helps, so an iPhone in Low Power Mode, which is held at 30 pictures a second, goes back to High.
+- A slow phone first gets a slightly less sharp picture, on maps in the new look then fewer extras, then Low (`smooth`). Each step is kept only if it helps, so an iPhone in Low Power Mode, which is held at 30 pictures a second, goes back to High.
 - Drawing per frame, thousands of triangles and separate draws. Temple with the giant, lap by lap, sideways: 210 and 100, 213 and 102, 214 and 103, busiest 280 and 146; upright 180 and 83, 182 and 84, 184 and 87, busiest 255 and 112; Low sideways 199 and 89, 201 and 90, 201 and 91. Measured the same way, the version 17 temple was 224 and 98, 227 and 100, 227 and 99, busiest 327 and 150; upright 201 and 84, busiest 304 and 137. It takes as long to draw. City with the festival, lap by lap, sideways: 200 and 84, 203 and 87, 192 and 85, busiest 285 and 139; upright 180 and 70, 185 and 74, 175 and 73, busiest 259 and 120. Measured the same way, the version 17 city was 207 and 90, busiest 286 and 148, upright 184 and 74, busiest 268 and 117. Beach with the tide, lap by lap, sideways: 189 and 81, 213 and 101, 213 and 101, busiest 302 and 144. Measured the same way, the version 16 beach was 208 and 80, busiest 283 and 113. The new one still takes about 5% less time to draw. Version 16 beach, average of 41 spots: upright 214 and 70, sideways 231 and 78, busiest 296 and 105, Low 221 and 70 sideways. Mountain with the snow, lap by lap, sideways: 213 and 90, busiest 297 and 135, upright 194 and 76. Measured the same way, the version 17 mountain was 213 and 85, busiest 303 and 132, upright 191 and 71, and it takes as long to draw. Longer mountain: upright 218 and 74, sideways 238 and 87, busiest 322 and 129. Measured the same way, the version 15 mountain was 200 and 67, 236 and 81, busiest 320 and 120. Longer city: upright 218 and 81, sideways 238 and 98, busiest 302 and 150, against 191 and 64, 216 and 76, busiest 287 and 108 before. It takes about as long to draw. Longer temple: upright 229 and 89, sideways 254 and 105, busiest 333 and 151, Low 236 and 94 sideways. Measured the same way, the version 15 temple was 230 and 83, 253 and 96, busiest 334 and 136, Low 225 and 82. The temple is the dearest track, so don't add to it without taking something away. The numbers after this are averages of six spots. Version 15: temple upright 230 and 83, sideways 253 and 96, busiest 331 and 135, Low 205 and 70. The other three are as in version 14. Version 11: beach 263 and 53 to 56, mountain 231 and 52. Version 12: beach upright 197 and 50, sideways 227 and 59; mountain upright 195 and 61, sideways 228 and 71. The busiest spot is 304 and 90. Version 14: city upright 197 and 65, sideways 218 and 76, busiest 284 and 106, Low 190 and 61. The other two are as in version 13. Version 13: beach upright 198 and 56, sideways 214 and 64; mountain upright 195 and 66, sideways 233 and 78. The busiest is 313 and 100. Count the shadow drawing too when measuring again.
 - Keep the road, corner boards, rivals and items brighter or stronger in colour than what is behind them, also in shade.
 
@@ -232,13 +232,64 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - All four maps were made longer in version 16, so a good driver takes 40 to 45 s a lap on Standard. Races stay at three laps. Good and average driver, in Medium races: beach 43.8 and 47 s (with the tide), mountain 43.2 and 44.9 s (with the snow), city 42.2 and 44.8 s (with the festival), temple 41.5 and 44.2 s (with the giant). Before: 23.9 and 25.3, 33.5 and 34.9, 30.5 and 32.3, 29.8 and 31.4.
 - Something changes every 5 to 8 seconds: a corner, a new view or a choice. Keep it that way.
 
-## The new look: Golden light (being built)
-The owner was shown three looks on the beach (hand-painted storybook, golden light, handmade miniature) and chose **B, golden light**. The test pages are in `style-tests/` (`b.js`, `b.css`). They are only for reference and are not part of the game.
-- **The order:** Driftwood Beach first, with the karts, drivers, effects, fly-past, finish, menu and race display. Then stop so the owner can play it. The other three maps are done together only after the owner approves the beach, each saved separately. Until then they keep the look they have.
-- **What golden light means:** one low sun does the work. Long soft shadows, light glowing through leaves, cloth and water, shining paint, wet sand, a gentle glow, warm light against cool shade. It does not mean sunset everywhere: each map gets its own hour and weather (for example icy dawn on the mountain, rain at night in the city, morning mist at the temple).
-- **Looks only.** Driving, track layouts, rivals and items stay exactly as they are. The same steering must give exactly the same drive as version 20.
-- **Never:** flashing, camera shake, or a road, rival, item or obstacle that is hard to see at full speed. Watch the road when driving towards the sun: it was the weak spot of the test pages.
-- **Phone first:** aim for 60 pictures a second on High, a simpler Low that still looks good, and an automatic switch between them.
+## The look: Golden light
+The owner was shown three looks on the beach (hand-painted storybook, golden light, handmade miniature) and chose **golden light**. Since version 21 Driftwood Beach has it, and so do the karts, drivers, items, effects, fly-past, finish, menu and race display. The mountain, the city and the temple keep their old look until the owner has played and approved the beach. Then those three are done together, each saved separately. The pages in `style-tests/` are for reference and are not part of the game.
+
+**In one line:** one low sun does all the work. Long soft shadows, light that glows through leaves, cloth, fur and water, shining paint, wet sand, warm light against cool shade.
+
+**Rules for every map**
+- Each map gets its own hour and weather. It does not mean sunset everywhere. Beach: late, golden afternoon. Planned: icy dawn on the mountain, rain at night in the city, morning mist at the temple.
+- One low light, and everything follows from it: warm where it falls, cool (lilac, blue) in the shade. Shadows have the color of dusk, never black or gray.
+- A small palette. Beach: honey-colored boards and sand, turquoise water, lilac clouds, coral red, and sun yellow only for what matters. The world stays softer in color than karts, items, kerbs and obstacles.
+- Nothing may look like flat plastic. Every part says what it is made of, and has a grain when you are close.
+- Every view has something close by, something in the middle and something far off. Rather one good thing than five plain ones.
+- One breathtaking view per map, where the road climbs or opens. Beach: the climb over the white bridge (564 to 616).
+- Road, rivals, items and obstacles are easy to see at full speed, towards the sun above all. No flashing, no camera shake. Everything eases in and out.
+- Looks never change how anything drives. The same steering must give exactly the same race as version 20.
+
+**Giving a map the look** (`GOLD` is on while such a map is shown)
+- Its entry in `TRACKS` gets `gold`, like `GOLDEN` for the beach: the sun, the light from the sky, the ground, the sun's side and the other side (`AU`, `AD`, `AW`, `AC`), the haze, the colors of the sky (`skyC`) and a picture of its clouds (`pan`).
+- The clouds are one picture that goes all the way round, 100 to 200 KB, in `art/`. It is loaded only when that map is picked, and the game works without it. `style-tests/tools/sky-beach.js` makes the beach's. Light the clouds from the side where the map's sun is. The `art` folder must always sit beside `index.html`.
+- What a part is made of is its `k` (`PAINT`, `WOOD`, `LEAF`, `CLOTH`, `ROCK`, `STRAW`, `METAL`, `GLASS`, `FUR`, `BARK`, `SHINE`, `CORALK`, `HULL`, `INSIDE`, `SAIL`, `PLASTER`, `WATER`, `FOAM`). Without one it is guessed from its color. `SHINE` glows by itself.
+- What each surface looks like is in `SURF`, one entry for each kind of ground and road, and one (`move`) for all the scenery. New materials are made with `gold(name, ...)`. One made by hand needs `isGold = true`, or it is changed a second time and breaks.
+- Materials made while the page loads think the new look is on. The ones for maps with the old look use `patch0`.
+- Many of the same thing go through `herd` (palms, crowd, grass). Rocks, islands and houses have makers of their own (`rockM`, `isleG`, `house2`). New shapes must not use up the scenery's random numbers (`sr`, `sn`), or everything after them moves.
+- The crowd and anything with a front must face the road: turn it by the road's direction plus a quarter turn on the right side of the road, and minus a quarter turn on the left. The old maps' crowds probably look away. Put that right when each gets the look.
+
+**What was learned on the beach**
+- Bright colors in full sun turn pale. Hold a thing's own color back and let the light do the rest.
+- Driving towards the sun, the shine of the boards turned the whole road ahead pale. So the shine of a road and its paint (`m.g`) fades out from 3 to 20 m ahead. Every road needs this, wet streets above all.
+- Items, obstacles and karts stand in much less haze than the scenery, and give off a little light of their own.
+- Shadows are thrown by simpler copies (`cast`), and the shadow picture moves in whole dots, or edges crawl.
+- Where water meets sand near the road, the ground is cut into finer squares. Otherwise the shoreline looks like a saw.
+- Far islands may only be so hazy, or they vanish into the sky.
+- After the phone drops its graphics memory, call `letGo()` first, then draw the shadow and sky pictures again.
+
+**Karts and drivers**
+- Built from soft shapes in `driver` and `body`, with 19 joints (`JOINTS`): chest, head, arms, wheels, steering wheel, then ears, tail and scarf, which swing by themselves (`sway`).
+- Faces are `MOODS` (calm, race, drift, zoom, air, hit, pass, miss, win, glad, sad). `mood` eases from one to the next. Drivers grin at a boost, squint in a drift, gasp when hit, and look at whoever they pass.
+- Fur is a few thin shells (`fur`), on High only and within 20 m. The simple model takes over beyond 26 m (14 m on Low).
+- The pictures of the drivers on the menu are in `SNAPS`. Make them again if a driver changes.
+
+**Effects**
+- All in one set of flat pictures (`puff`, kinds `SPARK` to `POOL`), with ribbons behind the wheels (`streamer`), glows (`flare`) and light on the ground from flames (`hot`). Add new ones there.
+- They grow with each boost level: blue, gold, then pink. The Drift button takes the same colors.
+- What blows past belongs to the map (`bits` in `TRACKS`). `zip` stretches the edges of the picture at speed. The kart and the road ahead stay sharp.
+
+**Fly-past and finish**
+- `tour` in `TRACKS` gives the camera's path over the map, then it swings down behind the kart: about 7.5 s before single and cup races. A tap or any key skips it. There is none on Restart, with friends, when the phone asks for less motion, or on a map without a `tour`.
+- At the line: a moment of slow motion (not with friends), a camera that comes round to the driver, paper cannons (more for a better place), and the results after 3.3 s or on a tap.
+
+**Menu and race display**
+- Ivory paper, sand, deep sea green for what is picked, coral for the main button. Shadows have the color of dusk. All of it is in the variables at the very top of the styles.
+- Safari's address bar takes a lot of the height sideways: check 667 x 331 and 844 x 340 too, and 568 x 320. Low screens hide the picture row in the cup card and put the small map beside the pause button.
+- While the page opens, the panel keeps room for the track pictures, and the map fades in (`awake`).
+
+**High, Low and slow phones**
+- High draws a picture from the sun for soft shadows, a mirror picture for the water, then glow, sun rays, shade in corners and the grading. Low uses the same surfaces in a simpler way (`lo`), without any of those extra pictures, and still shows planks, grain and simple shadows. Look at both after every change.
+- A slow phone first gets a less sharp picture, then fewer extras (`spare`: 1 leaves out corner shade and the mirror picture, 2 makes shadows smaller as well), then Low. Each step is kept only if it helps, and settles within about 13 s. A phone held at 30 pictures a second goes back to full High.
+- A phone without WebGL 2 shows the beach in the old look.
+- Limits for a map: High 550,000 triangles and 200 separate draws at most, everything counted. Low 360,000 and 140. Beach, lap by lap: High sideways 215,000 to 480,000 and 81 to 175, High upright 206,000 to 457,000 and 73 to 149, Low 145,000 to 354,000 and 48 to 137.
 
 ## Four worlds: the plan the owner approved
 Each map is its own world with its own way to race. Built one at a time, and all four are done.
