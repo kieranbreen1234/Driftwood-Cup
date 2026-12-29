@@ -2871,7 +2871,7 @@ function jungleLife({B,M,G,HL,frog,eyes,stand,put,RY,sm0,sm1,sm2}){const{each,ma
     if(air){const v=(1-2*q.g)*.42;set(L1,b,p.x,p.y+q.up+.2,p.z,face,K,K,K,-v);set(L2,b++,p.x,p.y+q.up+.2,p.z,face,K,K,K,-v)}
     else{const s=1-land*.3-ready+beat,w=1+land*.2+ready*.6;set(S1,a,p.x,p.y+q.up+.04,p.z,face,K*w,K*s,K*w);set(S2,a++,p.x,p.y+q.up+.04,p.z,face,K*w,K*s,K*w)}
     set(blots,c++,p.x,p.y+(Math.abs(l)>12.2?HOP.rock:0)+.13,p.z,p.h,1.9-q.up*.17);
-    if(was[i]&&!air){if(close(q.s,46))SFX.boom(clamp(1.1-away(p.x,p.z)/75,0,1));const x=FLIP?-p.x:p.x;if(away(p.x,p.z)<95){ringAt(x,p.y+q.up+.25,p.z,2.6,0xffd9a0,0,.4);for(let k=0;k<7;k++){const w=k*.9;puff(x+Math.sin(w)*1.2,p.y+q.up+.3,p.z+Math.cos(w)*1.2,Math.sin(w)*5,1.6,Math.cos(w)*5,.4,.3,0xd8cfa6,6)}}}was[i]=air});
+    if(was[i]&&!air){if(close(q.s,46))SFX.boom(clamp(1.1-away(p.x,p.z)/75,0,1));const x=FLIP?-p.x:p.x;if(away(p.x,p.z)<95){ringAt(x,q.up+.25,p.z,2.6,0xffd9a0,p.y,.4);for(let k=0;k<7;k++){const w=k*.9;puff(x+Math.sin(w)*1.2,p.y+q.up+.3,p.z+Math.cos(w)*1.2,Math.sin(w)*5,1.6,Math.cos(w)*5,.4,.3,0xd8cfa6,6)}}}was[i]=air});
    done(S1,a);done(S2,a);done(L1,b);done(L2,b);done(blots,c)})}
  // the lily pads on the causeway, and the thin film of water that brings them
  {const v=[],c=[],ix=[],R0=[0,1.15,2.3,3.05],Y0=[.02,.05,.16,.42],C=[0x9fd65a,0x7cc348,0x58a83c,0xc7ea86],n=22;R0.forEach((r,j)=>{for(let i=0;i<=n;i++){const a=.2+i/n*5.88;v.push(Math.sin(a+Math.PI)*r,Y0[j]+(j>1?.05*Math.sin(i*2.4):0),Math.cos(a+Math.PI)*r);tc.set(C[j]);const k=i%4===0&&j?1.16:1;c.push(Math.min(1,tc.r*k),Math.min(1,tc.g*k),tc.b*k);if(j&&i){const e=j*(n+1)+i,f=e-n-1;ix.push(e-1,f-1,e,e,f-1,f)}}});
@@ -3347,7 +3347,7 @@ stage.visible=false;S.add(stage);
 /* ---------- particles and skid marks ---------- */
 // each spark, flame or puff of smoke is a little picture that always faces you, and they are all drawn in one go
 // DROP: water, PETAL: leaves and petals, MOTE: golden specks in sunlight. JET (flame from an exhaust) and POOL (light on the ground) last for one picture only: see flare
-const SPARK=0,SMOKE=1,FLAME=2,SCRAP=3,RING=4,WIND=5,STAR=6,DROP=7,PETAL=8,MOTE=9,JET=10,POOL=11,PN=620,PX=60,ps=Array.from({length:PN},()=>({l:0,r:0,h:0,b:0}));let pi=0,flares=0;const tc=new T.Color();
+const SPARK=0,SMOKE=1,FLAME=2,SCRAP=3,RING=4,WIND=5,STAR=6,DROP=7,PETAL=8,MOTE=9,JET=10,POOL=11,PN=620,PX=60,ps=Array.from({length:PN},()=>({l:0,r:0,h:0,b:0}));let pi=0,flares=0,gX=0,gZ=0;const tc=new T.Color();
 const pq=new T.InstancedBufferGeometry(),pA=new Float32Array((PN+PX)*4),pV=new Float32Array((PN+PX)*4),pC=new Float32Array((PN+PX)*4),nowA=new Float32Array(PX*4),nowV=new Float32Array(PX*4),nowC=new Float32Array(PX*4);
 pq.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,-1,0,1,1,0,-1,1,0]),3));for(const[n,d]of[['a',pA],['v',pV],['c',pC]]){const q=new T.InstancedBufferAttribute(d,4);q.setUsage(T.DynamicDrawUsage);pq.setAttribute(n,q)}pq.instanceCount=0;
 // a: where and how big, v: which way it moves and how much life is left (1 to 0), c: colour and kind. camV: how fast the camera moves. pS, pA: light on dust, spray and leaves, from the sun and from the sky
@@ -3363,10 +3363,11 @@ const pg=new T.Mesh(pq,glowy(new T.ShaderMaterial({uniforms:{...U,...FXU},
    b=smoothstep(.9,3.2,z);if(n>9.){sh=shd(w,.05);b*=sh;s=max(s,z*.0019);}else if(n<1.)s=max(s,z*.0011);float x=n<1.?mix(.4,1.,l):n>7.&&n<8.?.62:wind?clamp(z*.11,.12,1.):1.;m.xyz+=d*q.y;m.xy+=(e*q.y+vec2(-e.y,e.x)*q.x*x)*s;}
   else if(n>11.){vec3 R=normalize(vec3(v.z,0.,-v.x));m=viewMatrix*vec4(w+v.xyz*q.y+R*q.x*s,1.);}
   else if(n>10.){vec3 d=(viewMatrix*vec4(v.xyz,0.)).xyz;vec2 e=d.xy*z+m.xy*d.z;h=length(e)/z/s;e/=max(length(e),.0001);m.xyz+=d*(q.y*.5+.5);m.xy+=(e*q.y+vec2(-e.y,e.x)*q.x)*s;}
-  else if(n>1.&&n<2.){s*=1.75-l;vec3 X=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),Y=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);h=((w+(X*q.x+Y*q.y)*s).y-v.y)/(s*.7);b=smoothstep(1.,4.,z)*exp(-z*.004);sh=shd(w,s*.6);m.xy+=q*s;}
-  else{s*=n<3.?.35+.65*l:n<5.&&n>4.?sqrt(1.-l):n>8.?min(1.,min(l*5.,(1.-l)*9.)):min(1.,l*3.);float t=j*6.283+(n<3.?0.:n<4.?l*13.:n<5.?0.:n<7.?l*4.:l*6.);mat2 o=mat2(cos(t),sin(t),-sin(t),cos(t));vec2 p=q;
+  else if(n>1.&&n<2.){s*=1.75-l;vec3 X=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),Y=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec3 o=(X*q.x+Y*q.y)*s;h=(w.y+o.y-v.y-v.x*o.x-v.z*o.z)/(s*.7);b=smoothstep(1.,4.,z)*exp(-z*.004);sh=shd(w,s*.6);m.xy+=q*s;}
+  else if(n>4.&&n<5.){s*=sqrt(1.-l);if(w.y-v.y<.5){vec2 o=q*s;m=viewMatrix*vec4(w.x+o.x,v.y+.07+v.x*o.x+v.z*o.y,w.z+o.y,1.);}else{vec3 X=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),Y=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]),o=(X*q.x+Y*q.y)*s;h=(w.y+o.y-v.y-v.x*o.x-v.z*o.z)/(s*.35);b=1.-smoothstep(.36,.80,s/max(z,.1));m.xy+=q*s;}}
+  else{s*=n<3.?.35+.65*l:n>8.?min(1.,min(l*5.,(1.-l)*9.)):min(1.,l*3.);float t=j*6.283+(n<3.?0.:n<4.?l*13.:n<5.?0.:n<7.?l*4.:l*6.);mat2 o=mat2(cos(t),sin(t),-sin(t),cos(t));vec2 p=q;
    if(n>3.&&n<4.){h=cos(l*17.+j*9.);p.x*=.3+.7*abs(h);p.y*=.62;s*=.68*smoothstep(1.2,7.,z);}if(n>8.){h=cos(l*(9.+j*7.)+j*20.);p.x*=.25+.75*abs(h);b=smoothstep(1.,3.,z);}if(n>3.)sh=shd(w,.1);if(n>6.&&n<7.)s*=smoothstep(1.,7.,z);m.xy+=o*p*s;}
-  gl_Position=projectionMatrix*m;if(n>11.){vec4 g=projectionMatrix*vec4(m.xy,m.z+.55,1.);gl_Position.z=g.z/g.w*gl_Position.w;}}`,
+  gl_Position=projectionMatrix*m;if(n>11.||n>4.&&n<5.&&w.y-v.y<.5){vec4 g=projectionMatrix*vec4(m.xy,m.z+.55,1.);gl_Position.z=g.z/g.w*gl_Position.w;}}`,
  fragmentShader:`varying vec2 q;varying vec3 k,S;varying float l,n,j,h,b,sh;uniform vec3 pS,pA;uniform vec4 pT;uniform float hdr,t;uniform sampler2D noi;${KLIN}${KTONE}${GLOWS}
  void main(){float d=length(q),a,cv=1.,bk=max(-S.z,0.);bk*=bk*bk;vec3 o=kLin(k);
   if(n<1.){float x=1.-abs(q.x),y=q.y*.5+.5;a=smoothstep(0.,.7,x*min(1.,y*1.5)*(1.-q.y*q.y*q.y*q.y))*min(1.,l*4.);o=hot(o,smoothstep(.45,.95,x*(.35+.65*y)));cv=.75;}
@@ -3374,7 +3375,7 @@ const pg=new T.Mesh(pq,glowy(new T.ShaderMaterial({uniforms:{...U,...FXU},
    vec3 N=normalize(vec3(q*.95+vec2(u.g-.5,w.r-.5)*(1.3+pT.w*1.5),sqrt(max(.05,1.-d*d))));float g=dot(N,S);o*=pT.rgb*(pA*(1.15+pT.w*(.55+.38*N.y+.6*(m-.5)))+pS*sh*(mix(clamp(g*.62+.40,0.,1.),.92*pow(clamp(g*.5+.5,0.,1.),2.4),pT.w)+bk*(pT.w*.42+smoothstep(.1,1.,r)*1.2)));}
   else if(n<3.){float m=texture2D(noi,q*.16+j*5.+vec2(0.,l*.25)).r,c=smoothstep(.62,.0,d)*l;a=smoothstep(1.,.05,d+(m-.5)*.7*(1.2-l))*smoothstep(1.,.75,d);a*=smoothstep(0.,.35,l);o=hot(o,c);cv=.5;}
   else if(n<4.){vec2 e=max(abs(q)-.72,0.);a=smoothstep(.28,.22,length(e));o*=pA*1.1+pS*sh*(.35+.65*abs(h)+.7*bk);}
-  else if(n<5.){a=(smoothstep(.80,.945,d)*.8+smoothstep(.35,.95,d)*.14)*(1.-smoothstep(.955,1.,d))*l*l;o=o*2.2+.25;cv=.35;}
+  else if(n<5.){a=(smoothstep(.80,.945,d)*.8+smoothstep(.35,.95,d)*.14)*(1.-smoothstep(.955,1.,d))*l*l*smoothstep(0.,1.,h)*b;o=o*2.2+.25;cv=.35;}
   else if(n<6.){a=smoothstep(0.,.9,1.-abs(q.x))*smoothstep(1.,.05,abs(q.y))*.62*smoothstep(0.,.3,l)*smoothstep(1.,.8,l)*b;o*=1.7;cv=.7;}
   else if(n<7.){float w=atan(q.x,q.y),p=abs(mod(w+.6283,1.2566)-.6283),e=.4/max(.4*cos(p)+.76*sin(p),.01)*.98;a=smoothstep(e,e-.07,d);o=mix(o*1.5,o+1.6,smoothstep(e*.75,e*.2,d));}
   else if(n<8.){a=smoothstep(1.,.35,d)*.9*b;o=mix(o*(pA*.9+pS*sh*.35),(pS*2.6+1.)*sh+pA,smoothstep(.55,.1,length(q-vec2(-.2,.3)))*(.25+.75*bk+.3*step(.6,j)));cv=.8;}
@@ -3387,13 +3388,13 @@ const pg=new T.Mesh(pq,glowy(new T.ShaderMaterial({uniforms:{...U,...FXU},
   if(a<.004)discard;${FXEND}}`})));
 pg.frustumCulled=false;pg.renderOrder=5;S.add(pg);
 // x, y, z: where (y is above the ground f). vx, vy, vz: speed. l: seconds it lasts, s: size, c: colour, g: how quickly it falls
-function puff(x,y,z,vx,vy,vz,l,s,c,g=14,f=0,n=SCRAP){if(foldAt(x,z)){const p=fv[0].set(x,y+f,z).applyMatrix4(FM),v=fv[1].set(vx,vy,vz).applyQuaternion(FQ);x=p.x;y=p.y+999;z=p.z;f=-999;vx=v.x;vy=v.y;vz=v.z}const o=ps[pi];o.x=x;o.y=y+f;o.z=z;o.vx=vx;o.vy=vy;o.vz=vz;o.l=o.m=l;o.s=s;o.g=g;o.f=f;o.n=n+Math.random()*.98;tc.set(c);o.r=tc.r;o.h=tc.g;o.b=tc.b;pi=(pi+1)%PN}
+function puff(x,y,z,vx,vy,vz,l,s,c,g=14,f=0,n=SCRAP){let a=gX,b=gZ;if(foldAt(x,z)){a=b=0;const p=fv[0].set(x,y+f,z).applyMatrix4(FM),v=fv[1].set(vx,vy,vz).applyQuaternion(FQ);x=p.x;y=p.y+999;z=p.z;f=-999;vx=v.x;vy=v.y;vz=v.z}const o=ps[pi];o.x=x;o.y=y+f;o.z=z;o.vx=vx;o.vy=vy;o.vz=vz;o.l=o.m=l;o.s=s;o.g=g;o.f=f;o.gx=a;o.gz=b;o.n=n+Math.random()*.98;tc.set(c);o.r=tc.r;o.h=tc.g;o.b=tc.b;pi=(pi+1)%PN}
 // something that is drawn afresh for every picture, such as a flame at a pipe or its light on the road. d: which way it points and how long it is, k: how strong
 function flare(n,p,s,dx,dy,dz,k,c,j){if(flares>=PX)return;const o=flares++*4;tc.set(c);nowA[o]=p.x;nowA[o+1]=p.y;nowA[o+2]=p.z;nowA[o+3]=s;nowV[o]=dx;nowV[o+1]=dy;nowV[o+2]=dz;nowV[o+3]=k;nowC[o]=tc.r;nowC[o+1]=tc.g;nowC[o+2]=tc.b;nowC[o+3]=n+j}
 const camP=new T.Vector3(),camD=new T.Vector3();
 function stepPuffs(dt){let i=0;if(dt>0){camD.copy(cam.position).sub(camP).divideScalar(dt);camP.copy(cam.position);const v=FXU.camV.value;camD.lengthSq()<9e3?v.lerp(camD,ease(12,dt)):v.set(0,0,0);FXU.now.value+=dt}
- for(const p of ps){if(p.l<=0)continue;p.l-=dt;if(p.l<=0)continue;p.vy-=p.g*dt;const n=p.n;if(n>=1&&n<3){const q=Math.exp(-2.6*dt);p.vx*=q;p.vy*=q;p.vz*=q}else if(n>=8&&n<9||n>=3&&n<4&&p.g<5){const q=Math.exp(-1.6*dt),a=p.l*5+n*40;p.vx=p.vx*q+Math.sin(a)*dt*5;p.vz=p.vz*q+Math.cos(a*1.3)*dt*5;p.vy*=q}p.x+=p.vx*dt;p.y=Math.max(p.f+.08,p.y+p.vy*dt);p.z+=p.vz*dt;
-  const o=i++*4;pA[o]=p.x;pA[o+1]=p.y;pA[o+2]=p.z;pA[o+3]=p.s;pV[o]=p.vx;pV[o+1]=n>=1&&n<2?p.f:p.vy;pV[o+2]=p.vz;pV[o+3]=p.l/p.m;pC[o]=p.r;pC[o+1]=p.h;pC[o+2]=p.b;pC[o+3]=n}
+ for(const p of ps){if(p.l<=0)continue;p.l-=dt;if(p.l<=0)continue;p.vy-=p.g*dt;const n=p.n;if(n>=1&&n<3){const q=Math.exp(-2.6*dt);p.vx*=q;p.vy*=q;p.vz*=q}else if(n>=8&&n<9||n>=3&&n<4&&p.g<5){const q=Math.exp(-1.6*dt),a=p.l*5+n*40;p.vx=p.vx*q+Math.sin(a)*dt*5;p.vz=p.vz*q+Math.cos(a*1.3)*dt*5;p.vy*=q}const up=(p.vx*p.gx+p.vz*p.gz)*dt,flat=n>=1&&n<2||n>=4&&n<5;p.x+=p.vx*dt;p.f+=up;p.y=Math.max(p.f+.08,p.y+p.vy*dt+up);p.z+=p.vz*dt;
+  const o=i++*4;pA[o]=p.x;pA[o+1]=p.y;pA[o+2]=p.z;pA[o+3]=p.s;pV[o]=flat?p.gx:p.vx;pV[o+1]=flat?p.f:p.vy;pV[o+2]=flat?p.gz:p.vz;pV[o+3]=p.l/p.m;pC[o]=p.r;pC[o+1]=p.h;pC[o+2]=p.b;pC[o+3]=n}
  if(flares){const n=flares*4,o=i*4;pA.set(nowA.subarray(0,n),o);pV.set(nowV.subarray(0,n),o);pC.set(nowC.subarray(0,n),o);i+=flares;flares=0}
  pq.instanceCount=i;for(const n of['a','v','c'])pq.attributes[n].needsUpdate=true;ribbons()}
 const smoke=(x,y,z,vx,vz,s,c,f=0,l=.55,up=1.6)=>puff(x,y,z,vx,up,vz,rnd(l*.7,l*1.2),s*rnd(.75,1.25),c,-.8,f,SMOKE);
@@ -4280,7 +4281,7 @@ function trail(k,dt,h,L){const m=k.mod,r=k.r,f=dt*60,low=U.lo.value>.5,X=Math.si
  // waiting for Go: small puffs from the pipes
  if(v<1&&sr()<.10*f*amt){const q=wp(k,sr()<.5?-.29:.29,-1.75);smoke(q.x,.62,q.z,sn(-.3,.3)-X*1.6,sn(-.3,.3)-Z*1.6,.17,0xe8dccb,r.gy,.6,.5)}}
 // the moment a boost starts: a ring of light, a shower of sparks and dust kicked out to both sides. Each level is bigger
-function blast(k,h,L){const r=k.r,q=wp(k,0,-1.7),c=hot(fire1(k)),X=Math.sin(r.mv),Z=Math.cos(r.mv),sx=Math.cos(h),sz=-Math.sin(h),few=U.lo.value>.5?.5:1,y=.7+r.y;ringAt(q.x,y,q.z,[0,1.5,2.5,3.8][L],c,r.gy,.26+.05*L);if(L>2)ringAt(q.x,y,q.z,5.4,0xffd9ec,r.gy,.55);
+function blast(k,h,L){const r=k.r,q=wp(k,0,-1.7),c=hot(fire1(k)),X=Math.sin(r.mv),Z=Math.cos(r.mv),sx=Math.cos(h),sz=-Math.sin(h),few=U.lo.value>.5?.5:1,y=.7+r.y;puff(q.x,y,q.z,X*k.v*.94,0,Z*k.v*.94,.26+.05*L,[0,1.5,2.4,3.4][L],c,0,r.gy,RING);if(L>1)r.y<.5?ringAt(q.x,.3,q.z,L>2?6:3.4,L>2?0xffd9ec:c,q.y,.3+.1*L):L>2&&puff(q.x,y,q.z,X*k.v*.94,0,Z*k.v*.94,.55,4.6,0xffd9ec,0,r.gy,RING);
  for(let i=Math.round((6+L*7)*few);i>0;i--){const a=sr()*6.283,w=sn(1.5,4+L*1.6);puff(q.x,y,q.z,X*k.v*sn(.45,.95)+sx*Math.cos(a)*w,Math.sin(a)*w*.8+1.2,Z*k.v*sn(.45,.95)+sz*Math.cos(a)*w,sn(.22,.42),.026+.009*L,c,9,r.gy,SPARK)}
  if(r.y<1)for(const o of[-1,1])for(let i=Math.round((1+L)*few);i>0;i--){const p=wp(k,o*.9,sn(-1.6,-.6));smoke(p.x,.25,p.z,X*k.v*sn(.3,.6)+sx*o*sn(2,6),Z*k.v*sn(.3,.6)+sz*o*sn(2,6),.5+.1*L,mixOf(TRK.dust,c,.12),p.y,.6,1.4)}
  if(L>2)for(let i=Math.round(9*few);i>0;i--){const a=sr()*6.283,w=sn(3,6.5);puff(q.x,y,q.z,X*k.v*.7+sx*Math.cos(a)*w,Math.sin(a)*w*.7+2.5,Z*k.v*.7+sz*Math.cos(a)*w,sn(.45,.75),sn(.12,.2),i%2?0xffc9e2:0xff6fae,7,r.gy,STAR)}}
@@ -4301,7 +4302,7 @@ function pose(k,dt){onto(k.c);const m=k.mod,r=k.r,h=r.mv-r.slide;m.rd=k.c;m.g.po
  m.lamp.visible=NIGHT()&&!k.fly&&r.y<.5;m.sh.position.set(r.x,0,r.z);m.idx=k.idx;if(dt)act(k,dt);
  if(!dt)return;
  if((k.dir||Math.abs(r.slide)>.2||k.off)&&r.y<=.02&&k.v>8&&!k.fly){const a=wp(k,-.8,-.95),b=wp(k,.8,-.95);if(k.sa){const d=Math.hypot(a.x-k.sa.x,a.z-k.sa.z);if(d>.45){if(d<4){mark(k.sa,a,r.mv,k.off);mark(k.sb,b,r.mv,k.off)}k.sa=a;k.sb=b}}else{k.sa=a;k.sb=b}}else k.sa=null;
- if(L!==k.rl){if(L>k.rl){k.j.nv-=1+L*.5;k.j.pv-=L;forShow(()=>blast(k,h,L))}k.rl=L}forShow(()=>trail(k,dt,h,L))}
+ if(L!==k.rl){if(L>k.rl){k.j.nv-=1+L*.5;k.j.pv-=L;gX=r.tx||0;gZ=r.tz||0;forShow(()=>blast(k,h,L))}k.rl=L}gX=r.tx||0;gZ=r.tz||0;forShow(()=>trail(k,dt,h,L));gX=gZ=0}
 // how strong a boost looks: 0 none, 1 to 3. Rockets and speed pads look like the middle one
 const rush=k=>k.boost>0?(k.bc===LV[2]?3:k.bc===LV[0]?1:2):k.go>0?1:0,skin=(...a)=>a[TRK.look]; // skin: picks what suits the track: beach, mountain, city
 const fire1=k=>k.boost>0?(k.bc===0x8fe3e4?skin(0x8fe3e4,0xffcf96,0xffd23f,0xff7a4a):k.bc||0xffb300):0xffb300; // flame colour
