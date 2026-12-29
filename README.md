@@ -75,4 +75,4 @@ Designs only change how a kart looks.
 19. Lantern City rebuilt around its festival: trams and floats to tuck in behind, diving kites and a paper whale to drive through
 20. Mossfall Temple rebuilt around a giant frog: glowing stones to drift over, frogs that leap to the drums, lily pads and a tongue that throws you over the canyon
 21. Golden light: a new look for Driftwood Beach, the karts, the drivers, the effects and the menu, with a short fly-past before races and a bigger finish. The driving is unchanged
-22. The new look on the other three tracks: icy dawn on Snowdrift Peak, a rainy night in Lantern City and morning mist at Mossfall Temple, each with its own fly-past. The driving is unchanged
+22. The new look on the other three tracks: icy dawn on Snowdrift Peak, a rainy night in Lantern City and morning mist at Mossfall Temple, each with its own fly-past and its own newly built items. The driving is unchanged
