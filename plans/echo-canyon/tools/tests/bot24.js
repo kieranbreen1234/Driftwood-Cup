@@ -17,8 +17,9 @@ window.__twin=(kind,W)=>{const drift=kind!=='plain',R=(s=>()=>{s=(s*1103515245+1
   else{const L=LINKS[k.c-2],d=(FLIP?-1:1)*L[1];if(u>L[3]-20&&u<L[3]+40){side=-d;go=u>L[3]}}
   if(dodge){const q0=dodge(k,line,1.4);if(q0!==line&&k.jam&&k.jam.length){st.jam=Math.abs(q0-k.lat)>2.2;line=q0}}
   k.side=side||k.side;const sd0=side>0?1:0,aim=side&&go&&LAY.t[sd0][i]>=0&&Math.abs(LAY.b[sd0][i])<90?LAY.o[sd0][i]:k.lat,g=keepTo(road(k.total+v*.45/DS,aim,{}),k.total+v*.45/DS,go?side:0);
-  if(side){const s=side>0?1:0;const j=(i+4)%N,wide=(s?LAY.eR[j]:-LAY.eL[j]);line=go&&LAY.t[s][i]>=0&&Math.abs(LAY.b[s][i])<90?LAY.o[s][i]:go&&k.c>1&&LAY.t[s][i]>=0?LAY.o[s][i]:go&&k.c<2&&wide>HW+1.5?side*Math.min(LANE,wide-1.5):side*(HW-2.6)}
+  if(side){const s=side>0?1:0;const j=(i+4)%N,wide=(s?LAY.eR[j]:-LAY.eL[j]);line=go&&LAY.t[s][i]>=0&&Math.abs(LAY.b[s][i])<90?LAY.o[s][i]+freeSide(k,LAY.t[s][i]):go&&k.c>1&&LAY.t[s][i]>=0?LAY.o[s][i]:go&&k.c<2&&wide>HW+1.5?side*Math.min(LANE,wide-1.5):side*(HW-2.6)}
   const m=Math.min(1.6,g.w*.4);line=g.c+cl(line-g.c,-g.w+m,g.w-m);{const far=side&&go&&k.c<2&&LAY.t[side>0?1:0][i]>9?8:3.5;if(Math.abs(line-k.lat)>far)line=k.lat+cl(line-k.lat,-far,far)}
+  if(k.c>9){const fs=freeSide(k,k.c);if(fs)line=fs}
   // steer
   const he=wrap(q.h-k.mv),lat=k.lat-line,want=v*K(Math.round(n*.6))-lat*.22-he*1.6,in1=Math.sin(wrap(p.h-k.mv))*v,soon=k.lat+in1*.5;inp.brake=false;inp.keys=false;
   if(k.dir){const w=want*k.dir/c,mid=1.12;inp.steer=cl(w>=mid?(w-mid)/(TUNE.driftTight-mid):(w-mid)/(mid-TUNE.driftWide),-1,1)*k.dir;let f=0;for(let j=4;j<14;j++)f+=K(j);f/=10;
