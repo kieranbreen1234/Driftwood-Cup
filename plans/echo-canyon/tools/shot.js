@@ -1,0 +1,2 @@
+// svg file to png. node shot.js in.html out.png width [scale]
+const{chromium}=require('playwright');(async()=>{const[,,i,o,w,s]=process.argv;const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:+w||1100,height:800},deviceScaleFactor:+s||1})).newPage();await p.goto('file://'+require('path').resolve(i));await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:o,fullPage:true});await b.close()})();

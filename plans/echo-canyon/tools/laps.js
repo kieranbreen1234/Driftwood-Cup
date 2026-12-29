@@ -1,0 +1,15 @@
+// laps that switch at every crossing, driven with the real steering, beside laps that stay on one road. node laps.js best-u.json
+const fs=require('fs'),{plan,lite,cuts}=require('./fit.js'),{links,flat,MID}=require('./links.js'),{poly}=require('./poly.js'),{soften,even,sst}=require('./geo.js'),{drive}=require('./drive.js');
+const f=process.argv[2],P=plan(JSON.parse(fs.readFileSync(f)).v),Q=cuts(P);const adj={};for(const n of fs.readdirSync('.'))if(n.startsWith(f.replace('.json','-pick-')))for(const[k,a,b]of JSON.parse(fs.readFileSync(n)))adj[k]=[a,b];
+adj['1up']=[-30,30];adj['2up']=[-30,30];const R=links(P,{adj,bow:{'2up':12},big:{'2up':60}}),get=(c,w)=>R.links.find(k=>k.c===c&&k.way===w);
+for(const k of R.links){const down=k.way==='down';console.log('switch',k.c,k.way.padEnd(4),'leaves at',k.from.toFixed(0),'joins at',k.to.toFixed(0),'length',k.len.toFixed(0),'tightest bend',k.r.toFixed(0),'m, slope',(7.5/(k.len-16)*100).toFixed(1)+'%')}
+// five pads on the high road, at the start of its longest straights, as in drive.js
+const st=(q,n,min)=>q.room.map((r,i)=>[r,i]).filter(x=>x[0]>min).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>Math.max(10,q.at[x[1]]+(q.arc[x[1]]||0)+4)).sort((a,b)=>a-b),pH=process.env.PADS?process.env.PADS.split(',').map(Number):st(Q.H,+(process.env.PH||5),12);console.log('pads on the high road at',pH.map(x=>x.toFixed(0)).join(' '),'| cuts',Q.h.map(x=>x.toFixed(0)).join(' '));
+function lap(first){let road=first,u=0;const P=[],pads=[],zones=[];let len=0;const add=(x,y)=>{const l=P[P.length-1];if(l)len+=Math.hypot(x-l.x,y-l.y);P.push({x,y,u:len})},W=50;let join=null;
+ for(let c=1;c<=5;c++){const q=road==='high'?R.H:R.L,k=c<5?get(c,road==='high'?'down':'up'):null,end=k?k.from:q.len;
+  for(;u<end;u+=1){const p=flat(q,Math.max(1.6,Math.min(q.len-1.6,u)));let o=0;if(join&&u<join.to+W)o=join.side*MID*(1-sst(join.to,join.to+W,u));if(k&&u>end-W)o=k.side*MID*sst(end-W,end,u);add(p.x+p.rx*o,p.y+p.ry*o);if(road==='high')for(const g of pH)if(Math.abs(u-g)<.5)pads.push([len,0])}
+  if(k){const inner=(c%2===1)===(k.way==='up'),a=len;for(const p of k.K.P)add(p.x,p.y);if(inner)zones.push([a,len,+(process.env.SAND||.9)]);else for(let q=0;q<+(process.env.LP||1);q++)pads.push([a+10+q*70,0]);u=k.to+1;join=k;road=road==='high'?'low':'high'}}
+ const n=Math.round(len/1.475),E=even(soften(P,3),n).slice(0,n);return{pts:E.map(p=>[p.x,-p.y]),pads,zones,len}}
+(async()=>{const conv=C=>C.slice(0,-1).map(c=>[c[0],-c[1],c[2]||0,0]),A=lap('high'),B=lap('low');
+ const jobs=[{name:'stay high',C:conv(P.HC),cuts:[],pads:pH.map(x=>[x,0])},{name:'stay low',C:conv(P.LC),cuts:[],pads:[]},{name:'outer 4',C:{pts:A.pts},cuts:[],pads:A.pads,zones:A.zones},{name:'inner 4',C:{pts:B.pts},cuts:[],pads:B.pads,zones:B.zones}];
+ const r=await drive(jobs,{kinds:(process.env.KINDS||'good,plain').split(','),laps:2});for(const q of r)console.log(q.name.padEnd(10),q.kind.padEnd(6),'length',q.len.toFixed(0),'laps',q.laps.map(x=>x.toFixed(2)).join(' '),'pads',jobs.find(j=>j.name===q.name).pads.length,'drifting',q.drift.toFixed(1),'boosting',q.boost.toFixed(1),'off the road',q.wide.toFixed(1))})().catch(e=>{console.log(e);process.exit(1)});

@@ -1,0 +1,5 @@
+// how far apart the ways are on the same side of a road, and where every gate and join lies. node gaps.js best-w.json
+const fs=require('fs'),{plan,cuts}=require('./fit.js'),{links}=require('./links.js');const f=process.argv[2],P=plan(JSON.parse(fs.readFileSync(f)).v),Q=cuts(P),adj={};for(const n of fs.readdirSync('.'))if(n.startsWith(f.replace('.json','-pick-')))for(const[k,a,b]of JSON.parse(fs.readFileSync(n)))adj[k]=[a,b];const R=links(P,{adj});
+const ev={high:[],low:[]};for(const k of R.links){const a=k.way==='down'?'high':'low',b=a==='high'?'low':'high',s=k.side>0?'right':'left ';ev[a].push([k.from,'way '+k.way+' '+k.c+' leaves on the '+s]);ev[b].push([k.to,'way '+k.way+' '+k.c+' joins  on the '+(k.side>0?'right':'left ')])}
+for(const r in ev){ev[r].sort((x,y)=>x[0]-y[0]);console.log(r,'road,',(r==='high'?Q.H:Q.L).len.toFixed(0),'m, middle of the lap at',(r==='high'?Q.h:Q.l)[5].toFixed(0));ev[r].forEach((e,i)=>console.log('   ',e[0].toFixed(0).padStart(5),e[1],i?'  (+'+(e[0]-ev[r][i-1][0]).toFixed(0)+' m)':''))}
+console.log(JSON.stringify(adj));
