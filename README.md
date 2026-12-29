@@ -4,7 +4,7 @@ A 3D kart racing game that runs in a phone or computer browser. Three laps, thre
 
 ## Play
 
-Open `index.html` in a browser. It needs an internet connection to load its 3D library and fonts. Keep the `art` folder beside it: it holds the picture of the clouds.
+Open `index.html` in a browser. It needs an internet connection to load its 3D library and fonts. Keep the `art` folder beside it: it holds the pictures of the skies.
 
 | | Phone | Keyboard |
 |---|---|---|
@@ -32,9 +32,9 @@ Drive through a striped ball to get one.
 ## Tracks
 
 - **Driftwood Beach**: the tide picks your road. Lap 1 is high tide: over two bridges and round Cockle Island, with waves to ride for speed. On lap 2 the sea drains away, and you race across the sea floor, through a coral garden and the inside of a wreck. On lap 3 the water comes back, the wreck floats, and you race over its deck. Hermit crabs in buckets and teapots live here.
-- **Snowdrift Peak**: the mountain remembers where you drove. Climb from the village at sunset, glide off the top, and land on an open slope of fresh snow three roads wide. Every kart, skier and snowball leaves a track, and tracks are fast, so everyone builds the quick line together. On lap 3 an avalanche chases you down the slope and wipes it all away. A yeti in a nightcap throws snowballs in his sleep.
-- **Lantern City**: race through a festival parade at night. Tuck in behind trams and floats for extra speed, or drive up over a float. Paper kites dive at the road with an item on their tails. On lap 3 a glowing paper whale comes down with its mouth open, and you race right through it. The way home goes down the wall of a round tower.
-- **Mossfall Temple**: wake a giant frog. Drift over whole rows of glowing stones for a push. On lap 2 the drums start, stone frogs leap across the road on the beat, and lily pads bounce you forward. On lap 3 the mossy hill in the lake stands up, and it was a frog all along: hit the middle of his tongue and he flings you over the canyon. Miss, and he swallows you for a second. There is still a broken bridge to jump and a waterfall to burst through.
+- **Snowdrift Peak**: the mountain remembers where you drove. Climb from the village at icy dawn, glide off the top, over a sea of cloud, and land on an open slope of fresh snow three roads wide. Every kart, skier and snowball leaves a track, and tracks are fast, so everyone builds the quick line together. On lap 3 an avalanche chases you down the slope and wipes it all away. A yeti in a nightcap throws snowballs in his sleep.
+- **Lantern City**: race through a festival parade on a rainy night, when the wet streets mirror every lantern. Tuck in behind trams and floats for extra speed, or drive up over a float. Paper kites dive at the road with an item on their tails. On lap 3 a glowing paper whale comes down with its mouth open, and you race right through it. The way home goes down the wall of a round tower.
+- **Mossfall Temple**: wake a giant frog in the morning mist. Drift over whole rows of glowing stones for a push. On lap 2 the drums start, stone frogs leap across the road on the beat, and lily pads bounce you forward. On lap 3 the mossy hill in the lake stands up, and it was a frog all along: hit the middle of his tongue and he flings you over the canyon. Miss, and he swallows you for a second. There is still a broken bridge to jump and a waterfall to burst through.
 
 Swipe the pictures on the main menu to pick one. The small button on a picture flips the track. Best laps are kept separately for each track.
 
@@ -74,4 +74,5 @@ Designs only change how a kart looks.
 18. Snowdrift Peak rebuilt around snow that remembers: tracks that get faster, ski racers, a sleepy yeti and an avalanche
 19. Lantern City rebuilt around its festival: trams and floats to tuck in behind, diving kites and a paper whale to drive through
 20. Mossfall Temple rebuilt around a giant frog: glowing stones to drift over, frogs that leap to the drums, lily pads and a tongue that throws you over the canyon
-21. Golden light: a new look for Driftwood Beach, the karts, the drivers, the effects and the menu, with a short fly-past before races and a bigger finish. The driving is unchanged. The other three tracks follow
+21. Golden light: a new look for Driftwood Beach, the karts, the drivers, the effects and the menu, with a short fly-past before races and a bigger finish. The driving is unchanged
+22. The new look on the other three tracks: icy dawn on Snowdrift Peak, a rainy night in Lantern City and morning mist at Mossfall Temple, each with its own fly-past. The driving is unchanged
