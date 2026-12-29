@@ -234,7 +234,7 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - Something changes every 5 to 8 seconds: a corner, a new view or a choice. Keep it that way.
 
 ## The look: Golden light
-The owner was shown three looks on the beach (hand-painted storybook, golden light, handmade miniature) and chose **golden light**. They played and approved Driftwood Beach (version 21, in the main game). Version 22 gives the other three maps the same look, each saved separately. The pages in `style-tests/` are for reference and are not part of the game. The tools that make the skies and the menu pictures are in `style-tests/tools/`.
+The owner was shown three looks on the beach (hand-painted storybook, golden light, handmade miniature) and chose **golden light**. They played and approved Driftwood Beach (version 21). Version 22 gave the other three maps the same look, and they said yes to adding it. All four are in the main game. The pages in `style-tests/` are for reference and are not part of the game. The tools that make the skies and the menu pictures are in `style-tests/tools/`.
 
 **In one line:** one low sun does all the work. Long soft shadows, light that glows through leaves, cloth, fur and water, shining paint, wet sand, warm light against cool shade.
 
@@ -372,6 +372,6 @@ Each map is its own world with its own way to race. Built one at a time, and all
    - Theme: mossy stone with glowing cracks. Two frog statues whose eyes light up at the start. Tree frogs that join the drums. Drums.
 
 ## Next steps, in order
-1. The owner plays Snowdrift Peak, Lantern City and Mossfall Temple in the new look (version 22) and says what to change. They are on the working branch and in a private preview, not in the main game yet
+1. Build Echo Canyon, a fifth map with two roads side by side that you switch between. First a drawing of both roads, then wait for the owner's OK
 2. See how it runs on the owner's iPhone, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
 3. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing
