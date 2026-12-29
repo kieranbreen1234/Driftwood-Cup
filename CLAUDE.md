@@ -67,7 +67,7 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - What you see is drawn from the same numbers: white is slow, blue is fast. Only the rows that changed are sent to the graphics chip.
 - **The story** (`peak`): lap 1 fresh snow, lap 2 the tracks get faster, lap 3 the avalanche. The board over the start line lights the picture that counts. The parts begin when the first kart starts a lap (`chap` and `story`, shared by all maps. `chapAt` is the moment).
 - **The avalanche** (`av`, `SLIDE`) breaks loose as the first kart jumps off the top on lap 3, 23 steps behind it, and rolls down at a little over plain road speed. Its arms run ahead along both sides, so whoever is in front sees it closing in. It wipes the tracks. Caught karts are carried as fast as the best track and shoved about (`inSlide`, `shove`). Nobody spins and drifts go on. It lies still once the last kart has left the slope. At 16% quicker than road it threw away everyone's lead, and winning became luck.
-- `veil` keeps its lumps away from the kart and the road just ahead of it. Without it they cover the whole screen.
+- `veil` keeps its lumps away from the kart, the road just ahead of it and the camera, also from behind. Without it they cover the whole screen.
 - **Ski racers** (`SKI`, `skiers`) depend only on the race clock. They can't be hit: they somersault over karts. On lap 1 their tracks are the first quick line. No more start once the horn has gone.
 - **The yeti** throws every 6.8 s (`YETI`), always to the same places. Eyes shut, always: waking a giant is the temple's story.
 - Rivals look for tracks (`tracks`, how keenly is `tracks` in `DIFF`; Easy 0). That must come before the lines that make them leave room, or they shove each other all the way down.
@@ -141,7 +141,7 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - Wave: rolls ahead for 2.7 s and pushes karts 2 to 3 m wide. It never spins anyone or ends a drift, and two can't stack.
 - Chances are in `pick()`: the leader gets things to protect a lead, the last kart gets things to catch up with. Adding an item makes coconuts rarer, so check the hits and win rates again.
 - Making an item look bigger must not change how close it has to be to hit.
-- Their shapes are in `ballG`, `cocoG`, `slickG`, `waveG` and `ringG`, one for each map. Those of the three newer maps are made when the map is first picked (`shapeOf`). What they are made of is in `SURF.thing`. You mostly see a wave from behind, so that side matters most. Keep a thrown or dropped item under about 3,500 triangles and a wave under 13,000.
+- Their shapes are in `ballG`, `cocoG`, `slickG`, `waveG` and `ringG`, one for each map. Those of the three newer maps are made when the map is first picked (`shapeOf`). What they are made of is in `SURF.thing`. You mostly see a wave from behind, so that side matters most, and its outline has to say what it is (a flat, striped back made the leaping frogs look like deck chairs. Knees out and eyes on top fixed it). Keep a thrown or dropped item under about 3,500 triangles and a wave under 13,000.
 
 ## Sound
 - All sound is made by the game itself, with no files. Effects are in `SFX`. Music and sound have separate switches (`mus` and `snd` in `dwc_pref`). If `mus` was never set, it copies `snd`.
