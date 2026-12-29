@@ -1831,13 +1831,18 @@ const RIM=[[6,0,0],[6,46.5,100],[14.1,107.5,50],[-175.4,151.7,56],[-253.5,127.2,
   [0,-1,702,805,[[-472.3,-220.2],[-460.7,-221.4],[-449,-222.2],[-437.3,-221.9],[-425.6,-220.9],[-414,-219.5],[-402.4,-218],[-390.8,-216.6],[-379.2,-215.1],[-367.6,-213.4],[-356.2,-210.9],[-345,-207.4]]],
   [1,1,735,819,[[-423.8,-158.1],[-411.7,-155.1],[-399.9,-151.2],[-387.9,-147.6],[-375.7,-145],[-363.3,-143.7],[-350.9,-142.7],[-338.5,-141.4]],32,10,30],
   [0,1,882,971,[[-222.7,-126.7],[-211,-124.9],[-199.2,-123.3],[-187.5,-121.9],[-175.8,-120.3],[-164.1,-118.4],[-152.4,-116.2],[-140.9,-113.6],[-129.4,-110.7]],36,10],
-  [1,-1,886,991,[[-208.1,-187.8],[-196,-187.9],[-184,-187.1],[-172.1,-185.1],[-160.3,-182.5],[-148.6,-179.7],[-136.8,-176.9],[-125.1,-174.2],[-113.3,-171.3],[-101.8,-167.7],[-90.7,-163],[-79.9,-157.7]],40,12]],
- // MEET: where the two run side by side, as places on the high road: just after the start, just before the finish, and both ends of the stretch halfway round. LW: half the width of a way. LANE: how far its middle lies from the middle of the road it runs beside
- MEET=[[6,52],[6,-52],[-607.4,-74],[-598.5,-146.5]],LW=6,LANE=HW+LW,
+  [1,-1,886,991,[[-208.1,-187.8],[-196,-187.9],[-184,-187.1],[-172.1,-185.1],[-160.3,-182.5],[-148.6,-179.7],[-136.8,-176.9],[-125.1,-174.2],[-113.3,-171.3],[-101.8,-167.7],[-90.7,-163],[-79.9,-157.7]],40,12],
+  // the last two are the risky shortcuts: narrow ways that come back to the road they left. A plank bridge inside the high road's last bend, and a slot through the rock inside the low road's first bend after halfway
+  [0,1,1006,1052,[[-50.2,-116.2],[-43.7,-112.4],[-36.8,-109.1],[-30,-105.6],[-23.5,-101.7],[-17.4,-97.2],[-11.7,-92.1]],30,20,15],
+  [1,1,588,660,[[-583.1,-121.5],[-578.8,-127.9],[-573.3,-133.2],[-566.7,-137.4],[-559.5,-140.1],[-551.9,-141.2],[-544.2,-140.5]],30,20,15]],
+ // MEET: where the two run side by side, as places on the high road: just after the start, just before the finish, and both ends of the stretch halfway round. LW: half the width of a way. SLIM: the same for a shortcut. LANE: how far the middle of a way lies from the middle of the road it runs beside
+ MEET=[[6,52],[6,-52],[-607.4,-74],[-598.5,-146.5]],LW=6,SLIM=2.8,LANE=HW+LW,
  // speed pads and rows of items on each road
- CPADS=[[[120,0],[196,1],[340,-1],[478,0],[598,0],[704,0],[860,0],[1000,0]],[[345,-1.5],[400,3],[862,0]],[[190,0],[232,0]],[],[],[[385,0],[425,0]],[[730,0],[770,0]],[],[],[[915,0],[955,0]]].map(q=>q.map(([s,l])=>({s,l}))),CROWS=[],
+ CPADS=[[[120,0],[196,1],[340,-1],[478,0],[598,0],[704,0],[860,0],[932,0]],[[345,-1.5],[400,3],[862,0]],[[190,0],[232,0]],[],[],[[385,0],[425,0]],[[730,0],[770,0]],[],[],[[915,0],[955,0]],[[1024,0]]].map(q=>q.map(([s,l])=>({s,l}))),CROWS=[],
  // PACE: how quick each road is by itself, so that both take the same time when they are driven well. The high one is firm rock (from step to step), the low one river sand that pays in drift boosts. Then the eight ways: soft sand where a way is shorter
- PACE=[[[0,1.07],[120,1.06],[210,1.05],[250,1.02],[300,1.01],[400,1.01],[470,1.0],[520,1.07],[620,1.07],[700,1.05],[800,1.01],[935,1.01],[1000,1.05]],0.985,1.02,.93,.91,1.02,1.02,.92,.9,1.02];
+ PACE=[[[0,1.07],[120,1.06],[210,1.05],[250,1.02],[300,1.01],[400,1.01],[470,1.0],[520,1.07],[620,1.07],[700,1.05],[800,1.01],[935,1.01],[1000,1.05]],0.985,1.02,.93,.91,1.02,1.02,.92,.9,1.02,1.1,.985];
+// which of the two roads a way leads to, and half the width of a road
+const leads=c=>c<2?c:c>9?LINKS[c-2][0]:1-LINKS[c-2][0],halfOf=c=>c<2?HW:c>9?SLIM:LW;
 function echoPlan(){const H0=fromCorners(RIM.map(q=>[...q,0])),L0=fromCorners(RIVER.map(q=>[...q,0])),HT=H0.N*H0.DS,LT=L0.N*L0.DS,
   // a smooth line through points that lie ds apart. Gives the spot u metres along it
   curve=(P,ds,shut)=>{const n=P.length,g=shut?i=>P[(i%n+n)%n]:i=>P[clamp(i,0,n-1)];return u=>{const f=u/ds,i=Math.floor(f),t=f-i,[a,b,c,d]=[-1,0,1,2].map(j=>g(i+j)),q=k=>b[k]+.5*t*(c[k]-a[k]+t*(2*a[k]-5*b[k]+4*c[k]-d[k]+t*(3*(b[k]-c[k])+d[k]-a[k])));return{x:q('x'),z:q('z')}}},
@@ -1853,47 +1858,51 @@ function echoPlan(){const H0=fromCorners(RIM.map(q=>[...q,0])),L0=fromCorners(RI
   spread=U=>{const v=S.slice(1).map((s,i)=>(U[i+1]-U[i])/(s-S[i])),w=S.map((_,i)=>{const a=v[(i+m-1)%m],b=v[i%m];return 2*a*b/(a+b)}),o=[];for(let k=0;k<m;k++)for(let i=S[k];i<S[k+1];i++){const L=S[k+1]-S[k],t=(i-S[k])/L,q=1-t;o.push(U[k]*(1+2*t)*q*q+U[k+1]*t*t*(3-2*t)+L*(w[k]*t*q*q-w[k+1]*t*t*q))}return o},
   A=dress(spread(K.map(k=>k[0])).map(hi),0,true),uL=spread(K.map(k=>k[1]));
  for(let i=0;i<n;i++)if(i<=S[1]||i>=S[8]||i>=S[4]&&i<=S[5])uL[i]=level(A[i],uL[i]);
- const R=[A,dress(uL.map(lo),0,true)],by=(p,d)=>({x:p.x+p.rx*LANE*d,z:p.z+p.rz*LANE*d});
+ const R=[A,dress(uL.map(lo),0,true)],by=(p,d)=>({x:p.x+p.rx*d,z:p.z+p.rz*d});
  // the ways. Up to step f each runs exactly beside the road it leaves, and from step t on exactly beside the one it joins
- for(const[a,d,f,t,P]of LINKS){const q=R[a],r=R[1-a],c=curve([by(q[f-8],d),by(q[f],d),...P.map(([x,z])=>({x,z})),by(r[t],d),by(r[t+8],d)],1),M=(P.length+1)*24,D=[0];
+ LINKS.forEach(([a,d0,f,t,P],k)=>{const q=R[a],r=R[leads(k+2)],d=d0*(HW+halfOf(k+2)),c=curve([by(q[f-8],d),by(q[f],d),...P.map(([x,z])=>({x,z})),by(r[t],d),by(r[t+8],d)],1),M=(P.length+1)*24,D=[0];
   for(let i=1;i<=M;i++){const x=c(1+(i-1)/24),y=c(1+i/24);D.push(D[i-1]+Math.hypot(x.x-y.x,x.z-y.z))}
-  let j=0;R.push(dress(q.map((p,i)=>{if(i<=f)return by(p,d);if(i>=t)return by(r[i],d);const u=(i-f)/(t-f)*D[M];while(D[j+1]<u)j++;return c(1+(j+(u-D[j])/(D[j+1]-D[j]))/24)}),0,true))}
+  let j=0;R.push(dress(q.map((p,i)=>{if(i<=f)return by(p,d);if(i>=t)return by(r[i],d);const u=(i-f)/(t-f)*D[M];while(D[j+1]<u)j++;return c(1+(j+(u-D[j])/(D[j+1]-D[j]))/24)}),0,true))});
  // heights: straight lines between these places, then smoothed. Where the roads lie side by side they are the same. A way goes from the height of one road to that of the other
  const heights=K=>{K=[...K,[n+K[0][0],K[0][1]]];let j=0;return blur(Array.from({length:n},(_,i)=>{const s=i<K[0][0]?i+n:i;while(s>=K[j+1][0])j++;while(s<K[j][0])j--;return lerp(K[j][1],K[j+1][1],(s-K[j][0])/(K[j+1][0]-K[j][0]))}),7)},
   Y=[heights([[62,4.4],[125,10],[219,10],[300,11],[402,10],[465,10],[530,4.4],[636,4.4],[698,10],[762,10],[850,11],[935,10],[990,10],[1050,4.4]]),heights([[62,4.4],[108,1.3],[160,1.9],[219,1.2],[300,2.2],[402,1.2],[492,1.4],[530,4.4],[636,4.4],[682,1.3],[762,1.2],[850,2.2],[935,1.2],[1012,1.4],[1050,4.4]])];
- for(const[a,d,f,t]of LINKS)Y.push(Y[a].map((y,i)=>lerp(y,Y[1-a][i],tip((i-f-3)/(t-f-6)))));
+ LINKS.forEach(([a,,f,t],k)=>Y.push(Y[a].map((y,i)=>lerp(y,Y[leads(k+2)][i],tip((i-f-3)/(t-f-6))))));
  const roads=R.map((PT,c)=>{const h=hills({Y:Y[c],N:n,DS:ds});return{N:n,DS:ds,PT,HILL:true,JUMPS:[],high:s=>h(s,false),grade:s=>h(s,true),PADS:CPADS[c]||[],ROWS:CROWS[c]||[],PIECES:{HALLS:c?[]:[X[0],X[1],X[2],X[3]].map((_,i)=>S[[2,3,6,7][i]]).map(s=>({s:s-16,e:s+16,deck:1}))}}}),main=roads[0];
  // how far to the right of point i of one road another road lies, straight across. Not a number if it isn't there
  const across=(P,i,Q)=>{const p=P[i],u=j=>{const q=Q[mod(j)];return(q.x-p.x)*p.tx+(q.z-p.z)*p.tz};let b=NaN;for(let j=i-9;j<i+9;j++){const a=u(j),c=u(j+1);if(a<=0&&c>0){const x=Q[mod(j)],y=Q[mod(j+1)],t=-a/(c-a),l=(lerp(x.x,y.x,t)-p.x)*p.rx+(lerp(x.z,y.z,t)-p.z)*p.rz;if(!(Math.abs(l)>Math.abs(b)))b=l}}return b};
  // edges, limits, the rock between two roads, and who lies beside whom
- main.trim=q0=>{const L=roads.map((r,c)=>c?r.LAY:q0),V=2.8,half=c=>c>1?LW:HW,z=v=>new Float64Array(n).fill(v);
-  L.forEach((q,c)=>{const h=half(c);q.odd.fill(1);q.t=[0,1].map(()=>new Int8Array(n).fill(-1));q.o=[z(0),z(0)];q.b=[z(-99),z(99)];q.own=[z(-h),z(h)];for(let i=0;i<n;i++){q.eL[i]=-h;q.eR[i]=h;q.wL[i]=Math.max(q.wL[i],-h-V);q.wR[i]=Math.min(q.wR[i],h+V)}});
+ main.trim=q0=>{const L=roads.map((r,c)=>c?r.LAY:q0),V=2.8,z=v=>new Float64Array(n).fill(v),room0=c=>c>9?.3:V;
+  L.forEach((q,c)=>{const h=halfOf(c),V=room0(c);q.odd.fill(1);q.t=[0,1].map(()=>new Int8Array(n).fill(-1));q.o=[z(0),z(0)];q.b=[z(-99),z(99)];q.own=[z(-h),z(h)];for(let i=0;i<n;i++){q.eL[i]=-h;q.eR[i]=h;q.wL[i]=Math.max(q.wL[i],-h-V);q.wR[i]=Math.min(q.wR[i],h+V)}});
   const E=q=>[q.eL,q.eR],W=q=>[q.wL,q.wR];
   // a stretch where two roads lie side by side with nothing between them: q on side d of p, from step a to step b. ra, rb: rock ends at a, rock begins at b. grow: for a way, how much of its lane is there yet, from 0 to 1
-  const beside=(p,q,d,a,b,ra,rb,grow)=>{const P=L[p],Q=L[q],s=d>0?1:0,r=1-s,D=k=>d*across(R[p],mod(k),R[q]),D2=k=>-d*across(R[q],mod(k),R[p]),ok=k=>D(k)<34&&D2(k)<34,rock=k=>Math.max(ra?a-k:-99,rb?k-b:-99),
+  const beside=(p,q,d,a,b,ra,rb,grow,until)=>{const P=L[p],Q=L[q],w=halfOf(q),Vq=room0(q),s=d>0?1:0,r=1-s,D=k=>d*across(R[p],mod(k),R[q]),D2=k=>-d*across(R[q],mod(k),R[p]),ok=k=>D(k)<34&&D2(k)<34,rock=k=>Math.max(ra?a-k:-99,rb?k-b:-99),
     set=(q,s,i,x)=>{q[s][i]=(s?1:-1)*x};let e0=a,e1=b;while(ok(e0-1)&&a-e0<30)e0--;while(ok(e1+1)&&e1-b<30)e1++;
-   // how far karts can go beside the rock: right at its tip a little less than the edge of the road
-   const far2=(c,o,k)=>{const p=R[c][mod(k)];let b=1e9;for(let j=k-25;j<=k+25;j++){const q=R[o][mod(j)];b=Math.min(b,(q.x-p.x)**2+(q.z-p.z)**2)}return Math.sqrt(b)},room=(w,s,k,x,h)=>set(w,s,mod(k),Math.min(Math.abs(w[s][mod(k)]),(grow?h:Math.min(h,x/2))+Math.min(V+NEAR,.35*Math.max(0,x-h-(grow?HW+LW-h:HW)))-NEAR));
-   for(let k=e0-40;k<=e1+40;k++)if(rock(k)>=-4){room(W(P),s,k,far2(p,q,k),HW);room(W(Q),r,k,far2(q,p,k),grow?LW:HW)}
-   for(let k=e0;k<=e1;k++){const u=rock(k),i=mod(k),x=D(k),y=D2(k),hp=grow?HW:Math.min(HW,x/2),hq=grow?LW:Math.min(HW,y/2),lane=grow?2*LW*grow(k):0,last=u>0&&(k===e0||k===e1),far=u>-4,inP=far?Math.abs(W(P)[s][i])+NEAR:hp,inQ=far?Math.abs(W(Q)[r][i])+NEAR:hq;
+   // how far karts can go beside the rock: a little less than the edge of the road. Near its tip only iG counts, which pushes them off it gradually
+   const far2=(c,o,k)=>{const p=R[c][mod(k)];let b=1e9;for(let j=k-25;j<=k+25;j++){const q=R[o][mod(j)];b=Math.min(b,(q.x-p.x)**2+(q.z-p.z)**2)}return Math.sqrt(b)},room=(g,s,k,x,h,V)=>set(g,s,mod(k),Math.min(Math.abs(g[s][mod(k)]),(grow?h:Math.min(h,x/2))+Math.min(V+NEAR,.35*Math.max(0,x-h-(grow?HW+w-h:HW)))-NEAR));
+   for(let k=e0-40;k<=e1+40;k++)if(rock(k)>=-4&&!(grow&&(ra?k<until+7:k>until-7))){room(W(P),s,k,far2(p,q,k),HW,V);room(W(Q),r,k,far2(q,p,k),grow?w:HW,Vq)}
+   for(let k=e0;k<=e1;k++){const u=rock(k),i=mod(k),x=D(k),y=D2(k),hp=grow?HW:Math.min(HW,x/2),hq=grow?w:Math.min(HW,y/2),lane=grow?2*w*grow(k):0,last=u>0&&(k===e0||k===e1),far=u>-4,inP=far?Math.abs(W(P)[s][i])+NEAR:hp,inQ=far?Math.abs(W(Q)[r][i])+NEAR:hq;
     // the rock, as each of the two sees it
-    const v=[d*inP,d*(x-inQ)].sort((a,b)=>a-b),w=[-d*inQ,-d*(y-inP)].sort((a,b)=>a-b),g=last?0:NEAR*clamp((u+4)/11,0,1);if(far||!(P.iL[i]||P.iR[i])){P.iG[i]=g;P.iL[i]=v[0];P.iR[i]=v[1]}if(far||!(Q.iL[i]||Q.iR[i])){Q.iG[i]=g;Q.iL[i]=w[0];Q.iR[i]=w[1]}
-    if(grow){set(E(Q),s,i,lane-LW);set(W(Q),s,i,lane-LW+V);set(Q.own,s,i,lane-LW)}else set(P.own,s,i,hp);if(!grow)set(Q.own,r,i,hq);else if(ra&&!last)set(Q.own,r,i,y+HW);
+    const v=[d*inP,d*(x-inQ)].sort((a,b)=>a-b),v2=[-d*inQ,-d*(y-inP)].sort((a,b)=>a-b),g=last?0:NEAR*clamp((u+4)/11,0,1);if(far||!(P.iL[i]||P.iR[i])){P.iG[i]=g;P.iL[i]=v[0];P.iR[i]=v[1]}if(far||!(Q.iL[i]||Q.iR[i])){Q.iG[i]=g;Q.iL[i]=v2[0];Q.iR[i]=v2[1]}
+    if(grow){set(E(Q),s,i,lane-w);set(W(Q),s,i,lane-w+Vq);set(Q.own,s,i,lane-w)}else set(P.own,s,i,hp);if(!grow)set(Q.own,r,i,hq);else if(ra&&!last)set(Q.own,r,i,y+HW);
     // the whole strip of road, both halves of it
-    if(!last){set(E(Q),r,i,y+HW);set(W(Q),r,i,y+HW+V);const e=grow?x-LW+lane:x+HW;set(E(P),s,i,Math.max(Math.abs(E(P)[s][i]),e));set(W(P),s,i,Math.max(far?0:Math.abs(W(P)[s][i]),e+V))}
+    if(!last){set(E(Q),r,i,y+HW);set(W(Q),r,i,y+HW+V);const e=grow?x-w+lane:x+HW;if(!grow||lane>.01||far){set(E(P),s,i,Math.max(Math.abs(E(P)[s][i]),e));set(W(P),s,i,Math.max(far?0:Math.abs(W(P)[s][i]),e+(grow?Vq:V)))}}
     // who lies beside whom, how far away, and where the line between them is. Past the tip of the rock it counts only while the two still run the same way, so that nobody's place round the lap changes as they cross
     // Karts, rivals and items change road only when they are well over the line (2 m, less near the rock), so nobody does so by scraping along it
-    const thin=grow&&lane<3,m=.25+(grow?ra?0:1.75:1)*clamp((-u-4)/11,0,1);if(u<(grow?9:3)){Q.t[r][i]=p;Q.o[r][i]=-d*y;Q.b[r][i]=thin?d*99:-d*(hq+(y-hp-hq)/2+m);if(!thin&&!(grow&&2*LW*grow(k-4)<3&&rb)){P.t[s][i]=q;P.o[s][i]=d*x;P.b[s][i]=grow&&ra?d*99:d*(hp+(x-hp-hq)/2+m)}}}};
-  let z1=S[1],z0=S[8],y0=S[4],y1=S[5];const wide=i=>across(A,mod(i),R[1]);while(wide(z1)<13.5)z1++;while(wide(z0)<13.5)z0--;while(wide(y0)<13.5)y0--;while(wide(y1)<13.5)y1++;
+    const wide=Math.min(3,w),thin=grow&&lane<wide,m=.25+(grow?ra?0:1.75:1)*clamp((-u-4)/11,0,1);if(u<(grow?q>9?5:9:3)){Q.t[r][i]=p;Q.o[r][i]=-d*y;Q.b[r][i]=thin?d*99:-d*(hq+(y-hp-hq)/2+m);if(!thin&&!(grow&&2*w*grow(k-4)<wide&&rb)){P.t[s][i]=q;P.o[s][i]=d*x;P.b[s][i]=grow&&ra?d*99:d*(hp+(x-hp-hq)/2+m)}}}};
+  let z1=S[1],z0=S[8],y0=S[4],y1=S[5];const slant=u=>{u=clamp(u,0,1);const e=.15,q=1/(2*e*(1-e));return u<e?u*u*q:u>1-e?1-(1-u)**2*q:(u-e/2)/(1-e)},wide=i=>across(A,mod(i),R[1]);while(wide(z1)<13.5)z1++;while(wide(z0)<13.5)z0--;while(wide(y0)<13.5)y0--;while(wide(y1)<13.5)y1++;
   roads.twin.meet=[[z0-n,z1],[y0,y1]];
   beside(0,1,1,z0-n,z1,true,true);beside(0,1,1,y0,y1,true,true);
-  LINKS.forEach(([a,d,f,t,,o=50,w=17,z=36],k)=>{beside(a,k+2,d,f-o,f,false,true,i=>sst(f-o,f-w,i));beside(1-a,k+2,d,t,t+z,true,false,i=>1-sst(t+4,t+z,i))});
+  LINKS.forEach(([a,d,f,t,,o=50,w=17,z=36],k)=>{beside(a,k+2,d,f-o,f,false,true,i=>sst(f-o,f-w,i),t);beside(leads(k+2),k+2,d,t,t+z,true,false,k>7?i=>1-slant((i-t-3)/(z-3)):i=>1-sst(t+4,t+z,i),f);
+   // a shortcut comes back where the rock between the two roads runs to a point, so its lane pushes that rock aside
+   if(k>7){const P=L[a];for(let i=t+4;i<=t+z;i++)if(P.iR[i]-P.iL[i]>.1){const x=HW+2*SLIM*(1-slant((i-t-3)/(z-3)))+.3+NEAR;if(d>0){P.iL[i]=Math.max(P.iL[i],x);P.iR[i]=Math.max(P.iR[i],x+.5)}else{P.iR[i]=Math.min(P.iR[i],-x);P.iL[i]=Math.min(P.iL[i],-x-.5)}}}});
   // anywhere else a way isn't a road at all: whoever is still on it is handed to the road beside it
-  LINKS.forEach(([a,d,f,t,,o=50,,z=36],k)=>{const Q=L[k+2],s=d>0?0:1;for(let i=0;i<n;i++)if(i<f-o||i>t+z){Q.t[s][i]=i<f?a:1-a;Q.o[s][i]=-d*LANE;Q.b[s][i]=d*99}});
+  LINKS.forEach(([a,d,f,t,,o=50,,z=36],k)=>{const Q=L[k+2],s=d>0?0:1;for(let i=0;i<n;i++)if(i<f-o||i>t+z){Q.t[s][i]=i<f?a:leads(k+2);Q.o[s][i]=-d*(HW+halfOf(k+2));Q.b[s][i]=d*99}});
+  // where one of the two roads gets narrower, it does so little by little: at most this much a step
+  for(const q of[L[0],L[1]])for(const s of[0,1]){const w=W(q)[s],o=s?1:-1,far=i=>{const e=s?q.iL[i]:-q.iR[i];return q.iG[i]>.01&&e>0?Math.min(Math.abs(w[i]),e-q.iG[i]):Math.abs(w[i])};for(let i=2*n-1;i>=0;i--){const j=i%n,m=far((j+1)%n)+.6;if(q.t[s][j]<0&&q.iG[j]<=.01&&Math.abs(w[j])>m)w[j]=o*m}}
   // nowhere does a road reach further than karts can go beside it
   for(const q of L)for(const s of[0,1])for(let i=0;i<n;i++){const o=s?1:-1,w=Math.abs(W(q)[s][i])+NEAR;E(q)[s][i]=o*Math.min(Math.abs(E(q)[s][i]),w);q.own[s][i]=o*Math.min(Math.abs(q.own[s][i]),w)}};
  // how quick each road is by itself (PACE). A way starts out as quick as the road it leaves and ends as quick as the one it joins
- {const q=[heights(PACE[0]),Array(n).fill(PACE[1])];LINKS.forEach(([a,,f,t],k)=>q.push(q[a].map((v,i)=>lerp(lerp(v,PACE[k+2],sst(f-2,f+6,i)),q[1-a][i],sst(t-6,t+2,i)))));roads.forEach((r,c)=>r.pace=Float32Array.from(q[c]))}
+ {const q=[heights(PACE[0]),Array(n).fill(PACE[1])];LINKS.forEach(([a,,f,t],k)=>q.push(q[a].map((v,i)=>lerp(lerp(v,PACE[k+2],sst(f-2,f+6,i)),q[leads(k+2)][i],sst(t-6,t+2,i)))));roads.forEach((r,c)=>r.pace=Float32Array.from(q[c]))}
  main.roads=roads;roads.twin={cross:S.filter((_,i)=>[2,3,6,7].includes(i))};roads.slice(1).forEach(form);return main}
 // a rope or net along one side (d: -1 left, 1 right) just outside where karts can go. lo and hi: its height, and dip: how much it hangs between posts, which stand every 4 steps
 // a rope with little flags from post to post, all along both edges. C: the colours of the flags
@@ -3086,7 +3095,7 @@ function canyon(){const M=(c,o={})=>new T.MeshBasicMaterial({color:c,side:T.Doub
  const strip2=(f,a,b,mat,y)=>{const v=[],ix=[];for(let i=a;i<=b;i++){const g=high(i)+y;for(const l of f(((i%N)+N)%N)){const p=at(i,l);v.push(p.x,g,p.z)}if(i<b){const k=(i-a)*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}}W.add(new T.Mesh(geoOf(v,null,null,ix),mat))},
   wall=(f,a,b,mat,h)=>{const v=[],ix=[];let n=0,on=false;for(let i=a;i<=b;i++){const l=f(((i%N)+N)%N);if(l==null){on=false;continue}const p=at(i,l),g=high(i);v.push(p.x,g-3,p.z,p.x,g+h,p.z);if(on){const k=n*2;ix.push(k-2,k-1,k,k-1,k+1,k)}n++;on=true}if(ix.length)W.add(new T.Mesh(geoOf(v,null,null,ix),mat))};
  W.add(new T.Mesh(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2).translate(-300,-9,0),M(0xc98a5e)));
- for(let c=0;c<10;c++){onto(c);const q=LAY,[a,b]=c<2?[0,N]:[LINKS[c-2][2]-(LINKS[c-2][5]||50),LINKS[c-2][3]+36];strip2(i=>[q.own[0][i],q.own[1][i]],a,b,M(cols[c]),.02+c*.004);
+ for(let c=0;c<ROADS.length;c++){onto(c);const q=LAY,[a,b]=c<2?[0,N]:[LINKS[c-2][2]-(LINKS[c-2][5]||50),LINKS[c-2][3]+(LINKS[c-2][7]||36)];strip2(i=>[q.own[0][i],q.own[1][i]],a,b,M(cols[c]),.02+c*.004);
   for(const s of[0,1]){strip2(i=>[q.own[s][i]-.25,q.own[s][i]+.25],a,b,M(0xffffff),.06);if(!s&&PADS.length)W.add(pads(PADS));wall(i=>{const w=(s?q.wR:q.wL)[i],free=q.t[s][i]>=0&&Math.abs(q.b[s][i])<90&&q.iG[i]<.4;return free?null:Math.abs(w)>13?(s?q.iL[i]:q.iR[i]):w+(s?NEAR:-NEAR)},a,b,M(s?0xa5603c:0xb56a42,{transparent:true,opacity:.8}),1.2)}
   strip2(i=>[-.2,.2],a,b,M(0xffe08a),.05)}
  onto(0)}
@@ -3784,9 +3793,11 @@ function ride(k,dt){if(k.auto)fall(k,dt);
  const p=PT[k.idx],m=grade(s)*(up?.7:1),n=k.rise?k.rise*.9:k.air?clamp((k.vy+gv)/Math.max(k.v,10)*.5,-.3,.3):0,q=ease(k.air?3.5:up?6:15,dt); // nose follows the flight, then the slope
  k.tx+=((k.air?n*Math.sin(k.mv):m*p.tx)-k.tx)*q;k.tz+=((k.air?n*Math.cos(k.mv):m*p.tz)-k.tz)*q;
  k.sqv+=(-190*k.sq-19*k.sqv)*dt;k.sq=clamp(k.sq+k.sqv*dt,-.16,.08)}
+// somebody who means to take a shortcut has only a short lane to get into it. So while it is open beside them, the help doesn't hold them back from the rock behind it, and only minds the lane's far edge
+function intoGap(k,i){const L=LAY,d=k.side>0?1:0;if(!L.t||!k.side||L.t[d][i]<10||Math.abs(L.b[d][i])>90)return null;const g=strip1,a=d?L.own[0][i]:L.o[d][i]-SLIM,b=d?L.o[d][i]+SLIM:L.own[1][i];g.c=(a+b)/2;g.w=(b-a)/2;g.kept=false;return g}
 // steering help: look 0.6 s ahead, and if this much turning would leave the road, ease it back just enough
 function stayOn(k,want,p,i,c,ouch){let G=TUNE.guard[pref.help]*c*(k.dir||k.since<.7?1:.4+.6*Math.min(1,Math.abs(k.steer)*2.2));const a=wrap(p.h-k.mv);if(!G||ouch||k.v<8||Math.cos(a)<.3)return want;
- const t=.6,q=PT[(i+Math.round(k.v*.28/DS))%N].k*k.v;let m=k.lat+(k.v*Math.sin(a)+k.px*p.rx+k.pz*p.rz)*t;const g=keepTo(road(k.total+k.v*t/DS,m,strip1),k.total+k.v*t/DS,k.side),lim=g.w-Math.min(1.4,g.w*.35),f=2/(k.v*t*t);if(g.kept)G=TUNE.guard[2]*c;m-=g.c;const d=clamp(clamp(want,q+(-lim-m)*f,q+(lim-m)*f)-want,-G,G);
+ const t=.6,q=PT[(i+Math.round(k.v*.28/DS))%N].k*k.v;let m=k.lat+(k.v*Math.sin(a)+k.px*p.rx+k.pz*p.rz)*t;const g=intoGap(k,i)||keepTo(road(k.total+k.v*t/DS,m,strip1),k.total+k.v*t/DS,k.side),lim=g.w-Math.min(1.4,g.w*.35),f=2/(k.v*t*t);if(g.kept)G=TUNE.guard[2]*c;m-=g.c;const d=clamp(clamp(want,q+(-lim-m)*f,q+(lim-m)*f)-want,-G,G);
  want+=d;return k.dir?k.dir*Math.max(.26*c,want*k.dir):want}
 const bendAt=i=>{let q=0;for(let j=4;j<21;j+=2)q+=PT[(i+j)%N].k;return q/9}; // average bend over the next second or so
 /* ---------- the story of a race ---------- */

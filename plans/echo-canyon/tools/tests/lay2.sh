@@ -1,0 +1,2 @@
+# the numbers of the road's layout: bash lay2.sh road side from to
+node ev.js "(()=>{onto($1);const L=LAY,s=$2,o=[];for(let i=$3;i<$4;i++)o.push(i+': rock '+L.iL[i].toFixed(2)+' to '+L.iR[i].toFixed(2)+' gap '+L.iG[i].toFixed(2)+' beside '+L.t[s][i]+' at '+L.o[s][i].toFixed(2)+' border '+L.b[s][i].toFixed(2)+' limit '+(s?L.wR:L.wL)[i].toFixed(2)+' edge '+(s?L.eR:L.eL)[i].toFixed(2)+' own '+L.own[s][i].toFixed(2));return o.join('\n')})()" | sed 's/\\n/\n/g' | grep -v "^errors\|warning\|^\]"

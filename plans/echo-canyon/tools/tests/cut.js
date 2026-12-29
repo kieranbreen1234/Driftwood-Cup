@@ -1,0 +1,15 @@
+// a shortcut across the inside of a bend: node cut.js road side f t half need [stiff]
+const P=JSON.parse(require('fs').readFileSync(__dirname+'/pts.json','utf8').split('\n')[0]);
+const[c,d,f,t,h=2.8,need=13.4,pull=.02]=process.argv.slice(2).map(Number),q=P[c],n=q.length,L=8.6+h,by=(p,l)=>[p[0]+p[2]*l*d,p[1]+p[3]*l*d];
+const S=by(q[f],L),E=by(q[t],L),M=48,Q=[];{const a=q[f],b=q[t],D=Math.hypot(E[0]-S[0],E[1]-S[1]);for(let i=0;i<=M;i++){const u=i/M,A=2*u**3-3*u*u+1,B=u**3-2*u*u+u,C=1-A,G=u**3-u*u;Q.push([A*S[0]+B*D*a[4]+C*E[0]+G*D*b[4],A*S[1]+B*D*a[5]+C*E[1]+G*D*b[5]])}}
+const near=x=>{let b=1e9;for(let i=f-20;i<=t+20;i++){const p=q[(i+n)%n];b=Math.min(b,Math.hypot(p[0]-x[0],p[1]-x[1]))}return b},lerp=(a,b,t)=>a+(b-a)*t;
+const len=Q=>{let l=0;for(let i=1;i<Q.length;i++)l+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);return l};
+const kap=()=>Q.map((x,i)=>i<1||i>M-1?0:Math.hypot(Q[i-1][0]-2*x[0]+Q[i+1][0],Q[i-1][1]-2*x[1]+Q[i+1][1]));let WT=Q.map(()=>1);const POW=+(process.env.POW||0);
+for(let it=0;it<(POW?60000:30000);it++){if(POW&&it%200===0){const K=kap(),m=Math.max(...K)+1e-9;WT=K.map(k=>.12+.88*(k/m)**POW)}const D=len(Q)/M,F=Q.map(()=>[0,0]);Q[0]=S.slice();Q[M]=E.slice();const a=q[f],b=q[t];Q[1]=[S[0]+a[4]*D,S[1]+a[5]*D];Q[M-1]=[E[0]-b[4]*D,E[1]-b[5]*D];
+ for(let i=2;i<=M-2;i++)for(const k of[0,1])F[i][k]=-((Q[i-2][k]-2*Q[i-1][k]+Q[i][k])*WT[i-1]-2*(Q[i-1][k]-2*Q[i][k]+Q[i+1][k])*WT[i]+(Q[i][k]-2*Q[i+1][k]+Q[i+2][k])*WT[i+1])*.09+(Q[i-1][k]+Q[i+1][k]-2*Q[i][k])*pull;
+ if(it%4===0)for(let i=2;i<=M-2;i++){const u=Math.min(i,M-i)*D,g=lerp(L,need,(x=>x*x*(3-2*x))(Math.min(1,u/14)));let m=1e9,o;for(let j=f-14;j<=t+14;j++){const p=q[(j+n)%n],e=Math.hypot(p[0]-Q[i][0],p[1]-Q[i][1]);if(e<m){m=e;o=p}}if(m<g){const w=(g-m)*.35/m;F[i][0]+=(Q[i][0]-o[0])*w;F[i][1]+=(Q[i][1]-o[1])*w}}
+ for(let i=2;i<=M-2;i++){Q[i][0]+=F[i][0];Q[i][1]+=F[i][1]}
+ if(it%5===0){const u=[0];for(let i=1;i<=M;i++)u.push(u[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]));const T=u[M],R=[];let j=0;for(let i=0;i<=M;i++){const x=i/M*T;while(j<M-1&&u[j+1]<x)j++;const v=(x-u[j])/(u[j+1]-u[j]||1);R.push([lerp(Q[j][0],Q[j+1][0],v),lerp(Q[j][1],Q[j+1][1],v)])}for(let i=0;i<=M;i++)Q[i]=R[i]}}
+let main=0;for(let i=f;i<t;i++)main+=q[i][6];const l=len(Q);let R=1e9,sharp=0,turn=[];for(let i=3;i<=M-3;i+=1){const a=Math.atan2(Q[i][1]-Q[i-3][1],Q[i][0]-Q[i-3][0]),b=Math.atan2(Q[i+3][1]-Q[i][1],Q[i+3][0]-Q[i][0]),e=Math.atan2(Math.sin(b-a),Math.cos(b-a)),r=3*l/M/Math.abs(e);if(r<R){R=r;sharp=i/M}if(i%4===0)turn.push((e/(3*l/M)*1000*1).toFixed(0))}
+const o=[];const k=Math.round(l/8);for(let i=1;i<k;i++){const x=i/k*M,j=Math.floor(x),v=x-j;o.push([lerp(Q[j][0],Q[j+1][0],v),lerp(Q[j][1],Q[j+1][1],v)].map(z=>+z.toFixed(1)))}
+console.log(`road ${c} side ${d} ${f}..${t}: road ${main.toFixed(1)} m, shortcut ${l.toFixed(1)} m, saves ${(main-l).toFixed(1)} m (${((main-l)/26.5).toFixed(2)} s), tightest ${R.toFixed(0)} m at ${sharp.toFixed(2)}, off the road's middle ${[.1,.2,.3,.4,.5,.6,.7,.8,.9].map(u=>near(Q[Math.round(u*M)]).toFixed(1)).join(' ')}`);console.log('  bend per km',turn.join(' '));if(process.env.OUTP)console.log(JSON.stringify(o));
