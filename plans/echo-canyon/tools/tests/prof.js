@@ -1,0 +1,9 @@
+// what a driver does on one lap: drifts, boosts, pads. node prof.js plan kind
+const{open,S}=require('../t/lib');(async()=>{const[,,nm='high',kind='good']=process.argv;
+ const{b,p,errs}=await open(process.env.GAMEF||__dirname+'/w.html',{pref:{who:0,cls:1,help:+(process.env.HELP||2),diff:1,sens:100,tight:100,swap:false,snd:false,track:4,flip:process.env.FLIP==='1'},store:{coach2:9,won:[true,true,true]}});
+ for(const f of['/t/bot13.js','/t/drivers.js'])await p.addScriptTag({path:S+f});await p.evaluate(q=>{__ev(q)},require('fs').readFileSync(__dirname+'/bot24.js','utf8'));
+ const PL={high:{start:0,half:0,take:'none'},low:{start:1,half:1,take:'none'},allH:{start:0,half:null,take:'all'},allL:{start:1,half:null,take:'all'}};
+ const r=await p.evaluate(([W,kind,old])=>{const d=driftwood,out=[];d.hold=true;__seed(17);d.useTrack(4,__ev('pref.flip'));d.setup('race');for(const k of[...d.all])if(!k.you)d.all.splice(d.all.indexOf(k),1);window.__thr=W&&W.thr||null;const go=old?__driver(d,kind):__twin(kind,W);window.__nostart=true;const k=d.me;let n=0,ld=0,ds=0,lv=0,lb=0,t0=0,boost=0,dr=0,lat=0;
+   while(k.laps.length<2&&n<60*60*5){k.item=null;k.roll=0;go();d.run(1/60);n++;if(k.laps.length!==1)continue;if(!t0)t0=n;const s=k.total-1113;if(k.dir&&!ld)ds=s;if(k.dir)lv=k.lvl;if(!k.dir&&ld)out.push('drift '+(ld>0?'R':'L')+' '+ds.toFixed(0)+'-'+s.toFixed(0)+' level '+lv);ld=k.dir;if(k.boost>lb+.05)out.push('boost '+k.boost.toFixed(2)+' at '+s.toFixed(0)+' lat '+k.lat.toFixed(1)+' road '+k.c);lb=k.boost;if(k.boost>0)boost++;if(k.dir)dr++}
+   out.push('lap '+k.laps[1].toFixed(2)+', drifting '+(dr/60).toFixed(1)+' s, boosting '+(boost/60).toFixed(1)+' s');return out},[PL[nm],kind,!!process.env.OLDBOT]);
+ console.log(r.join('\n'));await b.close()})().catch(e=>{console.log('FAILED',e.message.slice(0,1200));process.exit(1)});

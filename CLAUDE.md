@@ -372,6 +372,6 @@ Each map is its own world with its own way to race. Built one at a time, and all
    - Theme: mossy stone with glowing cracks. Two frog statues whose eyes light up at the start. Tree frogs that join the drums. Drums.
 
 ## Next steps, in order
-1. Build Echo Canyon, a fifth map with two roads side by side that you switch between. The drawing of both roads is made and lies in `plans/echo-canyon/`, with the measured shape and how to build it in `notes.md` there. Wait for the owner's OK before building
+1. Build Echo Canyon, a fifth map with two roads side by side that you switch between. The owner said yes to the drawing in `plans/echo-canyon/`. It is being built on the working branch: the plain roads and the switching are in the game and tested, next come the wind, shortcuts, items and rivals, then the look. Ask the owner before adding it to the main game
 2. See how it runs on the owner's iPhone, and adjust High and Low if needed. It has only been measured on a computer without a graphics chip
 3. Switch on shared best times and racing friends (both built, waiting for the owner's Firebase project), then check them against the real thing

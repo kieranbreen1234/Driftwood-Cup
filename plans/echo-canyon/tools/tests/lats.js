@@ -1,0 +1,7 @@
+// where on the road each driver is, every few steps, on a lap that stays on one road
+const{open,S}=require('../t/lib');(async()=>{const nm=process.argv[2]||'high',ev=+(process.argv[3]||10);
+ const{b,p,errs}=await open(process.env.GAMEF||__dirname+'/w.html',{pref:{who:0,cls:1,help:2,diff:1,sens:100,tight:100,swap:false,snd:false,track:4},store:{coach2:9,won:[true,true,true]}});
+ for(const f of['/t/bot13.js','/t/drivers.js'])await p.addScriptTag({path:S+f});await p.evaluate(q=>{__ev(q)},require('fs').readFileSync(__dirname+'/bot24.js','utf8'));
+ const PL={high:{start:0,half:0,take:'none'},low:{start:1,half:1,take:'none'},allH:{start:0,half:null,take:'all'},allL:{start:1,half:null,take:'all'}};
+ const r=await p.evaluate(([W,ev])=>{const d=driftwood,T={};d.hold=true;d.useTrack(4,false);for(const kind of['good','mid','plain']){__seed(17);d.setup('race');for(const k of[...d.all])if(!k.you)d.all.splice(d.all.indexOf(k),1);const go=__twin(kind,W);window.__nostart=true;const k=d.me;let n=0,last=-1;while(k.laps.length<2&&n<60*60*5){k.item=null;k.roll=0;go();d.run(1/60);n++;if(k.laps.length!==1)continue;const s=Math.floor((k.total-1113)/ev);if(s!==last){last=s;(T[s*ev]=T[s*ev]||[]).push([k.c,k.lat.toFixed(1),(1/d.at(k.total).k).toFixed(0)])}}}return T},[PL[nm],ev]);
+ console.log(Object.entries(r).map(([s,a])=>s+': '+a.map(q=>(q[0]>1||q[0]!==(nm==='low'?1:0)?'['+q[0]+']':'')+q[1]).join(' ')+' (r '+(Math.abs(a[0][2])>400?'-':a[0][2])+')').join(' | '));await b.close()})().catch(e=>{console.log('FAILED',e.message.slice(0,1200));process.exit(1)});
