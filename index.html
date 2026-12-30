@@ -3498,16 +3498,17 @@ function dilloG(){const n=48,v=[],c=[],ix=[],A=new T.Color(0xd9893a),B=new T.Col
   for(const[x,y,r]of[[.33,-.28,-.5],[.06,-.42,-.1]]){e(0xc48148,x,y,.66,.15,.11,.13,r);for(const q of[-.07,.02,.10])e(0xfff0d0,x-.13+q*.2,y-.03+q*.9*.6,.72,.05,.028,.03,r,PAINT,dot)}
   L.push(K(P(tubeG([[.55,-.16,d*.70],[.46,-.40,d*.74],[.24,-.58,d*.74],[-.06,-.62,d*.72],[-.30,-.54,d*.70]],u=>lerp(.12,.03,u),6),0x8a4a24),FUR))}return merge(L)}
 // everything that moves in the canyon: the wind and the weather, the goat on the plank bridge and the armadillos in the mouth of the slot. bank: where goats that only look on can stand
-function canyonLife(A,grid,B){const M=movers(),{each,many,done,here,seen,shown}=M;each.push(weather);let skin,G,S;aside(()=>{skin=goatSkin();G=[0,1,2,3,4,5].map(i=>goatG(i/6,skin)).concat(goatG(null,skin));S=dilloG()});
+function canyonLife(A,grid,B){const M=movers(),{each,many,done,here,seen,shown,away}=M;each.push(weather);TRK.caves=GONE().map(q=>q.filter(r=>r[2]===2));let bellN=0,rollN=0,rushT=0;let skin,G,S;aside(()=>{skin=goatSkin();G=[0,1,2,3,4,5].map(i=>goatG(i/6,skin)).concat(goatG(null,skin));S=dilloG()});
  const mt=GOLD?fading(twin(dMat)):dMat,goats=G.map(g=>many(g,1,mt)),balls1=many(S,3,mt),L=[],put=(m,i,k)=>{dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,tc.setRGB(k,k,k));m.instanceColor.needsUpdate=true};for(const m of[...goats,balls1]){m.castShadow=false;if(GOLD)inMirror(m)}
  let was=0,dustN=0;
- each.push((t,dt)=>{const c0=me?me.c:0,low=U.lo.value>.5,smoke=(p,r,n)=>{if(!low||n>1)puff((FLIP?-1:1)*p.x+sn(-r,r),p.y+.15,p.z+sn(-r,r),sn(-.8,.8),sn(.5,1.5),sn(-.8,.8),sn(.5,.9),sn(.35,.7),0xe8c294,-.6,0,SMOKE)};let pose=-1;
+ each.push((t,dt)=>{const c0=me?me.c:0,low=U.lo.value>.5,smoke=(p,r,n)=>{if(!low||n>1)puff((FLIP?-1:1)*p.x+sn(-r,r),p.y+.15,p.z+sn(-r,r),sn(-.8,.8),sn(.5,1.5),sn(-.8,.8),sn(.5,.9),sn(.35,.7),0xe8c294,-.6,0,SMOKE)};let pose=-1;const near=(x,z,r)=>me&&dt&&state==='race'?clamp(1.15-away(x,z)/r,0,1):0;
+  if((rushT-=dt)<0){rushT=.95;const v=near((FLIP?-1:1)*FALLS.x,FALLS.z,135);if(v>.04)SFX.falls(v*v)}
   // the goat
   {const q=HERDS[10][0];onto(10);const o=here(q.s,0);if(seen(o.x,o.z,190)){L.length=0;TRAP.swap(q,t,L);const b=L[0],p=here(b.s,b.l),e=-b.d,x=b.x,turn=sst(1.15,1.95,x),go=x>0&&x<q.go,call=x>q.every-.95?Math.abs(Math.sin((x-q.every)*9.9)):0,h=o.h-e*Math.PI/2-e*Math.PI*turn;
-    pose=go?Math.floor(b.f*2*q.L/.21)%6:x>1.15&&x<1.95?Math.floor((x-1.15)*12)%6:6;dummy.position.set(p.x,p.y+call*.16+(go?Math.abs(Math.sin(b.f*17))*.07:0),p.z);dummy.rotation.set(-call*.10,h,0,'YXZ');dummy.scale.setScalar(1.28);put(goats[pose],0,shown('goat',t,p.x,p.y,p.z,h,.6,1.3,()=>2.7))}}
+    pose=go?Math.floor(b.f*2*q.L/.21)%6:x>1.15&&x<1.95?Math.floor((x-1.15)*12)%6:6;dummy.position.set(p.x,p.y+call*.16+(go?Math.abs(Math.sin(b.f*17))*.07:0),p.z);dummy.rotation.set(-call*.10,h,0,'YXZ');dummy.scale.setScalar(1.28);{const w=call&&near(p.x,p.z,75);if(w&&!bellN)SFX.goat(w);bellN=w?1:0}put(goats[pose],0,shown('goat',t,p.x,p.y,p.z,h,.6,1.3,()=>2.7))}}
   goats.forEach((m,i)=>done(m,i===pose?1:0));
   // the armadillos
-  {const q=HERDS[11][0];onto(11);const o=here(q.s+1.5,0);let n=0;if(seen(o.x,o.z,190)){L.length=0;for(const b of(TRAP.swap(q,t,L),L)){const p=here(b.s,b.l),r=[.98,.86,.76][b.i],x=b.x,rock=x>q.every-.75-b.i*q.lag&&x<=q.every?Math.sin(t*24+b.i)*.16:0,roll=b.l/q.L*Math.PI+Math.PI+rock;dummy.position.set(p.x,p.y+r*.99,p.z);dummy.rotation.set(0,p.h,roll,'YXZ');dummy.scale.setScalar(r);put(balls1,n++,shown('dillo'+b.i,t,p.x,p.y,p.z,p.h,r,r,()=>r*2));if(x>0&&x<q.go&&sr()<dt*26)smoke(p,.3,2)}}done(balls1,n)}
+  {const q=HERDS[11][0];onto(11);const o=here(q.s+1.5,0);let n=0;if(seen(o.x,o.z,190)){L.length=0;TRAP.swap(q,t,L);{const w=L[0].x>0&&L[0].x<q.go&&near(o.x,o.z,75);if(w&&!rollN)SFX.patter(w);rollN=w?1:0}for(const b of L){const p=here(b.s,b.l),r=[.98,.86,.76][b.i],x=b.x,rock=x>q.every-.75-b.i*q.lag&&x<=q.every?Math.sin(t*24+b.i)*.16:0,roll=b.l/q.L*Math.PI+Math.PI+rock;dummy.position.set(p.x,p.y+r*.99,p.z);dummy.rotation.set(0,p.h,roll,'YXZ');dummy.scale.setScalar(r);put(balls1,n++,shown('dillo'+b.i,t,p.x,p.y,p.z,p.h,r,r,()=>r*2));if(x>0&&x<q.go&&sr()<dt*26)smoke(p,.3,2)}}done(balls1,n)}
   onto(c0)});
  // goats on the ledges, who only look on
  {const spot=(c,s,d)=>{const[X0,Z0,Q,NX]=grid;for(let l=12;l<46;l+=.6){const p=roadAt(c,s,d*l),v=Math.round((p[2]-Z0)/Q)*(NX+1)+Math.round((p[0]-X0)/Q),k=A.which(p[0],p[2],v);if(k<13||k===NOLAND)continue;const e=roadAt(c,s,d*(l+1.5)),v2=Math.round((e[2]-Z0)/Q)*(NX+1)+Math.round((e[0]-X0)/Q);if(A.which(e[0],e[2],v2)!==k)continue;const y=A.top(k,e[0],e[2],v2);if(y<p[1]+4)continue;return{x:e[0],y:y-.04,z:e[2],r:p[3]+d*Math.PI/2+sn(-.5,.5),s:sn(1.0,1.2)}}return null};
@@ -4058,10 +4059,12 @@ function mark(a,b,h,loose){const w=loose?.26:.2,rx=-Math.cos(h)*w,rz=Math.sin(h)
 
 /* ---------- sound ---------- */
 // everything goes through one volume limiter: sfx (engine, effects) and mus (music) each have their own switch
-let ac,sfx,mus,eng,scr,air,noise;
+let ac,sfx,mus,eng,scr,air,noise,fx,echoG,caveG;
 const parked=()=>state==='pause'&&before!=='menu'; // a paused race stays silent
 function audio(){if(!pref.snd&&!pref.mus)return;if(ac){if(ac.state!=='running'&&!parked())ac.resume();mix();return}
- try{ac=new(window.AudioContext||webkitAudioContext)();const out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=5;out.attack.value=.004;out.release.value=.18;out.connect(ac.destination);sfx=ac.createGain();mus=ac.createGain();sfx.gain.value=mus.gain.value=0;sfx.connect(out);mus.connect(out);
+ try{ac=new(window.AudioContext||webkitAudioContext)();const out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=5;out.attack.value=.004;out.release.value=.18;out.connect(ac.destination);sfx=ac.createGain();mus=ac.createGain();sfx.gain.value=mus.gain.value=0;sfx.connect(out);mus.connect(out);fx=ac.createGain();fx.connect(sfx);
+  // on Echo Canyon every sound comes back from the walls, softer and duller each time, and quicker and fuller inside a cave. t: after how long, b: how much comes back again
+  const back1=(t,b,f)=>{const i=ac.createGain(),d=ac.createDelay(1),p=ac.createBiquadFilter(),g=ac.createGain();i.gain.value=0;d.delayTime.value=t;p.type='lowpass';p.frequency.value=f;g.gain.value=b;fx.connect(i);i.connect(d);d.connect(p);p.connect(g);g.connect(d);p.connect(sfx);return i};echoG=back1(.33,.4,1700);caveG=back1(.071,.62,2400);
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   // engine: a buzz, a deeper buzz an octave down and a soft hum, through a filter that opens up as you go faster
   eng={g:ac.createGain(),lp:ac.createBiquadFilter(),o:[]};eng.g.gain.value=0;eng.lp.type='lowpass';eng.lp.frequency.value=400;eng.lp.Q.value=2.5;eng.lp.connect(eng.g);eng.g.connect(sfx);
@@ -4072,9 +4075,9 @@ const mix=()=>{if(!ac)return;sfx.gain.setTargetAtTime(pref.snd?.55:0,ac.currentT
 // iPhones stop a page's sound after a call or an alarm. The next touch brings it back
 addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')audio()},true);
 // one note that slides from f to `to`, starting `at` seconds from now
-function beep(f,t=.12,v=.25,to=f,type='triangle',at=0){if(!ac||!pref.snd)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(sfx);o.start(n);o.stop(n+t+.02)}
+function beep(f,t=.12,v=.25,to=f,type='triangle',at=0){if(!ac||!pref.snd)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(fx);o.start(n);o.stop(n+t+.02)}
 // a rush of air, water or sand: noise through a filter that slides from f to `to`. rise: seconds to reach full volume
-function hiss(t,v,f,to=f,q=1,at=0,type='bandpass',rise=.01){if(!ac||!pref.snd)return;const b=ac.createBufferSource(),p=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime+at;b.buffer=noise;p.type=type;p.Q.value=q;p.frequency.setValueAtTime(f,n);p.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+rise);g.gain.exponentialRampToValueAtTime(.001,n+t);b.connect(p);p.connect(g);g.connect(sfx);b.start(n,Math.random());b.stop(n+t+.02)}
+function hiss(t,v,f,to=f,q=1,at=0,type='bandpass',rise=.01){if(!ac||!pref.snd)return;const b=ac.createBufferSource(),p=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime+at;b.buffer=noise;p.type=type;p.Q.value=q;p.frequency.setValueAtTime(f,n);p.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+rise);g.gain.exponentialRampToValueAtTime(.001,n+t);b.connect(p);p.connect(g);g.connect(fx);b.start(n,Math.random());b.stop(n+t+.02)}
 const SFX={rumble:()=>{hiss(1.5,.75,150,70,.9,0,'lowpass',.12);beep(58,1.3,.22,46,'sawtooth')},
  count:()=>{beep(392,.2,.34);beep(784,.12,.1)},go:()=>{beep(784,.5,.34);beep(1175,.5,.2);hiss(.4,.2,900,4000)},
  start:()=>{hiss(.6,.45,300,3200,.8);beep(150,.55,.3,520,'sawtooth')},early:()=>{for(let i=0;i<4;i++)beep(120-i*12,.09,.3,60,'square',i*.13);hiss(.6,.2,500,180)},
@@ -4120,7 +4123,15 @@ const SFX={rumble:()=>{hiss(1.5,.75,150,70,.9,0,'lowpass',.12);beep(58,1.3,.22,4
  lily:()=>{beep(170,.34,.36,430,'sine');beep(340,.2,.12,700,'triangle',.03);hiss(.4,.42,900,2600,.7)},
  lick:n=>{hiss(.5,.5,380,1300,1.6);beep(120,.35,.3,n>1?70:210,'sine')},fling:()=>{hiss(1.7,.7,400,2600,.7,0,'bandpass',.12);beep(140,.75,.34,900,'sine');beep(280,.6,.14,1500,'triangle',.05)},
  gulp:()=>{beep(260,.2,.45,70,'sine');beep(140,.24,.4,48,'sine',.18);hiss(.4,.4,500,120,.9,.05,'lowpass')},spit:()=>{hiss(.5,.7,300,2400,.8);beep(90,.35,.4,360,'sine')},
- bell:()=>[0,.2,.62,.82].forEach(w=>{beep(1318,.5,.13,1300,'sine',w);beep(2637,.22,.07,2600,'sine',w);beep(3560,.08,.05,3500,'triangle',w)}), // a tram is coming
+  // Echo Canyon. chimes: the wind is about to turn (up: to the high road), gust: it reaches you, storm: the sandstorm rolls in, swap: you changed road (up: to the high one), goat: its bell, patter: the armadillos roll off, falls: the waterfall (v: how loud)
+  chimes:up=>{const K=lastLap()?1.122:1,F=[1047,1245,1568,2093];(up?F:F.slice().reverse()).forEach((f,i)=>{const w=i*.15;f*=K;beep(f,1.1,.12,f,'sine',w);beep(f*1.003,.8,.05,f*1.003,'triangle',w);beep(f*2.76,.28,.04,f*2.75,'sine',w)});hiss(3.1,.24,up?420:1000,up?1150:400,2.4,.1,'bandpass',2.1)},
+  gust:()=>{hiss(2,.46,360,1300,1.7,0,'bandpass',.45);hiss(1.5,.2,1400,2600,1,.1,'bandpass',.5)},
+  storm:()=>{hiss(4.8,.6,230,880,3.4,0,'bandpass',1.6);hiss(4.4,.7,90,170,.8,.2,'lowpass',1.4);hiss(3.2,.34,950,430,4.5,1.6,'bandpass',.9);for(let i=0;i<5;i++)beep(66+i*3,.5,.22,52,'triangle',.3+i*.42)},
+  swap:up=>{const K=lastLap()?1.122:1;(up?[523,784]:[784,523]).forEach((f,i)=>beep(f*K,.17,.15,f*K*(up?1.03:.97),'triangle',i*.08));hiss(.34,.18,up?700:1600,up?1900:600,1.2)},
+  goat:v=>{for(const w of[0,.17]){beep(1480,.2,.1*v,1470,'sine',w);beep(2230,.12,.05*v,2215,'triangle',w);beep(742,.07,.07*v,735,'square',w)}},
+  patter:v=>{for(let i=0;i<10;i++)beep(205+(i*37)%60,.05,.2*v,128,'triangle',i*.085);hiss(.85,.2*v,520,330,.8,0,'bandpass',.12)},
+  falls:v=>{hiss(1.9,.5*v,900,780,.5,0,'bandpass',.6);hiss(1.9,.36*v,250,230,.6,0,'lowpass',.6)},
+  bell:()=>[0,.2,.62,.82].forEach(w=>{beep(1318,.5,.13,1300,'sine',w);beep(2637,.22,.07,2600,'sine',w);beep(3560,.08,.05,3500,'triangle',w)}), // a tram is coming
  drop:()=>{skin(()=>beep(260,.24,.26,95),()=>[1318,1760,2093].forEach((f,i)=>beep(f,.14,.1,f*.97,'sine',i*.04)),()=>[330,300].forEach((f,i)=>beep(f,.1,.2,150,'sine',i*.09)),()=>[230,300].forEach((f,i)=>beep(f,.16,.24,f*.55,'sine',i*.11)),()=>[380,300,240].forEach((f,i)=>beep(f,.1,.2,f*.6,'sine',i*.07)))();hiss(.2,.22,900,300)},
  ring:()=>{for(let i=0;i<5;i++)beep(300+i*120,.12,.15,380+i*140,'sine',i*.05);hiss(.35,.2,500,1500,2)},
  pop:()=>{beep(900,.08,.35,180,'square');hiss(.4,.5,2600,400,.8);beep(520,.3,.18,1040,'sine',.06)},
@@ -4129,12 +4140,14 @@ const SFX={rumble:()=>{hiss(1.5,.75,150,70,.9,0,'lowpass',.12);beep(58,1.3,.22,4
  warn:()=>beep(980,.07,.2,900,'square'),lap:()=>{beep(784,.12,.22);beep(1046,.24,.22,undefined,'triangle',.1)},
  last:()=>[523,659,784,1046].forEach((f,i)=>beep(f,i>2?.4:.12,.26,undefined,'square',i*.09)),
  done:n=>(n?[523,494,523,659]:[523,659,784,1046,784,1046,1318]).forEach((f,i,a)=>{beep(f,i===a.length-1?.8:.15,.3,undefined,'triangle',i*.12);beep(f/2,i===a.length-1?.8:.15,.12,undefined,'square',i*.12)})};
-const hush=()=>{if(ac){const n=ac.currentTime;for(const g of[eng.g,scr.g,air.g])g.gain.setTargetAtTime(0,n,.02)}};
+const hush=()=>{if(ac){const n=ac.currentTime;for(const g of state==='menu'?[eng.g,scr.g,air.g,echoG,caveG]:[eng.g,scr.g,air.g])g.gain.setTargetAtTime(0,n,.02)}};
 // engine, tyres and wind, once a frame
 function hum(){if(!ac||!pref.snd)return;const n=ac.currentTime,set=(p,v,t=.05)=>p.setTargetAtTime(v,n,t),k=me,L=rush(k),u=Math.abs(k.v)/(TUNE.top*cls()),g=Math.min(2,Math.floor(u*3.2)),q=clamp(u*3.2-g,0,1.6),rev=state==='count'?.2+(inp.drift?.3:0)+.03*Math.sin(clock+n*21):(.42+.17*g+.38*q*(g>1?.62:1))*(k.bog>0?.6:1)+(k.dir?.07:0)+[0,.1,.16,.26][L]; // three gears on the way up to speed
  for(const[o,m]of eng.o)set(o.frequency,(38+78*rev)*m,.045);set(eng.lp.frequency,240+950*rev*rev+[0,250,450,900][L],.07);set(eng.g.gain,.13+(L?.03:0));
  const d=k.dir&&k.y<=0;set(scr.g.gain,d?.10+.02*k.lvl:k.off&&k.v>6?.07:k.v>6?.06*k.deep+.022*k.firm:0,.03);set(scr.p.frequency,k.off?600:!d&&k.deep>.2?780:!d&&k.firm>.2?3100:[1250,1500,1850,2300][k.lvl],.05);
- const w=L>2?.3:k.fly?.26:k.slip>0?.24:k.draft>.1?k.draft*.13:0;set(air.g.gain,w,.1);set(air.p.frequency,L>2?1300:600+900*k.draft,.12)}
+ // Echo Canyon: the wind that carries you, and the storm
+  const twin=ROADS&&ROADS.twin,y=twin?Math.max((k.gust||0)*(.22+.05*Math.sin(n*1.9)+.04*Math.sin(n*4.7)),dustIn*.1):0,x=L>2?.3:k.fly?.26:k.slip>0?.24:k.draft>.1?k.draft*.13:0,w=Math.max(x,y);set(air.g.gain,w,.1);set(air.p.frequency,L>2?1300:y>x?650+230*Math.sin(n*1.1)+110*Math.sin(n*3.1):600+900*k.draft,.12);
+  const u1=((k.total%N)+N)%N,in1=twin&&TRK.caves&&(TRK.caves[k.c]||[]).some(q=>u1>q[0]-2&&u1<q[1]+2);set(echoG.gain,twin&&!in1?.27:0,.2);set(caveG.gain,in1?.5:0,.15)}
 
 /* ---------- music ---------- */
 // original tunes, one a track, written out as notes and played by simple made-up instruments. Each is mixed once, off to one side, then looped: that costs a phone almost nothing while racing.
@@ -4148,6 +4161,9 @@ SONGS.lantern={bpm:122,bass:'night',chords:'Dm7 Dm7 Gm7 Gm7 A# C Am7 Dm7 A# C Dm
   lead:'d5.3 f5.3 a5.2 g5.3 f5.3 d5.2|c5.2 d5.4 -.2 a4.3 c5.3 d5.2|g5.3 a#5.3 d6.2 c6.3 a#5.3 g5.2|f5.2 g5.6 -.2 d5.2 f5.2 g5.2|a#5.3 a5.3 f5.2 d5.4 f5.4|g5.3 e5.3 c5.2 e5.4 g5.4|a5.3 g5.3 e5.2 c5.3 e5.3 g5.2|f5.2 e5.2 d5.8 -.4|d5.4 f5.4 a#5.6 a5.2|g5.6 e5.2 c5.4 g5.4|a5.8 f5.4 d5.4|c6.6 a5.2 f5.4 a5.4|a#5.3 a5.3 g5.2 d5.4 g5.4|c6.3 a5.3 g5.2 e5.4 a5.4|d6.4 c6.2 a#5.2 a5.4 f5.4|e5.2 g5.2 a5.4 c#6.4 -.2 a4.2'};
 SONGS.moss={bpm:126,bass:'jungle',chords:'Am G Am G F G Em E7 C G Am F C G F E7',
   lead:'a4.1 c5.1 e5.2 -.2 d5.2 e5.2 c5.2 a4.4|g4.1 b4.1 d5.2 -.2 c5.2 d5.2 b4.2 g4.4|a4.1 c5.1 e5.2 -.2 g5.2 a5.3 g5.1 e5.4|d5.2 e5.1 d5.1 b4.2 g4.2 a4.4 -.4|c5.1 f5.1 a5.2 -.2 g5.2 f5.2 e5.2 c5.4|d5.1 g5.1 b5.2 -.2 a5.2 g5.2 e5.2 d5.4|e5.3 g5.3 b5.2 a5.2 g5.2 e5.4|g#5.2 b5.2 e5.4 -.2 d5.1 e5.1 g#4.4|e5.6 g5.2 c6.8|b5.3 a5.3 g5.2 d5.8|c5.4 e5.4 a5.6 g5.2|f5.3 g5.3 a5.2 c6.6 -.2|e6.4 d6.2 c6.2 g5.6 e5.2|d6.3 b5.3 g5.2 a5.2 b5.2 d5.4|c6.2 a5.2 f5.4 a5.2 g5.2 f5.2 e5.2|e5.2 g#5.2 b5.4 d6.2 b5.2 g#5.2 b4.2'};
+// Echo Canyon calls out, and the canyon answers: in the first half every short phrase on the guitar comes back from the other side. Then a whistle takes over
+SONGS.echo={bpm:138,bass:'canyon',chords:'Cm Cm G# A# Cm D# Fm G7 G# A# Cm D# Fm Cm G# G7',
+  lead:'g5.3 c6.1 a#5.2 g5.2 -.8|f5.3 g5.1 d#5.4 -.8|c5.3 d#5.1 g#5.2 g5.2 -.8|f5.2 d5.2 a#4.4 -.2 d5.2 f5.2 a#5.2|g5.3 c6.1 d6.2 d#6.2 -.8|a#5.3 g5.1 d#5.4 -.8|g#5.2 g5.2 f5.2 c5.2 f5.3 g5.1 g#5.4|g5.4 f5.2 d5.2 b4.4 g4.4|c6.6 g#5.2 d#5.4 g#5.4|d6.6 a#5.2 f5.8|d#6.6 d6.2 c6.4 g5.4|a#5.10 -.2 g5.2 a#5.2|c6.4 g#5.4 f5.4 g#5.4|g5.6 d#5.2 c5.8|d#5.2 g#5.2 c6.4 d#6.4 c6.2 g#5.2|b5.6 g5.2 d5.2 f5.2 g5.4'};
 const semi=n=>({c:0,d:2,e:4,f:5,g:7,a:9,b:11}[n[0].toLowerCase()]+(n[1]==='#'?1:0)),hz=m=>440*2**((m-69)/12),midi=n=>semi(n)+12*(+n.slice(-1)+1);
 const chord=c=>{const q=/^([A-G]#?)(m?)(7?)$/.exec(c),b=semi(q[1]);return[b,b+(q[2]?3:4),b+7,...(q[3]?[b+10]:[])]};
 // mix one tune into a sound. extra: only the final-lap drums, two bars long. It's done two bars at a time, which is about five times quicker than all at once
@@ -4157,7 +4173,7 @@ async function cook(song,extra){const q=60/song.bpm/4,bars=extra?2:16,len=bars*1
  const g=1/(top||1);for(let c=0;c<2;c++){const t=a.getChannelData(c);for(let i=0;i<n;i++){const x=t[i]*g;t[i]=x*(1.5-.5*x*x)}} // round off the drum peaks so the tune isn't buried under them
  return{a,len,gain:.8}}
 function cook2(song,extra,from,sr){return new Promise((ok,no)=>{try{const q=60/song.bpm/4,o=new(window.OfflineAudioContext||webkitOfflineAudioContext)(2,Math.round((32*q+.9)*sr),sr),out=o.createGain();out.connect(o.destination);
- const beach=song.bass==='calypso',night=song.bass==='night',jungle=song.bass==='jungle',nb=o.createBuffer(1,sr,sr),nd=nb.getChannelData(0);let sd=7;for(let i=0;i<sr;i++){sd=(sd*16807)%2147483647;nd[i]=sd/1073741823.5-1}
+ const beach=song.bass==='calypso',night=song.bass==='night',jungle=song.bass==='jungle',canyon=song.bass==='canyon',nb=o.createBuffer(1,sr,sr),nd=nb.getChannelData(0);let sd=7;for(let i=0;i<sr;i++){sd=(sd*16807)%2147483647;nd[i]=sd/1073741823.5-1}
  const side=v=>{if(!o.createStereoPanner)return out;const p=o.createStereoPanner();p.pan.value=v;p.connect(out);return p},P1=side(0),L1=side(-.35),R1=side(.35),far=side(.15);
  const env=(at,v,a,d,to)=>{const g=o.createGain();g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v,at+a);g.gain.exponentialRampToValueAtTime(.0008,at+a+d);g.connect(to);return g};
  const osc=(type,f,at,d,v,to,a=.004,f2=f)=>{const x=o.createOscillator();x.type=type;x.frequency.setValueAtTime(f,at);if(f2!==f)x.frequency.exponentialRampToValueAtTime(f2,at+d*.7);x.connect(env(at,v,a,d,to));x.start(at);x.stop(at+a+d+.03);return x};
@@ -4176,15 +4192,24 @@ function cook2(song,extra,from,sr){return new Promise((ok,no)=>{try{const q=60/s
    // the city: a plucked string with a little click at the front
    pluck=(f,at,d,v,to)=>{osc('triangle',f,at,Math.max(.3,d*1.2),v*.95,to,.002);osc('sine',f*2,at,.3,v*.35,to,.002);osc('square',f*3,at,.035,v*.14,to,.001);osc('sine',f*1.006,at,Math.max(.25,d),v*.3,to,.002)},
    // the jungle: wooden bars, then a breathy flute
-   wood=(f,at,d,v,to)=>{osc('sine',f,at,Math.max(.24,d*.8),v*1.05,to,.002);osc('sine',f*3.93,at,.09,v*.34,to,.001);osc('triangle',f*2,at,.05,v*.2,to,.001);hit1(at,.02,v*.5,2400,'bandpass',to,1.4)},play1=jungle?wood:night?pluck:beach?pan:glock;
+   wood=(f,at,d,v,to)=>{osc('sine',f,at,Math.max(.24,d*.8),v*1.05,to,.002);osc('sine',f*3.93,at,.09,v*.34,to,.001);osc('triangle',f*2,at,.05,v*.2,to,.001);hit1(at,.02,v*.5,2400,'bandpass',to,1.4)},
+   // the canyon: a guitar string that bends as it is struck and then trembles, and somebody whistling
+   twang=(f,at,d,v,to)=>{const L=Math.max(.36,d*1.4),g=env(at,v*.8,.003,L,to),lp=o.createBiquadFilter(),tr=o.createGain(),w=o.createOscillator(),wg=o.createGain();lp.type='lowpass';lp.Q.value=1.4;lp.frequency.setValueAtTime(2700,at);lp.frequency.exponentialRampToValueAtTime(850,at+.26);w.frequency.value=7.2;wg.gain.setValueAtTime(0,at);wg.gain.linearRampToValueAtTime(.3,at+.2);tr.gain.value=.8;w.connect(wg);wg.connect(tr.gain);lp.connect(tr);tr.connect(g);w.start(at);w.stop(at+L+.04);
+    for(const[m,u]of[[1,.8],[1.005,.45],[.5,.42]]){const x=o.createOscillator(),q1=o.createGain();x.type=m===.5?'triangle':'sawtooth';x.frequency.setValueAtTime(f*m*1.03,at);x.frequency.exponentialRampToValueAtTime(f*m,at+.07);q1.gain.value=u;x.connect(q1);q1.connect(lp);x.start(at);x.stop(at+L+.04)}},play1=canyon?twang:jungle?wood:night?pluck:beach?pan:glock;
+  const whistle=(f,at,d,v)=>{const g=o.createGain(),x=o.createOscillator(),y=o.createOscillator(),yg=o.createGain(),w=o.createOscillator(),wg=o.createGain(),z=o.createBufferSource(),zp=o.createBiquadFilter(),zg=o.createGain();x.type=y.type='sine';x.frequency.setValueAtTime(f*.93,at);x.frequency.exponentialRampToValueAtTime(f,at+.07);y.frequency.value=f*2;yg.gain.value=.07;w.frequency.value=5.7;wg.gain.setValueAtTime(0,at);wg.gain.linearRampToValueAtTime(f*.012,at+Math.min(.35,d));z.buffer=nb;zp.type='bandpass';zp.frequency.value=f;zp.Q.value=9;zg.gain.value=.55;
+   w.connect(wg);wg.connect(x.frequency);x.connect(g);y.connect(yg);yg.connect(g);z.connect(zp);zp.connect(zg);zg.connect(g);g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v,at+.05);g.gain.setValueAtTime(v*.92,at+Math.max(.06,d-.07));g.gain.linearRampToValueAtTime(.0001,at+d+.05);g.connect(P1);g.connect(R1);for(const u of[x,y,w])u.start(at);z.start(at,(at*5)%.3);for(const u of[x,y,w,z])u.stop(at+d+.08)};
   const flute=(f,at,d,v)=>{const g=o.createGain(),x=o.createOscillator(),y=o.createOscillator(),yg=o.createGain(),w=o.createOscillator(),wg=o.createGain(),z=o.createBufferSource(),zp=o.createBiquadFilter(),zg=o.createGain();x.type='sine';y.type='triangle';x.frequency.setValueAtTime(f*.975,at);x.frequency.linearRampToValueAtTime(f,at+.05);y.frequency.value=f*2;yg.gain.value=.16;w.frequency.value=5.1;wg.gain.setValueAtTime(0,at);wg.gain.linearRampToValueAtTime(f*.009,at+Math.min(.3,d));z.buffer=nb;zp.type='bandpass';zp.frequency.value=f*2;zp.Q.value=5;zg.gain.value=.5;
    w.connect(wg);wg.connect(x.frequency);x.connect(g);y.connect(yg);yg.connect(g);z.connect(zp);zp.connect(zg);zg.connect(g);g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v*1.15,at+.045);g.gain.setValueAtTime(v*.95,at+Math.max(.06,d-.06));g.gain.linearRampToValueAtTime(.0001,at+d+.03);g.connect(P1);g.connect(far);for(const u of[x,y,w])u.start(at);z.start(at,(at*5)%.3);for(const u of[x,y,w,z])u.stop(at+d+.06)};
   const sing=(f,at,d,v)=>{const g=o.createGain(),x=o.createOscillator(),y=o.createOscillator(),lp=o.createBiquadFilter(),w=o.createOscillator(),wg=o.createGain();x.type=beach||night?'triangle':'sawtooth';y.type=beach?'sine':'square';x.frequency.value=f;y.frequency.value=beach?f*2:f*1.004;w.frequency.value=5.6;wg.gain.value=f*.008;w.connect(wg);wg.connect(x.frequency);wg.connect(y.frequency);lp.type='lowpass';lp.frequency.value=beach?3600:1900;
    const v2=beach?v:night?v*.8:v*.42;g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v2,at+.035);g.gain.setValueAtTime(v2,at+Math.max(.04,d-.05));g.gain.linearRampToValueAtTime(.0001,at+d+.02);x.connect(g);const yg=o.createGain();yg.gain.value=beach?.25:night?.12:.6;y.connect(yg);yg.connect(g);g.connect(lp);lp.connect(P1);for(const z of[x,y,w]){z.start(at);z.stop(at+d+.05)}};
-  song.lead.split('|').forEach((bar,b)=>{if(b<from||b>from+1)return;let i=(b-from)*16;for(const t of bar.trim().split(' ')){const[n1,l]=t.split('.'),d=+l*q,at=i*q;if(n1!=='-'){const f=hz(midi(n1));if(b<8){play1(f,at,d,.34,P1);play1(f,at+q*3,d*.7,night?.1:.07,far)}else if(jungle){flute(f,at,d*.95,.13);wood(f/2,at,d*.5,.17,L1)}else{sing(f,at,d*.94,.3);if(night)pluck(f,at,d*.6,.12,R1);else if(beach)pan(f/2,at,d*.6,.12,L1);else glock(f,at,d*.6,.13,R1)}}i+=+l}});
+  song.lead.split('|').forEach((bar,b)=>{if(b<from||b>from+1)return;let i=(b-from)*16;for(const t of bar.trim().split(' ')){const[n1,l]=t.split('.'),d=+l*q,at=i*q;if(n1!=='-'){const f=hz(midi(n1));if(canyon&&b<8){const k=i%16<8&&bar.includes('-.8');twang(f,at,d,.34,k?L1:P1);if(k){twang(f,at+q*8,d,.15,R1);if(b%2)twang(f,at+q*16,d,.05,L1)}else twang(f,at+q*3,d*.7,.06,far)}else if(canyon){whistle(f*2,at,d*.97,.13);twang(f/2,at,d*.7,.12,L1)}else if(b<8){play1(f,at,d,.34,P1);play1(f,at+q*3,d*.7,night?.1:.07,far)}else if(jungle){flute(f,at,d*.95,.13);wood(f/2,at,d*.5,.17,L1)}else{sing(f,at,d*.94,.3);if(night)pluck(f,at,d*.6,.12,R1);else if(beach)pan(f/2,at,d*.6,.12,L1);else glock(f,at,d*.6,.13,R1)}}i+=+l}});
   song.chords.split(' ').forEach((c,b)=>{if(b<from||b>from+1)return;const t=chord(c),at=i=>((b-from)*16+i)*q,root=t[0]+(t[0]>4?36:48),fifth=root+(root>48?-5:7);
    const low=(i,m,d)=>{osc('triangle',hz(m),at(i),d*q+.05,.52,P1,.006);osc('sine',hz(m),at(i),d*q+.05,.3,P1,.006)},strum=(i,d,v)=>t.forEach((m,j)=>osc(beach?'triangle':'sawtooth',hz(55+(m+5)%12),at(i)+j*.011,d*q,v,j%2?L1:R1,.005));
-   if(jungle){for(const[i,m,d]of[[0,root,2],[3,root,1.5],[6,fifth,1.5],[10,root,1.5],[12,root+12,1],[14,fifth,1.5]]){low(i,m,d);osc('sine',hz(m+12),at(i),.09,.14,P1,.002)}
+   if(canyon){for(const[i,m,d]of[[0,root,3],[4,root,1],[6,root,1.5],[8,fifth,3],[12,fifth,1],[14,b%2?root+2:root,1.5]]){low(i,m,d);osc('square',hz(m+12),at(i),.05,.05,P1,.002)}
+    // chopped chords between the beats, and in the second half a slow, wide one behind the whistle and a picked guitar
+    for(const i of[4,12])t.forEach((m,j)=>{const f=hz(55+(m+5)%12);osc('sawtooth',f,at(i)+j*.009,.13,.05,j%2?L1:R1,.003);osc('triangle',f,at(i)+j*.009,.2,.07,j%2?L1:R1,.003)});
+    if(b>7){t.slice(0,3).forEach((m,j)=>osc('triangle',hz(55+(m+5)%12),at(0),16*q,.055,j%2?L1:R1,.3));const u=[t[0],t[2],t[0]+12,t[1]+12,t[2]+12,t[1]+12,t[0]+12,t[2]];for(let i=0;i<16;i+=2)osc('triangle',hz(60+u[i/2]-(t[0]>7?12:0)),at(i),.2,.085,i%4?R1:L1,.002)}}
+   else if(jungle){for(const[i,m,d]of[[0,root,2],[3,root,1.5],[6,fifth,1.5],[10,root,1.5],[12,root+12,1],[14,fifth,1.5]]){low(i,m,d);osc('sine',hz(m+12),at(i),.09,.14,P1,.002)}
     // two sets of wooden bars that answer each other
     const u=[...t.slice(0,3),t[0]+12];for(let i=0;i<16;i++){const e=[0,3,6,8,11,14].includes(i);if(e||b>7&&i%2)wood(hz((e?60:72)+(u[(i*3+b)%u.length]%12)),at(i),.12,e?.1:.05,i%2?L1:R1)}}
    else if(night){for(const[i,m,d]of[[0,root,2],[3,root,1],[6,root+12,1.5],[8,root,1.5],[11,fifth,1.5],[14,root+10,1.5]]){low(i,m,d);osc('square',hz(m+12),at(i),.05,.05,P1,.002)}
@@ -4193,7 +4218,10 @@ function cook2(song,extra,from,sr){return new Promise((ok,no)=>{try{const q=60/s
    else if(beach){for(const[i,m,d]of[[0,root,3],[3,root,3],[6,fifth,2],[8,root,3],[11,root+12,3],[14,fifth,2]])low(i,m,d);for(const i of[2,6,10,14])strum(i,1.7,.085);if(b>7)strum(12,1,.05)}
    else{for(const[i,m,d]of[[0,root,3],[6,root,1.5],[8,fifth,3],[14,b%2?root+10:root+12,1.5]])low(i,m,d);for(const i of[4,12])strum(i,2,.05);for(const i of[2,10])strum(i,1,.028);
     const u=[...t,t[0]+12];for(let i=0;i<16;i+=2)osc('triangle',hz(72+(u[(i/2+b)%u.length]%12)),at(i+1),.12,b<8?.05:.075,i%4?L1:R1)}
-   for(let i=0;i<16;i++){if(jungle){if([0,6,10].includes(i))osc('sine',118,at(i),.26,i?.5:.78,P1,.002,46);if([2,3,7,11,13,14,15].includes(i))drum(at(i),[0,0,250,330,0,0,0,215,0,0,0,330,0,250,215,190][i],i%4===3?.4:.26);if(i===4||i===12){hit1(at(i),.05,.3,1250,'bandpass',R1,3);osc('triangle',620,at(i),.05,.22,R1,.001,540)}shake(at(i),i%4===2?.17:i%2?.05:.08);
+   for(let i=0;i<16;i++){if(canyon){if(i===0||i===8||(b%4===3&&i===11))kick(at(i),i?.55:.68);if(i===4||i===12){hit1(at(i),.09,.2,1200,'bandpass',P1,.8);hit1(at(i)+.014,.13,.15,1700,'bandpass',L1,.9)}
+     // hooves: two wooden cups that trot along
+     if(i%4!==1){const h1=i%4===0?640:i%4===2?820:760;osc('sine',h1,at(i),.055,i%4?.13:.2,i%8<4?R1:L1,.001,h1*.82);hit1(at(i),.02,.1,h1*2.4,'bandpass',i%8<4?R1:L1,2)}shake(at(i),i%4===2?.11:.04);if(b%8===7&&i>9)drum(at(i),170+(i-10)*26,.36);if(b%4===3&&i>12)hit1(at(i),.03,.3,3100,'bandpass',R1,4)}
+    else if(jungle){if([0,6,10].includes(i))osc('sine',118,at(i),.26,i?.5:.78,P1,.002,46);if([2,3,7,11,13,14,15].includes(i))drum(at(i),[0,0,250,330,0,0,0,215,0,0,0,330,0,250,215,190][i],i%4===3?.4:.26);if(i===4||i===12){hit1(at(i),.05,.3,1250,'bandpass',R1,3);osc('triangle',620,at(i),.05,.22,R1,.001,540)}shake(at(i),i%4===2?.17:i%2?.05:.08);
      // a frog joins in at the end of every other line
      if(b%4===3&&i>11&&i%2===0)for(const z of[0,.05])osc('square',i%4?172:148,at(i)+z,.045,.09,i%4?R1:L1,.004,i%4?260:215);if(b%8===7&&i>9)drum(at(i),190+(i-10)*30,.36)}
     else if(night){if([0,6,8].includes(i)||(b%2&&i===11))kick(at(i),i===6?.45:.66);if(i===4||i===12){hit1(at(i),.11,.26,1500,'bandpass',P1,.8);hit1(at(i)+.012,.14,.2,2300,'bandpass',R1,.8)}shake(at(i),i%4===2?.18:i%2?.06:.08);if([2,5,10,13].includes(i))osc('sine',i%2?980:760,at(i),.05,.13,L1,.001);if(b%8===7&&i>9)drum(at(i),200+(i-10)*34,.3)}
@@ -4308,7 +4336,7 @@ function story(dt,says){const first=all.reduce((m,k)=>Math.max(m,k.total),-1e9),
  if(turn){chap=st;chapT=0;chapAt=clock;news=says[st]}
  if(news&&chapT>1.5){if(state==='race'&&me.fin==null)say(news,0xbff4ff);news=null}return turn}
 // back to the start of the story
-function slack(){dustK=dustIn=0;gustP=-GUST.from/GUST.every;gustT=0;fete0();sleepy();chap=gateS=shipK=gateK=lvlV=0;back=false;lvl=SEA.sea[0];chapT=9;chapAt=-99;news=null;snowfall()}
+function slack(){dustK=dustIn=0;relearn();gustP=-GUST.from/GUST.every;gustT=0;fete0();sleepy();chap=gateS=shipK=gateK=lvlV=0;back=false;lvl=SEA.sea[0];chapT=9;chapAt=-99;news=null;snowfall()}
 const someone=(a,b,f=()=>true)=>all.some(k=>{const u=step0(k.total);return u>a&&u<b&&f(k)});
 /* ---------- the tide on Driftwood Beach ---------- */
 // chap: 0 high, 1 low, 2 coming back in.
@@ -4324,7 +4352,7 @@ function tide(dt){const Q=SEA;if(story(dt,['The tide is in','The tide is going o
  gateK=clamp(gateK+(gateS?1:-1)*dt/.7,0,1)}
 // which road a kart is on. Outside A to B they are all the same one
 // (Echo Canyon: the one they have steered onto)
-function pickRoad(k){if(ROADS.twin){const c=beyond(k.c,k.total,k.lat,k.side||0);if(c!==k.c)rehome(k,c);return}const u=step0(k.total);if(u<SEA.A||u>SEA.B)k.c=gateS?(back?2:1):0;else if(k.c&&u<SEA.D)k.c=back?2:1}
+function pickRoad(k){if(ROADS.twin){const c=beyond(k.c,k.total,k.lat,k.side||0),was=k.c;if(c!==was){rehome(k,c);if(k.you&&!k.auto)crossed(was,c)}return}const u=step0(k.total);if(u<SEA.A||u>SEA.B)k.c=gateS?(back?2:1):0;else if(k.c&&u<SEA.D)k.c=back?2:1}
 const openRoad=b=>ROADS.twin?true:b.c===2?back:chap>0&&!(back&&b.s>SEA.D);
 // waves to ride. SURF lists them. s, e: the stretch of road, from, to: they come in over the road from one side of its middle to the other, every: seconds between them, go: how long each one lasts, st: the stage of the tide they belong to.
 // Each is a long crest beside the road that moves slowly across it. Stay on it and it carries you along, faster the longer you hold it. Falling off costs nothing
@@ -4356,7 +4384,25 @@ const gustLen=()=>chap===2?GUST.storm:GUST.every,gusts=t=>gustP+(t-gustT)/gustLe
 // the wind at moment t. r: the road that has it, a: how strong it is there, 0 to 1, left: how many seconds until it turns to the other road, n: which one it is
 function gustAt(t,o=gustO){const p=gusts(t),L=gustLen(),n=Math.floor(p),u=(p-n)*L;o.n=n;o.left=L-u;o.r=(gustA+n)&1;o.a=n<0?0:sst(0,GUST.rise,u)*(1-sst(L-GUST.fall,L,u));return o}
 // the three laps: a clear morning, then a wall of dust on the horizon, and on the last lap the sandstorm, in which the wind turns more often
-function canyonDay(dt){const p=gusts(clock);if(story(dt,['','','Sandstorm! The wind turns faster'])){gustP=p;gustT=clock}}
+function canyonDay(dt){const p=gusts(clock);if(story(dt,['','A dust storm is on its way','Sandstorm! The wind turns faster'])){gustP=p;gustT=clock;if(chap===2)SFX.storm()}if(me&&state==='race')windNews()}
+// what a driver has learned so far. sw: how often they changed road, sign: signs with a hint, cut: shortcuts pointed out, wind, back: messages about the wind. Each is said only the first few times, and then the signs, the flags and the sounds are enough
+const know={sw:0,sign:0,cut:0,wind:0,back:0},learn=n=>mem.set('tip_echo_'+n,++know[n]),roadName=c=>c?'low road':'high road';
+let windSoon=null,windOn=false,swapT=-9,signAt=null;
+function relearn(){for(const n in know)know[n]=mem.get('tip_echo_'+n,0);windSoon=signAt=null;windOn=false;swapT=-9}
+// chimes ring a moment before the wind turns: up the scale if it goes to the high road, down if it goes to the low one. And you hear it arrive
+function windNews(){const o=gustAt(clock),free=!news&&chapT>3.4;if(o.left<GUST.warn&&windSoon!==o.n){windSoon=o.n;const to=o.n<0?gustA:1-o.r;SFX.chimes(!to);if(know.wind<6&&free){learn('wind');say('Wind: '+roadName(to)+' next',to?0x9fdcff:0xffc79a)}}
+ const g=me.gust||0;if(g>.35&&!windOn){windOn=true;SFX.gust();if(know.back<3&&free){learn('back');say('Wind at your back',0xfff0c8)}}else if(g<.05)windOn=false}
+// you changed from road a to road b
+function crossed(a,b){const to=leads(b);if(b>9){if(know.cut<4)say('Shortcut',0xffe08a)}else if(to!==leads(a)&&clock-swapT>1){swapT=clock;SFX.swap(!to);if(know.sw<6){learn('sw');say(to?'Low road':'High road',to?0x9fdcff:0xffc79a)}}}
+// the line of help as a sign comes up: which road will have the wind, and which way to steer for it
+function signTip(k){if(k.c>1||k.auto||know.sw>5||know.sign>16)return'';const u=((k.total%N)+N)%N;let d=0,c=1-k.c,id=-1;
+ if(mode==='race'&&k.laps.length>=TUNE.laps-1&&u>1052)return'';
+ if(k.total<44)return know.sign<4?'Left half: '+roadName(FLIP?1:0)+'. Right half: '+roadName(FLIP?0:1):'';
+ for(let j=0;j<LINKS.length&&!d;j++){const q=LINKS[j],x=loop(u-q[2]);if(q[0]===k.c&&x<-7&&x>-(q[5]||50)-(j>7?44:62)&&(j<8||know.cut<4)){d=q[1];id=j;if(j>7)c=j+2}}
+ if(!d)for(const[a,b]of ROADS.twin.meet){const x=loop(u-a);if(x>-14&&x<loop(b-a)-22){d=k.c?-1:1;id=10+(a>0?1:0)}}
+ if(!d){signAt=null;return''}const way=d*(FLIP?-1:1)>0?'right':'left',o=gustAt(clock),now=o.n<0?-1:o.r,soon=gustAt(clock+6.5,gustB).r;
+ if(c<2&&soon!==c&&know.sw>2)return'';if(signAt!==id){signAt=id;learn(c>9?'cut':'sign')}
+ return c>9?`Shortcut on the ${way}: mind the ${c>10?'armadillos':'goat'}`:soon===c?(now===c?`Wind on the ${roadName(c)}: steer ${way}`:`Wind: ${roadName(c)} next. Steer ${way}`):now===k.c?'You have the wind: stay on your road':`Wind: ${roadName(k.c)} next. Stay here`}
 // how fast a road is just now. The short ways round the inside of a crossing lie under soft sand, so that they are no shortcut. A way between the roads has the wind of the road it leads to
 function breeze(k){const g=gustAt(clock);k.gust=leads(k.c)===g.r?g.a:0;k.snow=ROADS[k.c].pace[spotOf(k.total)]*(1+GUST.up*k.gust*(k.boost>0?.5:1))}
 // how far from the middle of shortcut c to drive, to get past the animals on it: on the side they will have left by the time this kart is there. 0: none ahead
@@ -5172,7 +5218,7 @@ const mbg=document.createElement('canvas');function drawMap(){const w=mapW(),two
  // where the tide picks between two roads, the closed one is a thin dotted line underneath
  if(ROADS){const Q=ROADS.sea,shut=line(ROADS[gateS?0:1].PT,Q.A,Q.B);g.strokeStyle='rgba(58,31,61,.5)';g.lineWidth=8;g.stroke(shut);g.strokeStyle='rgba(255,246,230,.8)';g.lineWidth=3;g.setLineDash([1,8]);g.stroke(shut);g.setLineDash([])}
  const path=line(ROADS?ROADS[gateS].PT:PT,0,N-1);g.save();g.shadowColor='rgba(58,31,61,.55)';g.shadowBlur=9;g.shadowOffsetY=3;g.strokeStyle='rgba(74,35,64,.82)';g.lineWidth=16;g.stroke(path);g.restore();g.strokeStyle='#fff6e6';g.lineWidth=8.5;g.stroke(path)}
-let coach=mem.get('coach2',0),tipT=0,goTip=false;const edge=$('rush');
+let coach=mem.get('coach2',0),tipT=0,tipS='',goTip=false;const edge=$('rush');
 const v3=new T.Vector3(),pips=[...$('meter').children],txt=(e,s)=>{if(e._t!==s){e._t=s;e.textContent=s}};
 function hud(dt){const k=me,L=TUNE.levels;tags();
  $('meter').classList.toggle('on',!!k.dir);if(k.dir){v3.set(k.r.x,k.r.gy+(k.air?k.r.y:0)-.1,k.r.z);if(foldAt(k.r.x,k.r.z,k.idx))v3.applyMatrix4(FM);v3.project(cam);$('meter').style.transform=`translate(${(v3.x+1)/2*innerWidth}px,${(1-v3.y)/2*innerHeight+(innerHeight<700&&innerHeight>innerWidth?20:26)}px)`;pips.forEach((e,i)=>e.style.setProperty('--f',clamp((k.chg-(L[i-1]||0))/(L[i]-(L[i-1]||0)),0,1)))}
@@ -5189,6 +5235,7 @@ function hud(dt){const k=me,L=TUNE.levels;tags();
  else if(state==='count'&&cupOn&&(count>2.3||!goTip)){txt($('tip'),`Race ${cup.hist.length+1} of ${legs().length}: ${trackName(...legs()[cup.hist.length])}`);$('tip').hidden=false}
  else if(state==='count'&&count>2.3){txt($('tip'),trackName(TRACKS.indexOf(TRK),FLIP));$('tip').hidden=false}
  else if(state==='count'&&goTip){txt($('tip'),(touchy?'Tap':'Press')+' Drift just before Go for a boost');$('tip').hidden=false}
+ else if(ROADS&&ROADS.twin&&state==='race'&&(tipS=signTip(k))){txt($('tip'),tipS);$('tip').hidden=false}
  else if(coach<4&&state==='race'){const b=PT[(k.idx+16)%N].k,s=k.dir?(k.lvl?(k.latch?'Tap Drift to boost':'Let go to boost'):touchy?'Slide your thumb to tighten or widen':'Steer in to tighten, away to widen'):Math.abs(b)>.02&&k.v>14?`Steer ${b>0?'right':'left'} and press Drift`:'';if(s||(tipT-=dt)<0){if(s)tipT=.5;txt($('tip'),s);$('tip').hidden=!s}}else $('tip').hidden=true;
  $('warn').hidden=warnMe==null;if(warnMe!=null){$('tip').hidden=true;txt($('warn'),look1(warnWhat).n+' behind you')}
  if((hudT-=dt)>0)return;hudT=.08;
