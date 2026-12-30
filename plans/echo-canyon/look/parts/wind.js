@@ -12,7 +12,7 @@ function millG(col,n=8){const v=[],c=[],a=new T.Color(col),b=new T.Color(0xfff3d
 function flagG(col,len=1.3,w=.62,tail=.12){const g=new T.PlaneGeometry(len,w,7,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+len/2;p.setXY(i,x,p.getY(i)*lerp(1,tail,x/len))}return merge([{...P(g,col),k:CLOTH}])}
 // what the wind moves. what: 0 windsock, 1 windmill, 2 flag. road: 0 the high one, 1 the low one. k: how long a sock is, or how fast a mill turns. g: the height of the ground
 const AIR={L:[],put(geo,what,road,x,y,z,h,s=1,k=1,g=y-6){const q=geo.index?geo.toNonIndexed():geo.clone(),n=q.attributes.position.count,a=new Float32Array(n*4),b=new Float32Array(n*4),m=new Float32Array(n*4),ph=(x*.37+z*.61)%6.28;if(s!==1)q.scale(s,s,s);for(let i=0;i<n;i++){a.set([x,y,z,h],i*4);b.set([what,road,ph,k],i*4);m.set([0,0,0,g],i*4)}q.setAttribute('pv',new T.Float32BufferAttribute(a,4));q.setAttribute('wk',new T.Float32BufferAttribute(b,4));q.setAttribute('mv',new T.Float32BufferAttribute(m,4));this.L.push({q,x,y,z})},
- done(){const C={};for(const o of this.L){const k=Math.floor(o.x/170)+Math.floor(o.z/170)*99;(C[k]=C[k]||[]).push(o)}this.L=[];
+ done(){const C={};for(const o of this.L){const k=Math.floor(o.x/260)+Math.floor(o.z/260)*99;(C[k]=C[k]||[]).push(o)}this.L=[];
   const m=Object.assign(gold('move',{v0:'attribute vec4 mv,pv,wk;uniform vec4 kGust;',v:`float a=wk.y<.5?kGust.x:kGust.y,ph=wk.y<.5?kGust.z:kGust.w;vec3 p=transformed,fc=objectNormal;
  if(wk.x<.5){float z=p.z,th=(1.-a)*1.36*smoothstep(-.3,.8,z/wk.w)+a*.13*sin(t*8.7+wk.z-z*2.4)*smoothstep(0.,1.6,z)+(1.-a)*.06*sin(t*1.3+wk.z),w=(1.-a)*.5*sin(t*.5+wk.z)+a*.12*sin(t*3.1+wk.z),C=cos(th),Z=sin(th),k=mix(.70,1.,a);p=vec3(p.x*k,p.y*k*C-z*Z,p.y*k*Z+z*C);fc=vec3(fc.x,fc.y*C-fc.z*Z,fc.y*Z+fc.z*C);C=cos(w);Z=sin(w);p.xz=vec2(p.x*C+p.z*Z,p.z*C-p.x*Z);fc.xz=vec2(fc.x*C+fc.z*Z,fc.z*C-fc.x*Z);}
  else if(wk.x<1.5){float w=ph*wk.w+wk.z,C=cos(w),Z=sin(w);p.xy=vec2(p.x*C-p.y*Z,p.y*C+p.x*Z);fc.xy=vec2(fc.x*C-fc.y*Z,fc.y*C+fc.x*Z);}
@@ -34,5 +34,5 @@ function weather(tm,dt){const now=state==='menu'||!me,x=now||chap===0?0:chap===1
  dustK=quick?x:dustK+(x-dustK)*Math.min(1,dt*1.4);dustIn=quick?y:dustIn+clamp(y-dustIn,-dt*.3,dt*.3);
  // the wind. The road that gets it next begins to stir a moment before
  const g=gustAt(tm,airO),soon=g.left<GUST.warn&&!now?.20*sst(GUST.warn,1,g.left)*(.6+.4*Math.sin(tm*9)):0;for(const r of[0,1]){const a=now?.42:g.n<0?.10+(r===gustA?soon:0):r===g.r?g.a:Math.max(.04,soon);airA[r]+=(a-airA[r])*Math.min(1,dt*5);airP[r]=(airP[r]+dt*62*airA[r])%50000}
- U.kGust.value.set(airA[0],airA[1],airP[0],airP[1]);U.kDust.value.set(dustK,dustIn,0,0);
+ U.kGust.value.set(airA[0],airA[1],airP[0],airP[1]);U.kDust.value.set(dustK,dustIn,0,0);if(TRK.fair){TRK.fair.visible=dustIn<.97;TRK.fair.position.y=-70*dustIn*dustIn}
  if(GOLD&&TRK.gold&&Math.abs(dustIn-dustAt)>(dustIn===0||dustIn===1?1e-4:.02)){dustAt=dustIn;sunlight(TRK);for(const k in STORMV)U[k].value.lerp(STORMV[k],dustIn);const h=TRK.gold.haze;U.kHz.value.set(lerp(h[0],50,dustIn),lerp(h[1],.0074,dustIn))}}

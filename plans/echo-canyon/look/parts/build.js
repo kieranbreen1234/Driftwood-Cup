@@ -38,7 +38,13 @@ function built(RL,A,grid,B){const put=(...p)=>B.put(p,0,0,0),K=(p,k)=>{p.k=k;ret
  LINKS.forEach(([a,d,f,t],k)=>{const q=k+2;wedge(a,q,d,f,1,true);wedge(leads(q),q,d,t,-1,false);if(q<10)gantry(a,f-62,d,q)});
  for(const[s,w]of[[38,1],[N-36,-1],[549,-1],[616,1]])wedge(0,1,1,s,w,w>0);
  // arrows painted on every lane that leads away
- LINKS.forEach(([a,d,f,,,o=50],k)=>{const c=k+2;onto(c);const col=c>9?0x2c242c:leads(c)?0x1f78cc:0xfff3df,L=[];for(let s=f-o+18;s<=f+6;s+=9)L.push([0,s,0,2.1,c>9?1.7:3,col]);painted(L)});onto(0)}
+ // in the colour of the road it leads to, long enough to be read from the road beside it
+ {const v=[],c3=[],u=[],ix=[],lay=(c,s,A,B,m,col)=>{tc.set(col);const h=.12*A,o=v.length/3;[[-A-m,B*.27+m],[-A*.55,B*.27+m],[-A*.2,B*.27+m],[h-m,B*.27+m],[h-m,B+m*2.4],[lerp(h,A,.5),B*.5+m*1.9],[A+m*1.9,0]].forEach(([t,w],i)=>{for(const e of[-1,1]){const p=roadAt(c,s+t/DS,e*w);v.push(p[0],p[1]+.085,p[2]);u.push(.625,.75);c3.push(tc.r,tc.g,tc.b)}if(i&&i!==4){const k=o+i*2;ix.push(k-2,k,k-1,k-1,k,k+1)}})};
+  LINKS.forEach(([,,f,,,o=50],k)=>{const c=k+2,dare=c>9,A=dare?3.2:4.8,B=dare?1.35:2.1;for(let s=f-o+(dare?14:21);s<=f+8;s+=dare?10:13){lay(c,s,A,B,.24,dare?DARE:0xfff3df);lay(c,s,A,B,0,dare?0x2a2228:leads(c)?0x1f78cc:0xe8590f)}});
+  painted([]);const m=W.children[W.children.length-1],g=geoOf(v,null,c3,ix);g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();m.geometry.dispose();m.geometry=g;m.frustumCulled=false}
+ // a board well before each shortcut: yellow, with a warning edge
+ for(const[c,s,d]of[[0,LINKS[8][2]-LINKS[8][5]-19,1],[1,LINKS[9][2]-LINKS[9][5]-19,1]]){const p=roadAt(c,s,d*13.4),q=roadAt(c,s,d*12.0),h=p[3]+Math.PI,R=[0,h,0],o=(x,y,z=0)=>[p[0]-Math.cos(h)*x*-1+Math.sin(h)*z,p[1]+y,p[2]-Math.sin(h)*x+Math.cos(h)*z];for(const e of[-1,1])put(K(P(cyl(.11,.13,3.6,8),INK,o(e*1.1,1.6)),PAINT));put(K(P(box(3.5,2.7,.14),INK,o(0,3.9),R),PAINT),K(P(box(3.2,2.4,.12),0xffd034,o(0,3.9,.05),R),PAINT),K(P(plateG(BEND),INK,o(0,3.95,.14),R,[d*.92,.92,1]),PAINT));for(let i=0;i<6;i++)put(K(P(box(.3,.46,.04),i%2?0xfff3df:0xd8402e,o(-1.5+i*.6,2.42,.06),R),PAINT))}
+ onto(0)}
 
 // striped windsocks beside both roads, from one to the next in view
 function windsocks(A,grid,B){const spot2=footing(A,grid),G=[sockG(HIGHC),sockG(LOWC)];for(const c of[0,1]){let d=1;for(let s=14;s<N-14;s+=49){let o=null,h=0;for(const u of[0,6,-6,12,-12,18]){for(const e of[d,-d]){onto(c);const E=e<0?-LAY.own[0][spotOf(s+u)]:LAY.own[1][spotOf(s+u)],p=at(s+u,e*(E+4.6)),q=spot2(p.x,p.z);if(q&&q.D>1.2&&q.D<6&&Math.abs(q.y-high(s+u))<1.3){o=q;h=p.h;d=-e;break}}if(o)break}
