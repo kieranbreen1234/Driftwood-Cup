@@ -8,3 +8,4 @@ sw(" for(const m of t.cast){const c=m.isInstancedMesh?new T.InstancedMesh(m.geom
 sw("R.setClearColor(0xffffff,1);R.setRenderTarget(a);R.render(q,cam);for(const c of q.children)if(c.isInstancedMesh)c.dispose();","R.setClearColor(0xffffff,1);if(t.land)bakeRock(t,w,h,a);else{R.setRenderTarget(a);R.render(q,cam)}for(const c of q.children)if(c.isInstancedMesh)c.dispose();")
 sw("// ---- what stands by the water, upside down ----",rd('bake.js')+"\n// ---- what stands by the water, upside down ----")
 sw("// the thin sheet of water that runs over the causeway",rd('water.js')+"\n// the thin sheet of water that runs over the causeway")
+sw("function slack(){","function slack(){dustK=dustIn=0;")

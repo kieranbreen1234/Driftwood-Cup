@@ -45,13 +45,13 @@ function canyon(){seed=4409;const t0=performance.now(),grid=[-702,-300,3,268,184
  L1=carve(A,grid,{labels:lab,hang,skip,sunny}),
  inCave=(x,z)=>x>-268&&x<-40&&z>-215&&z<-85,
  L2=carve(A,grid,{which:A.inside,box:inCave,lid:A.vault,skip,open:(x,y,z,a,up)=>{const v=Math.round((z-Z0)/G)*W1+Math.round((x-X0)/G);A.look(x,z,v,true);return[A.a<0?.36:deep(A.a,A.S[A.a])*(up?.85:1),...gleam(x,y,z)]}});
- dome(TRK,-300,-20);
+ dome(TRK,-300,-20);desert();
  // the land, in pieces of about 85 m. Each has a plain copy for far away, and one that only throws shadows
  const landM=Object.assign(gold('land',{v0:'attribute vec4 gk,gc;varying vec4 vK,vC;varying vec2 vG;',v:'vK=gk;vC=gc;vG=position.xz;',f0:'varying vec4 vK,vC;varying vec2 vG;uniform sampler2D lay;'},{lay:{value:layerPic()}}),{isGold:true});TRK.land=[];TRK.cast2=[];let tri=0,far=0;
  for(const L of[L1,L2]){const at={position:new T.BufferAttribute(L.P,3),normal:new T.BufferAttribute(L.Q,4,true),gk:new T.BufferAttribute(L.K,4),gc:new T.BufferAttribute(L.C,4,true)},shape=(...q)=>{const ix=q.flat(),g=new T.BufferGeometry(),b=new T.Box3();g.attributes=at;g.setIndex(new T.BufferAttribute(new Uint32Array(ix),1));for(const i of ix)b.expandByPoint(t1.fromArray(L.P,i*3));g.boundingBox=b;g.boundingSphere=b.getBoundingSphere(new T.Sphere());return g},add=(g,on)=>{const m=new T.Mesh(g,landM);m.renderOrder=1.2;if(on)m.layers.enable(1);W.add(m);return m};
   for(const k in L.I){const{f,w,s,h,c}=L.I[k];if(!f.length&&!w.length&&!c.length)continue;tri+=(f.length+w.length+c.length)/3;const n=add(shape(f,w,c),false);if(w.length>s.length){const m=add(shape(f,s,c),true),b=n.geometry.boundingSphere;far+=(f.length+s.length+c.length)/3;TRK.far.push({m:n,low:m,x:b.center.x,z:b.center.z,d:b.radius+38,dl:b.radius+8,end:1e4})}else n.layers.enable(1);TRK.land.push(n);
    if(h.length||c.length){const q=new T.Mesh(shape(h,c),landM);q.visible=false;q.back=.2;W.add(q);TRK.cast2.push(q)}}}
- river(A,lab,grid);trails(RL,A,grid,deep);const B=batch(150,dMat,250);built(RL,A,grid,B);B.done(true);growth(A,grid);
+ river(A,lab,grid);trails(RL,A,grid,deep);const B=batch(150,dMat,250);built(RL,A,grid,B);windsocks(A,grid,B);B.done(true);AIR.done();gustG(RL);growth(A,grid);TRK.wet=(t,dt)=>forShow(()=>weather(t,dt));
  TRK.info={tri,far,pts:(L1.P.length+L2.P.length)/3,pieces:TRK.land.length,ms:performance.now()-t0};onto(0)}
 // the water: a level sheet a little wider than the river bed, hidden under the banks. u: which way it runs, how far from the bank, and how quickly
 function river(A,lab,[X0,Z0,G,NX,NZ]){const W1=NX+1,near=new Uint8Array(lab.length),D=new Float32Array(lab.length),v=[],u=[],id=new Int32Array(lab.length).fill(-1),ix=[];
@@ -64,7 +64,7 @@ function river(A,lab,[X0,Z0,G,NX,NZ]){const W1=NX+1,near=new Uint8Array(lab.leng
  const cell={},P=g.attributes.position;for(let i=0;i<ix.length;i+=3){const c=Math.floor(P.getX(ix[i])/110)+Math.floor(P.getZ(ix[i])/110)*50;(cell[c]=cell[c]||[]).push(ix[i],ix[i+1],ix[i+2])}const m=riverM();TRK.river=[];for(const c in cell){const q=new T.BufferGeometry(),b=new T.Box3();q.attributes=g.attributes;q.setIndex(cell[c]);for(const i of cell[c])b.expandByPoint(t1.fromBufferAttribute(P,i));q.boundingBox=b;q.boundingSphere=b.getBoundingSphere(new T.Sphere());const w=new T.Mesh(q,m);w.renderOrder=1.15;W.add(w);TRK.river.push(w)}}
 // all roads and ways, with their kerbs
 let trailM=null;
-function trails(RL,A,grid,deep){const m=trailM=Object.assign(gold('trail',{v0:'attribute vec4 rd,ed,rk;varying vec4 vR,vE,vS;varying vec2 vG;',v:'vR=rd;vE=ed;vS=rk;vG=position.xz;',f0:'varying vec4 vR,vE,vS;varying vec2 vG;'}),{isGold:true}),cross=ROADS.twin.cross,over=s=>cross.some(c=>Math.abs(s-c)<16)?1:0;TRK.deck=[];
+function trails(RL,A,grid,deep){const m=trailM=Object.assign(gold('trail',{v0:'attribute vec4 rd,ed,rk;varying vec4 vR,vE,vS;varying vec2 vG;',v:'vR=rd;vE=ed;vS=rk;vG=position.xz;',f0:'varying vec4 vR,vE,vS;varying vec2 vG;uniform vec4 kGust;'}),{isGold:true}),cross=ROADS.twin.cross,over=s=>cross.some(c=>Math.abs(s-c)<16)?1:0;TRK.deck=[];
  const wood=[over,s=>s>387&&s<405?1:0,,,s=>s>368&&s<426?1:0,s=>s>386&&s<422?1:0,,,,,s=>s>1008&&s<1050?1:0];
  for(let c=0;c<12;c++)TRK.deck.push(...pieces(laneG(RL[c],RL,A,grid,{wood:wood[c],dark:s=>deep(c,s)}),m,20*38));
  for(let c=0;c<12;c++){onto(c);if(PADS.length){const p=pads(PADS);p.renderOrder=1;W.add(p)}}onto(0)}
