@@ -4691,7 +4691,7 @@ const table=(o,last)=>`<li class="hd${last?'':' one'}"><span></span><span></span
 function cupEnd(n){const r=cup.hist.length,L=legs(),left=L[r];$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('leg').textContent=`Race ${r} of ${L.length}, ${trackName(...L[r-1])}. Cup standings:`;$('rank').innerHTML=table(standings(),cup.hist[r-1]);
  $('sum').textContent=left?`Next: ${trackName(...left)}. Your cup is saved, so you can stop here and carry on later.`:'That was the last race.';$('again').textContent=left?'Next race':'See the podium';show('end')}
 const order=()=>[...all,...(net?net.out.filter(k=>k.fin!=null):[])].sort((a,b)=>a.fin!=null||b.fin!=null?(a.fin??1e9)-(b.fin??1e9):b.total-a.total);
-// rivals follow the racing line, drift through bends and earn small boosts
+// rivals follow the racing line, drift through bends and earn small boosts. So does your own kart once you have finished: if you crossed the line beside the road, it comes back onto it gently
 function rival(k,dt){const c=cls(),D=level(),ah=at(k.total+14),now=at(k.total),gap=me&&!k.you?(me.total-k.total)*DS:0,bend=Math.abs(now.k);
  let line=clamp(ah.k*D.line[0],-D.line[1],D.line[1])+k.own*(1-Math.min(1,Math.abs(ah.k)*20));if(TRK.pack)line=tracks(k,line,k.you?1:D.tracks);if(TRK.p.rail)line=follow(k,line,k.you?1:D.tracks);if(PIECES.GLOW)line=heed(k,line,k.you?0:D.tracks*.65,k.you?0:D.risk,k.you?0:D.pads);const twin=ROADS&&ROADS.twin;if(twin){if(!k.you)ponder(k,D);line=bySide(k,line)}
  // pull out early to go around someone in front
@@ -4710,7 +4710,7 @@ function rival(k,dt){const c=cls(),D=level(),ah=at(k.total+14),now=at(k.total),g
  k.lvl=k.dir?earned():0;if(k.boost>0){tgt*=k.soda?1.27:D.pow;k.boost-=dt}else{k.soda=false;if(k.surf>0)tgt*=surfV(k);else if(k.slip>0)tgt*=1+(k.you?0:D.slip)}if(k.wash>0){tgt*=TUNE.wash.slow;{const g=road(k.total,k.lat);line=g.c+clamp(k.lat+k.wd*7-g.c,-g.w,g.w)}k.wash-=dt}k.go=Math.max(0,k.go-dt);if(k.hurt>0){k.dir=0;k.hold=0;k.lvl=0}
  if(k.wet>0)tgt*=TUNE.wet;tgt*=k.boost>0&&k.snow<1?(1+k.snow)/2:k.snow;if(k.ride>.02)k.lv+=SLIDE.push*c*shove(k.total,k.lat,clock)*k.ride*dt;if(!k.you)tgt=Math.min(tgt,TUNE.top*c*D.cap);
  if(k.hurt>0)k.v+=(TUNE.top*c*(k.ride>.4?.75:.28)-k.v)*ease(4,dt);else k.v+=clamp((tgt-k.v)*2.2,-14,k.soda?34:k.go>0?25:17)*dt;
- k.lv+=((line-k.lat)*5-k.lv*4.4)*dt;k.lv=clamp(k.lv,-6,6);k.lat+=k.lv*dt;{const g=road(k.total,k.lat),a=Math.max(g.c-g.w,g.lo),b=Math.min(g.c+g.w,g.hi);if(k.lat<a||k.lat>b){if(LAY.own&&(k.lat>b?b===g.hi:a===g.lo))k.lat-=putBack(k.lat,g,k.lat>b?1:-1,k.lv*dt);else k.lat=clamp(k.lat,a,b);k.lv=0}}
+ k.lv+=((line-k.lat)*5-k.lv*4.4)*dt;k.lv=clamp(k.lv,-6,6);k.lat+=k.lv*dt;{const g=road(k.total,k.lat),a=Math.max(g.c-g.w,g.lo),b=Math.min(g.c+g.w,g.hi);if(k.lat<a||k.lat>b){if(LAY.own&&(k.lat>b?b===g.hi:a===g.lo))k.lat-=putBack(k.lat,g,k.lat>b?1:-1,k.lv*dt);else if(k.you){k.lat+=clamp(clamp(k.lat,a,b)-k.lat,-4*dt,4*dt);if(k.lv*k.lat>0)k.lv=0}else k.lat=clamp(k.lat,a,b);if(!k.you)k.lv=0}}
  k.total+=k.v*dt/(PT[k.idx].d||DS)/(1-clamp(now.k*k.lat,-.4,.4));const p=at(k.total,k.lat);k.x=p.x;k.z=p.z;k.mv=p.h-clamp(k.lv/Math.max(k.v,8),-.4,.4);k.steer=clamp(now.k*20,-1,1);
  [k.slide,k.sv]=damp(k.slide,k.dir?k.dir*.38:0,k.sv,.25,dt);k.idx=((Math.round(k.total)%N)+N)%N;if(k.you&&!LIFT)k.y=0;
  if(!k.you&&k.fin==null&&k.total>=N*TUNE.laps)finish(k)}
