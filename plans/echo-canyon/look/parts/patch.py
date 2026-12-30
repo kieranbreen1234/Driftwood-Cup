@@ -1,0 +1,10 @@
+# changes in the rest of the game
+sw("{n:'Echo Canyon',id:'echo',","{gold:MESA,n:'Echo Canyon',id:'echo',")
+sw("// the sea: clear and green over the sand, deep blue further out",rd('mesa.js')+"\n// the sea: clear and green over the sand, deep blue further out")
+sw("for(const k in SURF)SURF[k]=SURF[k].replace('ALPINE',ALPINE)",rd('surf.js')+"\nfor(const k in SURF)SURF[k]=SURF[k].replace('ALPINE',ALPINE)")
+sw("=t.casters=t.herds=t.cast2=null;","=t.casters=t.herds=t.cast2=t.land=t.deck=t.river=null;")
+sw("a=new T.WebGLRenderTarget(w,h,o),b=new T.WebGLRenderTarget(w,h,{...o,minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true}),q=new T.Scene();","a=new T.WebGLRenderTarget(w,h,{...o,depthBuffer:!!t.land}),b=new T.WebGLRenderTarget(w,h,{...o,minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true}),q=new T.Scene();")
+sw(" for(const m of t.cast){const c=m.isInstancedMesh?new T.InstancedMesh(m.geometry,shadeM,m.count)"," if(!t.land)for(const m of t.cast){const c=m.isInstancedMesh?new T.InstancedMesh(m.geometry,shadeM,m.count)")
+sw("R.setClearColor(0xffffff,1);R.setRenderTarget(a);R.render(q,cam);for(const c of q.children)if(c.isInstancedMesh)c.dispose();","R.setClearColor(0xffffff,1);if(t.land)bakeRock(t,w,h,a);else{R.setRenderTarget(a);R.render(q,cam)}for(const c of q.children)if(c.isInstancedMesh)c.dispose();")
+sw("// ---- what stands by the water, upside down ----",rd('bake.js')+"\n// ---- what stands by the water, upside down ----")
+sw("// the thin sheet of water that runs over the causeway",rd('water.js')+"\n// the thin sheet of water that runs over the causeway")
