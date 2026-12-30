@@ -1,5 +1,0 @@
-const {lapTimes}=require('./wind4.js');const N=1109,V=24.5;const links=[],two=(g,e)=>{links.push([g,e,0,1],[g,e,1,0])};two(168,284);two(336,460);two(699,815);two(863,977);
-const shared=[[553,597],[1082,1137]];
-const I={'every 12 s, 7.5 on lap 3':[12,11,13,11,12,13,11,12,8,7,8,7,8,7,8,7,8,7,8],'every 15 s, 10 on lap 3 ':[15,14,16,14,15,14,10,9,10,9,10,9,10,9,10]};
-for(const gain of[+(process.argv[2]||.12)])for(const cost of[0,.2])for(const i in I){let a=0,b=0,c=0,k=0,sh=0,st=0,lo=9,hi=-9;for(const first of[0,1])for(const off of[0,4,8]){const ints=[Math.max(2,I[i][0]-off),...I[i].slice(1)],r=lapTimes({N,V,links,shared,gain,ints,first,cost}),mean=(r.high.t+r.low.t)/2,w=(mean-r.warned.t)/3;a+=w;lo=Math.min(lo,w);hi=Math.max(hi,w);b+=(mean-r.best)/3;c+=r.warned.n/3;sh+=r.warned.share;st+=mean/3;k++}
- console.log('wind +'+(gain*100).toFixed(0)+'%, turns',i,'| each switch costs',cost,'s | staying',(st/k).toFixed(1),'s a lap | switching with the wind wins',(a/k).toFixed(2),'s a lap (from',lo.toFixed(2),'to',hi.toFixed(2)+'), best possible',cost?'-':(b/k).toFixed(2),'| switches',(c/k).toFixed(1),'| in the wind',(sh/k*100).toFixed(0)+'%')}
