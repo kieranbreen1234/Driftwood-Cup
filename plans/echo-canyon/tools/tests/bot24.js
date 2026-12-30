@@ -21,7 +21,7 @@ window.__twin=(kind,W)=>{const drift=kind!=='plain',R=(s=>()=>{s=(s*1103515245+1
   const m=Math.min(1.6,g.w*.4);line=g.c+cl(line-g.c,-g.w+m,g.w-m);{const far=side&&go&&k.c<2&&LAY.t[side>0?1:0][i]>9?8:3.5;if(Math.abs(line-k.lat)>far)line=k.lat+cl(line-k.lat,-far,far)}
   if(k.c>9){const fs=freeSide(k,k.c);if(fs)line=fs}
   // steer
-  const he=wrap(q.h-k.mv),lat=k.lat-line,want=v*K(Math.round(n*.6))-lat*.22-he*1.6,in1=Math.sin(wrap(p.h-k.mv))*v,soon=k.lat+in1*.5;inp.brake=false;inp.keys=false;
+  const he=wrap(q.h-k.mv),lat=k.lat-line,want=v*K(Math.round(n*.6))-lat*(side&&go&&k.c<2&&!k.dir&&!(LAY.t[side>0?1:0][i]>9)?.42:.22)-he*1.6,in1=Math.sin(wrap(p.h-k.mv))*v,soon=k.lat+in1*.5;inp.brake=false;inp.keys=false;
   if(k.dir){const w=want*k.dir/c,mid=1.12;inp.steer=cl(w>=mid?(w-mid)/(TUNE.driftTight-mid):(w-mid)/(mid-TUNE.driftWide),-1,1)*k.dir;let f=0;for(let j=4;j<14;j++)f+=K(j);f/=10;
    inp.drift=!(f*k.dir<(window.__thr||[.016,.009])[1]||st.jam||side&&(soon-line)*k.dir>4&&w<.6)}
   else{inp.steer=cl(want/(1.4*c),-1,1);let f=0;for(let j=5;j<16;j++)f+=K(j);f/=11;const F=Math.sign(f);

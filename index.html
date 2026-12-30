@@ -274,8 +274,8 @@ const WHO=[
 // tracks: how much they look for the fast lines in the snow. cool: least seconds between coconuts or waves aimed at you. dodge, get: how often they dodge sunscreen and pick up items. smart: they save items for the right moment
 const DIFF=[
  {n:'Easy',p:.94,gap:[1,.985,.965],mix:false,up:.07,dn:.09,far:0,cap:9,line:[115,5],bend:3.4,boost:[[.9,.7],[1.8,.7]],pow:1.12,pads:0,risk:.25,tracks:0,wind:[0,5,1,1],cool:15,dodge:.3,get:.35,smart:false,slip:0,go:0,beach:1,peak:1,lantern:1,moss:1,echo:1},
- {n:'Medium',p:1.11,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,risk:.5,tracks:.6,wind:[.7,4,1,1.8],cool:10,dodge:.65,get:.55,smart:true,slip:.05,go:.35,beach:.988,peak:.963,lantern:.982,moss:1.032,echo:1},
- {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,tracks:1,wind:[1,2.5,.8,1.8],cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:.989,peak:.977,lantern:.995,moss:1.031,echo:1}];
+ {n:'Medium',p:1.11,gap:[1,.98,.96],mix:true,up:.12,dn:.04,far:.07,cap:1.36,line:[135,5.6],bend:3.2,boost:[[.8,.8],[1.7,1.2]],pow:1.17,pads:3,risk:.5,tracks:.6,wind:[.7,4,1,1.8],cool:10,dodge:.65,get:.55,smart:true,slip:.05,go:.35,beach:.988,peak:.963,lantern:.982,moss:1.032,echo:.992},
+ {n:'Hard',p:1.092,gap:[1,.98,.96],mix:true,up:.12,dn:.02,far:.05,cap:1.36,line:[150,6.2],bend:3.2,boost:[[.7,.8],[1.5,1.4]],pow:1.22,pads:7,risk:.7,tracks:1,wind:[1,2.5,.8,1.8],cool:8,dodge:.85,get:.65,smart:true,slip:.06,go:.6,beach:.989,peak:.977,lantern:.995,moss:1.031,echo:1.025}];
 // snow, city and moss: how the same item looks and what it's called on Snowdrift Peak, in Lantern City and at Mossfall Temple. It works the same way
 const RINGPIC=c=>`<circle cx="32" cy="32" r="19" fill="none" stroke="${c}" stroke-width="16"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="14.920 14.920"/><g fill="none" stroke="#07363d" stroke-width="2.500"><circle cx="32" cy="32" r="27.500"/><circle cx="32" cy="32" r="10.500"/></g>`;
 const ITEM={
@@ -1880,7 +1880,7 @@ function echoPlan(){const H0=fromCorners(RIM.map(q=>[...q,0])),L0=fromCorners(RI
  const across=(P,i,Q)=>{const p=P[i],u=j=>{const q=Q[mod(j)];return(q.x-p.x)*p.tx+(q.z-p.z)*p.tz};let b=NaN;for(let j=i-9;j<i+9;j++){const a=u(j),c=u(j+1);if(a<=0&&c>0){const x=Q[mod(j)],y=Q[mod(j+1)],t=-a/(c-a),l=(lerp(x.x,y.x,t)-p.x)*p.rx+(lerp(x.z,y.z,t)-p.z)*p.rz;if(!(Math.abs(l)>Math.abs(b)))b=l}}return b};
  // edges, limits, the rock between two roads, and who lies beside whom
  main.trim=q0=>{const L=roads.map((r,c)=>c?r.LAY:q0),V=2.8,z=v=>new Float64Array(n).fill(v),room0=c=>c>9?.3:V;
-  L.forEach((q,c)=>{const h=halfOf(c),V=room0(c);q.odd.fill(1);q.t=[0,1].map(()=>new Int8Array(n).fill(-1));q.o=[z(0),z(0)];q.b=[z(-99),z(99)];q.hold=[z(-99),z(99)];q.own=[z(-h),z(h)];for(let i=0;i<n;i++){q.eL[i]=-h;q.eR[i]=h;q.wL[i]=Math.max(q.wL[i],-h-V);q.wR[i]=Math.min(q.wR[i],h+V)}});
+  L.forEach((q,c)=>{const h=halfOf(c),V=room0(c);q.odd.fill(1);q.t=[0,1].map(()=>new Int8Array(n).fill(-1));q.o=[z(0),z(0)];q.b=[z(-99),z(99)];q.hold=[z(-99),z(99)];q.firm=[0,1].map(()=>new Uint8Array(n));q.own=[z(-h),z(h)];for(let i=0;i<n;i++){q.eL[i]=-h;q.eR[i]=h;q.wL[i]=Math.max(q.wL[i],-h-V);q.wR[i]=Math.min(q.wR[i],h+V)}});
   const E=q=>[q.eL,q.eR],W=q=>[q.wL,q.wR];
   // a stretch where two roads lie side by side with nothing between them: q on side d of p, from step a to step b. ra, rb: rock ends at a, rock begins at b. grow: for a way, how much of its lane is there yet, from 0 to 1
   const beside=(p,q,d,a,b,ra,rb,grow,until)=>{const P=L[p],Q=L[q],w=halfOf(q),Vq=room0(q),s=d>0?1:0,r=1-s,D=k=>d*across(R[p],mod(k),R[q]),D2=k=>-d*across(R[q],mod(k),R[p]),ok=k=>D(k)<34&&D2(k)<34,rock=k=>Math.max(ra?a-k:-99,rb?k-b:-99),
@@ -1893,12 +1893,12 @@ function echoPlan(){const H0=fromCorners(RIM.map(q=>[...q,0])),L0=fromCorners(RI
     const v=[d*inP,d*(x-inQ)].sort((a,b)=>a-b),v2=[-d*inQ,-d*(y-inP)].sort((a,b)=>a-b),g=last?0:NEAR*clamp((u+4)/11,0,1);if(far||!(P.iL[i]||P.iR[i])){P.iG[i]=g;P.iL[i]=v[0];P.iR[i]=v[1]}if(far||!(Q.iL[i]||Q.iR[i])){Q.iG[i]=g;Q.iL[i]=v2[0];Q.iR[i]=v2[1]}
     if(grow){set(E(Q),s,i,lane-w);set(W(Q),s,i,lane-w+Vq);set(Q.own,s,i,lane-w)}else set(P.own,s,i,hp);if(!grow)set(Q.own,r,i,hq);else if(ra&&!last)set(Q.own,r,i,y+HW);
     // the whole strip of road, both halves of it. A lane that closes belongs to those who come out of it: for the others the road ends where it always does, or they would run wide into the lane's end
-    if(!last){set(E(Q),r,i,y+HW);set(W(Q),r,i,y+HW+V);const e=grow?x-w+lane:x+HW;if(!grow||lane>.01||far){set(E(P),s,i,Math.max(Math.abs(E(P)[s][i]),e));set(W(P),s,i,Math.max(far?0:Math.abs(W(P)[s][i]),grow&&ra?Math.min(e+Vq,HW+V):e+(grow?Vq:V)))}}
+    if(!last){set(E(Q),r,i,y+HW);set(W(Q),r,i,y+HW+V);const e=grow?x-w+lane:x+HW;if(!grow||lane>.01||far){set(E(P),s,i,Math.max(Math.abs(E(P)[s][i]),e));set(W(P),s,i,Math.max(far?0:Math.abs(W(P)[s][i]),grow&&ra&&q>9?Math.min(e+Vq,HW+V):e+(grow?Vq:V)))}}
     // who lies beside whom, how far away, and where the line between them is. Past the tip of the rock it counts only while the two still run the same way, so that nobody's place round the lap changes as they cross
     // Karts, rivals and items change road only when they are well over the line (2 m, less near the rock), so nobody does so by scraping along it.
-    // hold: how far those can go who don't mean to change (see wish). They slide along there as if along a soft bank of sand, and before the rock begins it leads them back to their own road
+    // hold: how far those can go who don't mean to change (see wish), and firm: where nobody else changes at all. They slide along there as if along a soft bank of sand, and before the rock begins it leads them back to their own road
     const wide=Math.min(3,w),thin=grow&&lane<wide,m=.25+(grow?ra?0:1.75:1)*clamp((-u-4)/11,0,1);if(u<(grow?q>9?5:9:3)){Q.t[r][i]=p;Q.o[r][i]=-d*y;Q.b[r][i]=thin?d*99:-d*(hq+(y-hp-hq)/2+m);if(!thin&&!(grow&&2*w*grow(k-4)<wide&&rb)){P.t[s][i]=q;P.o[s][i]=d*x;P.b[s][i]=grow&&ra?d*99:d*(hp+(x-hp-hq)/2+m)}}
-    if(rb&&k-b<=8){const v=k-b,f=clamp((v+12)/19,0,1),h=grow?1.9:1.1;if(v>=-13||grow&&!thin){P.hold[s][i]=d*lerp(hp+h,inP-NEAR,f);if(!grow)Q.hold[r][i]=-d*lerp(hq+h,inQ-NEAR,f)}}}};
+    if(rb&&k-b<=8){const v=k-b,f=clamp((v+12)/19,0,1),h=grow?1.9:1.1+.116*Math.max(0,-12-v);if(v>=-45||grow&&!thin){P.hold[s][i]=d*lerp(hp+h,inP-NEAR,f);if(!grow)Q.hold[r][i]=-d*lerp(hq+h,inQ-NEAR,f);if(grow||v>=-13)P.firm[s][i]=Q.firm[r][i]=1}}}};
   let z1=S[1],z0=S[8],y0=S[4],y1=S[5];const slant=u=>{u=clamp(u,0,1);const e=.15,q=1/(2*e*(1-e));return u<e?u*u*q:u>1-e?1-(1-u)**2*q:(u-e/2)/(1-e)},wide=i=>across(A,mod(i),R[1]);while(wide(z1)<13.5)z1++;while(wide(z0)<13.5)z0--;while(wide(y0)<13.5)y0--;while(wide(y1)<13.5)y1++;
   roads.twin.meet=[[z0-n,z1],[y0,y1]];
   beside(0,1,1,z0-n,z1,true,true);beside(0,1,1,y0,y1,true,true);
@@ -3806,8 +3806,8 @@ function ride(k,dt){if(k.auto)fall(k,dt);
  const p=PT[k.idx],m=grade(s)*(up?.7:1),n=k.rise?k.rise*.9:k.air?clamp((k.vy+gv)/Math.max(k.v,10)*.5,-.3,.3):0,q=ease(k.air?3.5:up?6:15,dt); // nose follows the flight, then the slope
  k.tx+=((k.air?n*Math.sin(k.mv):m*p.tx)-k.tx)*q;k.tz+=((k.air?n*Math.cos(k.mv):m*p.tz)-k.tz)*q;
  k.sqv+=(-190*k.sq-19*k.sqv)*dt;k.sq=clamp(k.sq+k.sqv*dt,-.16,.08)}
-// somebody who means to take a shortcut has only a short lane to get into it. So while it is open beside them, the help doesn't hold them back from the rock behind it, and only minds the lane's far edge
-function intoGap(k,i){const L=LAY,d=k.side>0?1:0;if(!L.t||!k.side||L.t[d][i]<10||Math.abs(L.b[d][i])>90)return null;const g=strip1,a=d?L.own[0][i]:L.o[d][i]-SLIM,b=d?L.o[d][i]+SLIM:L.own[1][i];g.c=(a+b)/2;g.w=(b-a)/2;g.kept=false;return g}
+// somebody who means to change road has only a short lane to get into. So while it is open beside them, the help doesn't hold them back from the rock behind it, and only minds the lane's far edge
+function intoGap(k,i){const L=LAY,d=k.side>0?1:0;if(!L.t||!k.side||k.c>1||L.t[d][i]<2||Math.abs(L.b[d][i])>90)return null;const g=strip1,w=halfOf(L.t[d][i]),a=d?L.own[0][i]:L.o[d][i]-w,b=d?L.o[d][i]+w:L.own[1][i];g.c=(a+b)/2;g.w=(b-a)/2;g.kept=false;return g}
 // steering help: look 0.6 s ahead, and if this much turning would leave the road, ease it back just enough
 function stayOn(k,want,p,i,c,ouch){let G=TUNE.guard[pref.help]*c*(k.dir||k.since<.7?1:.4+.6*Math.min(1,Math.abs(k.steer)*2.2));const a=wrap(p.h-k.mv);if(!G||ouch||k.v<8||Math.cos(a)<.3)return want;
  const t=.6,q=PT[(i+Math.round(k.v*.28/DS))%N].k*k.v;let m=k.lat+(k.v*Math.sin(a)+k.px*p.rx+k.pz*p.rz)*t;const g=intoGap(k,i)||keepTo(road(k.total+k.v*t/DS,m,strip1),k.total+k.v*t/DS,k.side),lim=g.w-Math.min(1.4,g.w*.35),f=2/(k.v*t*t);if(g.kept)G=TUNE.guard[2]*c;m-=g.c;const d=clamp(clamp(want,q+(-lim-m)*f,q+(lim-m)*f)-want,-G,G);
@@ -3854,8 +3854,8 @@ function surf(k,dt){let f=0;if(!k.fly&&k.y<1.6)for(const q of PIECES.SURF||[]){c
 function toWave(k,line,D){for(const q of PIECES.SURF||[]){const u=loop(k.total-q.s);if(u<-10||u>q.e-q.s-8)continue;const c=swell(q,clock);if(c&&c.a>.1&&c.left>.7&&Math.abs(c.l-k.lat)<6.5&&(k.i*3+q.s+Math.floor(k.total/N)*7)%10<D.risk*10+2)return c.l}return line}
 /* ---------- the two roads of Echo Canyon ---------- */
 // how they lie is worked out in echoPlan. Every kart, item and speed pad has the number of its road in c: 0 the high road, 1 the low one, 2 to 9 the ways between them
-// has something crossed the line to the road beside its own? Says which road it is on now. m: which way a kart means to go. Where a lane has opened, only those who mean to change can
-const beyond=(c,s,l,m=9)=>{const L=ROADS[c].LAY,i=spotOf(s);return L.t[1][i]>=0&&l>L.b[1][i]&&(m>0||L.hold[1][i]>90)?L.t[1][i]:L.t[0][i]>=0&&l<L.b[0][i]&&(m<0||m===9||L.hold[0][i]<-90)?L.t[0][i]:c};
+// has something crossed the line to the road beside its own? Says which road it is on now. m: which way a kart means to go (9: a thing that means nothing). Those who mean to change do so at the line. Whoever does nothing, or steers back, has to be well over it, and beside a lane or close to the rock (firm) they don't change at all
+const beyond=(c,s,l,m=9)=>{const L=ROADS[c].LAY,i=spotOf(s);for(const d of[1,0]){const o=d?1:-1,far=o*(l-L.b[d][i]);if(L.t[d][i]>=0&&far>0&&(m===9||m===o||!L.firm[d][i]&&far>(m?3.4:1.2)))return L.t[d][i]}return c};
 // a kart or an item goes on on road c, at the very spot where it is. Only the numbers that say where that is change, so nothing jumps
 function rehome(o,c){const K=o.total!=null,s0=K?o.total:o.s;onto(o.c);const p=K?{x:o.x,z:o.z}:at(s0,o.l);onto(o.c=c);const s=along(p.x,p.z,nearest(p.x,p.z,spotOf(s0))),a=at(s),b=at(s,1),X=b.x-a.x,Z=b.z-a.z,l=((p.x-a.x)*X+(p.z-a.z)*Z)/(X*X+Z*Z),t=s0+loop(s-step0(s0));if(K){o.total=t;o.lat=l;o.side=0}else{o.s=t;o.l=l}}
 // things that roll along a road by themselves change road like karts do, and keep off the rock. m: how far from the edge
@@ -3880,6 +3880,8 @@ function bySide(k,line){const i=spotOf(k.total),d=k.c>1?LINKS[k.c-2][1]*(FLIP?-1
  if(k.c>1){const u=loop(k.total-LINKS[k.c-2][3]);if(u>-1&&LAY.t[d][i]>=0)return LAY.o[d][i];return u>-24&&u<0?(d?1:-1)*3:k.c>9&&freeSide(k,k.c)||line}
  if(!k.side)return line;const t=LAY.t[d][i];if(t>=0&&Math.abs(LAY.b[d][i])<90)return k.side*Math.max(k.side*(LAY.o[d][i]+(t>9?freeSide(k,t):0)),k.side*LAY.b[d][i]+2);
  const j=spotOf(k.total+6);return k.side*Math.max(HW-2.2,(d?LAY.eR[j]:-LAY.eL[j])-1.6)}
+// leaving room for others may not make a rival miss the lane it wants
+function sure(k,line){if(!k.side||k.c>1)return line;const d=k.side>0?1:0,b=LAY.b[d][spotOf(k.total)];return LAY.t[d][spotOf(k.total)]>=0&&Math.abs(b)<90?k.side*Math.max(k.side*line,k.side*b+1.4):k.side*Math.max(k.side*line,3)}
 // where a choice of road counts from and until when: at the start, halfway round, and on the eight ways in the order of LINKS
 const CHOOSE=[[6,170],[560,712],[161,352],[193,352],[350,560],[355,560],[702,884],[735,884],[882,1119],[886,1119]],gustB={};
 // how many more seconds of wind there will be on the other road than on this kart's own, while it drives from step a to step b
@@ -4129,7 +4131,7 @@ k.since+=dt;
   if(mode==='race'&&lap===TUNE.laps-1){say('Final lap',0xffffff);SFX.last();if(!PIECES.GLOW)hurry()}
   if(mode==='race'&&lap>=TUNE.laps)finish(k)}
  const back=Math.cos(k.mv-p.h)<-.3&&k.v>4;wrong=back?wrong+dt:0}
-function finish(k){k.fin=clock;if(!k.you)return;k.auto=true;k.pace=.9;k.own=0;endDrift(k,false);state='end';hush();quiet();endT=endK=volley=0;endS=k.lat>0?-1:1;endAt=k.total;k.ring=Math.min(k.ring,.3);
+function finish(k){k.fin=clock;if(!k.you)return;k.auto=true;k.side=0;k.pace=.9;k.own=0;endDrift(k,false);state='end';hush();quiet();endT=endK=volley=0;endS=k.lat>0?-1:1;endAt=k.total;k.ring=Math.min(k.ring,.3);
  for(let i=0;i<70;i++)puff(k.x+rnd(-5,5),rnd(3,8),k.z+rnd(-5,5),rnd(-4,4),rnd(2,9),rnd(-4,4),rnd(1,2),rnd(.12,.22),[0xff5440,0xffc22e,0x1fd6ff,0xff9fbd][i%4],7,k.gy);
  const o=order(),n=o.indexOf(k);endN=n;SFX.done(n);SFX.crowd([1,.8,.6,.45][n]);if(cupOn)score(o);sendLaps();show('hud','film');$('touch').hidden=true;$('hud').classList.add('over');words(net?'':`${TUNE.laps} laps in ${mmss(k.fin)}`,net?'Finish!':['You won!','Second place','Third place','Fourth place'][n],'',calm?'fin gone':'fin');if(net)return over(k);const me1=k;endNow=()=>{if(state!=='end'||me!==me1||!$('end').hidden)return;$('end').classList.toggle('cup',cupOn);$('rank').classList.toggle('pts',cupOn);$('leg').hidden=!cupOn;$('again').textContent='Race again';if(cupOn)return cupEnd(n);$('et').textContent=['You won!','Second place','Third place','Fourth place'][n];$('rank').innerHTML=o.map((r,i)=>`<li class="${r.you?'me':''}"><span>${i+1}</span><span>${snap(WHO.indexOf(r.w))}${r.w.n}${r.you?' (you)':''}</span><span>${r.fin!=null?mmss(r.fin):'still racing'}</span></li>`).join('');$('sum').textContent='Your best lap this race: '+mmss(Math.min(...k.laps))+'. All-time best: '+mmss(best)+'.'+(online&&!nick?' Add a nickname under Best times to share your laps.':'');show('end')};setTimeout(endNow,3300)}
 const table=(o,last)=>`<li class="hd${last?'':' one'}"><span></span><span></span><span>${last?'This race':''}</span><span>Points</span></li>`+o.map((i,p)=>`<li class="${i===cup.who?'me':''}${last?'':' one'}"><span>${p+1}</span><span>${snap(i)}${WHO[i].n}${i===cup.who?'<b class=y> (you)</b>':''}</span><span>${last?'+'+POINTS[last.indexOf(i)]:''}</span><span>${points(i)}</span></li>`).join('');
@@ -4138,15 +4140,15 @@ function cupEnd(n){const r=cup.hist.length,L=legs(),left=L[r];$('et').textConten
 const order=()=>[...all,...(net?net.out.filter(k=>k.fin!=null):[])].sort((a,b)=>a.fin!=null||b.fin!=null?(a.fin??1e9)-(b.fin??1e9):b.total-a.total);
 // rivals follow the racing line, drift through bends and earn small boosts
 function rival(k,dt){const c=cls(),D=level(),ah=at(k.total+14),now=at(k.total),gap=me&&!k.you?(me.total-k.total)*DS:0,bend=Math.abs(now.k);
- let line=clamp(ah.k*D.line[0],-D.line[1],D.line[1])+k.own*(1-Math.min(1,Math.abs(ah.k)*20));if(TRK.pack)line=tracks(k,line,k.you?1:D.tracks);if(TRK.p.rail)line=follow(k,line,k.you?1:D.tracks);if(PIECES.GLOW)line=heed(k,line,k.you?0:D.tracks*.65,k.you?0:D.risk,k.you?0:D.pads);
+ let line=clamp(ah.k*D.line[0],-D.line[1],D.line[1])+k.own*(1-Math.min(1,Math.abs(ah.k)*20));if(TRK.pack)line=tracks(k,line,k.you?1:D.tracks);if(TRK.p.rail)line=follow(k,line,k.you?1:D.tracks);if(PIECES.GLOW)line=heed(k,line,k.you?0:D.tracks*.65,k.you?0:D.risk,k.you?0:D.pads);const twin=ROADS&&ROADS.twin;if(twin){if(!k.you)ponder(k,D);line=bySide(k,line)}
  // pull out early to go around someone in front
  for(const o of all)if(o!==k&&!apart(o,k)){const d=(o.total-k.total)*DS,s=k.lat-latOf(o,k);if(d>-1.5&&d<11&&Math.abs(s)<3.2&&(o.v<k.v+1.5))line+=(s>=0?1:-1)*(3.4-Math.abs(s))*(d>0?1:.5)}
  if(!k.you){for(const q of slicks)if(q.on&&!apart(q,k)){const d=(((q.s-k.total)%N+N)%N)*DS,l=latOf(q,k),g=k.lat-l;if(d<17&&Math.abs(g)<2.8&&((q.id*7+k.i*3)%10)/10<D.dodge)line=l+(g>=0?3.1:-3.1)}
   if(!k.item&&!k.roll)for(const b of balls)if(b.t<=0&&!apart(b,k)){const d=(((b.s-k.total)%N+N)%N)*DS,l=latOf(b,k);if(d<24&&Math.abs(l-k.lat)<1.9){line=lerp(line,l,.7);break}}}
  if(D.pads&&!k.you)for(const q of PADS){const d=(((q.s+3-k.total)%N+N)%N)*DS;if(d<34&&Math.abs(q.l-k.lat)<D.pads)line=lerp(line,q.l,.8);if(d<5&&Math.abs(q.l-k.lat)<2.6&&k.y<=.1&&!k.fly&&k.boost<.8){k.boost=1;k.bc=0xffb300}} // steer for speed pads
  if(D.smart&&!k.you&&!apart(me,k)){const d=(me.total-k.total)*DS,m=PT[me.idx],ml=latOf(me,k),to=ml+clamp((me.v*Math.sin(wrap(m.h-me.mv))+me.px*m.rx+me.pz*m.rz)*.4,-4,4),s=k.lat-ml,e=k.lat-to;
-  if(d>-4&&d<16&&(Math.abs(s)<3.3||Math.abs(e)<3.3||s*e<0)&&!(d>4&&me.v>k.v+1.5)){let q=s>=0?1:-1;if(d>4&&Math.abs(to+q*3.4)>HW-1.2)q=-q;line=q>0?Math.max(line,ml+3.4,to+3.4):Math.min(line,ml-3.4,to-3.4)}} // leave you room when passing, going by where you will be in a moment
- if(ROADS&&ROADS.twin&&!k.you)ponder(k,D);if(ROADS)line=ROADS.twin?bySide(k,line):D.smart&&!k.you?toWave(k,line,D):line;
+  if(d>-4&&d<16&&(Math.abs(s)<3.3||Math.abs(e)<3.3||s*e<0)&&!(d>4&&me.v>k.v+1.5)){let q=s>=0?1:-1;if(d>4&&Math.abs(to+q*3.4)>(twin?halfOf(k.c):HW)-1.2)q=-q;line=q>0?Math.max(line,ml+3.4,to+3.4):Math.min(line,ml-3.4,to-3.4)}} // leave you room when passing, going by where you will be in a moment
+ if(ROADS)line=twin?sure(k,line):D.smart&&!k.you?toWave(k,line,D):line;
  line=dodge(k,forkLine(k,line,D.risk));
  {const g=keepTo(road(k.total+k.v*.45/DS,k.lat),k.total+k.v*.45/DS,k.side);line=g.c+clamp(line-g.c,-g.w+1.4,g.w-1.4)}
  let tgt=TUNE.top*c*(k.pace||.95)*(k.you?1:D.p*D[TRK.id])*(1-clamp(bend-.017,0,.04)*D.bend)*(1+clamp(gap/70,-1,1)*(gap>0?D.up:D.dn)-clamp((-gap-80)/150,0,1)*D.far);
