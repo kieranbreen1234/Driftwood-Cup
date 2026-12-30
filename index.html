@@ -1133,19 +1133,22 @@ const strip0={},strip1={},strip2={};
 function road(s,l,q=strip0){const i=spotOf(s);q.c=0;q.w=HW;q.lo=-WALL;q.hi=WALL;q.dl=q.dh=0;q.side=0;if(!LAY.odd[i])return q;
  const L=LAY,j=(i+1)%N,go=A=>(A[j]-A[i])/DS;let a=lay1(L.eL,s),b=lay1(L.eR,s);const m=lay1(L.iL,s),n=lay1(L.iR,s);q.lo=lay1(L.wL,s);q.hi=lay1(L.wR,s);q.dl=-go(L.wL);q.dh=go(L.wR);
  if(whaleK>0&&i>WHALE.a-26&&i<WHALE.b+16){const u=clamp(s-Math.floor(s/N)*N,0,N),f=whaleK*sst(WHALE.a-25,WHALE.a,u)*(1-sst(WHALE.b,WHALE.b+15,u)),g=(whaleK*(dsst(WHALE.a-25,WHALE.a,u)-dsst(WHALE.b,WHALE.b+15,u)))/DS,e=(WALL-WHALE.w),m=WALL-e*f;if(q.hi>m){q.hi=m;q.dh=-e*g}if(q.lo<-m){q.lo=-m;q.dl=-e*g}}
- const k=lay1(L.iG,s);if(k>.01){const g=go(L.iG);if(l<(L.own?rockAt(L,i,(m+n)/2):(m+n)/2)){q.side=-1;b=m;q.hi=m-k;q.dh=go(L.iL)-g}else{q.side=1;a=n;q.lo=n+k;q.dl=-go(L.iR)-g}}
+ let k=lay1(L.iG,s),g=go(L.iG);
+ // the rock between two roads starts as a thin point. For someone on the way over it waits a little longer
+ if(L.own&&g>0&&mean!==9&&mean*(m+n)>0){g=k>.5?g*11/6:0;k=Math.max(0,k-.5)*11/6}
+ if(k>.01){if(l<(L.own?rockAt(L,i,(m+n)/2):(m+n)/2)){q.side=-1;b=m;q.hi=m-k;q.dh=go(L.iL)-g}else{q.side=1;a=n;q.lo=n+k;q.dl=-go(L.iR)-g}}
  if(L.hold&&mean!==9){let h=L.hold[1];if(mean!==1&&h[i]<90&&h[j]<90){q.hi=lay1(h,s);q.dh=go(h)}h=L.hold[0];if(mean!==-1&&h[i]>-90&&h[j]>-90){q.lo=lay1(h,s);q.dl=-go(h)}}q.c=(a+b)/2;q.w=(b-a)/2;return q}
 // mean: which way the kart whose turn it is means to go on a map with two roads (-1 left, 1 right, 0 along its own road). 9: nobody's turn, or it doesn't matter
 let mean=9;
 // whoever doesn't mean to change road is always on their own side of the rock between the two. m: the middle of the rock
 const rockAt=(L,i,m)=>mean===9||(m>0?mean>0||L.hold[1][i]>90:mean<0||L.hold[0][i]<-90)?m:m>0?99:-99;
 
-// where another road lies right beside this one, steering help and rivals treat the line between them as the edge of the road, until someone clearly means to cross it. side: which way, -1 left, 1 right, 0 neither.
+// where another road lies right beside this one, steering help and rivals treat the line between them as the edge of the road, until someone clearly means to cross it. kept: on which sides, 1 left, 2 right. side: which way, -1 left, 1 right, 0 neither.
 // So staying on your road is what happens by itself, and changing takes one easy move. q: a strip from road()
-function keepTo(q,s,side){const L=LAY;if(!L.own)return q;const a=q.c-q.w,b=q.c+q.w,l=lay1(L.own[0],s),h=lay1(L.own[1],s);let lo=l,hi=h;if(side<0&&a<l-.01){lo=a;if(b<l+1)hi=b}if(side>0&&b>h+.01){hi=b;if(a>h-1)lo=a}q.kept=lo>a+.01||hi<b-.01;q.c=(lo+hi)/2;q.w=(hi-lo)/2;return q}
-// does this driver mean to go left (-1) or right (1)? Yes if they steer that way clearly more than the bend asks for. On a straight a short nudge will do: it counts until the kart runs along the road again or is steered back.
+function keepTo(q,s,side){const L=LAY;if(!L.own)return q;const a=q.c-q.w,b=q.c+q.w,l=lay1(L.own[0],s),h=lay1(L.own[1],s);let lo=l,hi=h;if(side<0&&a<l-.01){lo=a;if(b<l+1)hi=b}if(side>0&&b>h+.01){hi=b;if(a>h-1)lo=a}q.kept=(lo>a+.01?1:0)+(hi<b-.01?2:0);q.c=(lo+hi)/2;q.w=(hi-lo)/2;return q}
+// does this driver mean to go left (-1) or right (1)? Yes if they steer that way clearly more than the bend asks for. On a straight, or where the road bends the other way, a short nudge will do: it counts until the kart runs along the road again or is clearly steered back.
 // In a bend or a drift only what the thumb does right now counts, because there everybody leans over to one side
-function wish(k,p,i,c){const f=k.steer,b=PT[(i+Math.round(k.v*.28/DS)+N)%N].k,g=k.dir?f:f-b*k.v/(1.3*c),s=Math.min(f,g)>.3?1:Math.max(f,g)<-.3?-1:0;return s||(k.side&&!k.dir&&Math.abs(b)<.011&&f*k.side>-.15&&wrap(p.h-k.mv)*k.side>.05?k.side:0)}
+function wish(k,p,i,c){const f=k.steer,b=PT[(i+Math.round(k.v*.28/DS)+N)%N].k,g=k.dir?f:f-b*k.v/(1.3*c),s=Math.min(f,g)>.3?1:Math.max(f,g)<-.3?-1:0;const a=wrap(p.h-k.mv)*k.side;return s||(k.side&&!k.dir&&(Math.abs(b)<.011||b*k.side<0)&&a>.05&&f*k.side>-.1-a?k.side:0)}
 function ribbon(l0,l1,y,from=0,to=N,rep=1/9){const v=[],u=[],n=[],ix=[];for(let i=from;i<=to;i++){const p=PT[(i+N)%N],j=(i-from)*2;for(const l of[l0,l1]){v.push(p.x+p.rx*l,y,p.z+p.rz*l);n.push(0,1,0);u.push(l===l0?0:1,(i-from)*DS*rep)}if(i<to)ix.push(j,j+1,j+2,j+1,j+3,j+2)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);return g}
 const flat=(m)=>new T.MeshLambertMaterial(Object.assign({side:T.DoubleSide},m));
 const chk=tex(128,32,(g,w,h)=>{for(let x=0;x<16;x++)for(let y=0;y<4;y++){g.fillStyle=(x+y)%2?'#fff':'#17242b';g.fillRect(x*8,y*8,8,8)}});chk.magFilter=T.NearestFilter;
@@ -1894,9 +1897,9 @@ const RIM=[[6,0,0],[6,46.5,100],[14.1,107.5,50],[-175.4,151.7,56],[-253.5,127.2,
   [0,1,350,445,[[-395.1,79.3],[-405.1,73.6],[-415.2,67.9],[-425.3,62.2],[-435.2,56.4],[-445,50.2],[-454.7,43.9],[-464.2,37.3],[-473.7,30.7],[-483.2,24.1]],44,14],
   [1,-1,355,461,[[-427.8,132.5],[-438.9,128.2],[-449.7,123.1],[-460,117],[-470,110.4],[-480,103.7],[-489.9,97.1],[-499.9,90.5],[-509.8,83.8],[-519.4,76.7],[-528.4,68.7],[-536.9,60.3]]],
   [0,-1,702,805,[[-472.3,-220.2],[-460.7,-221.4],[-449,-222.2],[-437.3,-221.9],[-425.6,-220.9],[-414,-219.5],[-402.4,-218],[-390.8,-216.6],[-379.2,-215.1],[-367.6,-213.4],[-356.2,-210.9],[-345,-207.4]]],
-  [1,1,735,819,[[-423.8,-158.1],[-411.7,-155.1],[-399.9,-151.2],[-387.9,-147.6],[-375.7,-145],[-363.3,-143.7],[-350.9,-142.7],[-338.5,-141.4]],32,10,30],
+  [1,1,740,819,[[-416,-159.6],[-403.5,-158],[-392.7,-155.1],[-381.8,-150.9],[-370.8,-146.8],[-360.6,-143.9],[-350.2,-142.6],[-338.5,-141.4]],37,14,30],
   [0,1,882,971,[[-222.7,-126.7],[-211,-124.9],[-199.2,-123.3],[-187.5,-121.9],[-175.8,-120.3],[-164.1,-118.4],[-152.4,-116.2],[-140.9,-113.6],[-129.4,-110.7]],36,10],
-  [1,-1,886,991,[[-208.1,-187.8],[-196,-187.9],[-184,-187.1],[-172.1,-185.1],[-160.3,-182.5],[-148.6,-179.7],[-136.8,-176.9],[-125.1,-174.2],[-113.3,-171.3],[-101.8,-167.7],[-90.7,-163],[-79.9,-157.7]],40,12],
+  [1,-1,898,991,[[-190.3,-186],[-178.5,-184.9],[-167.2,-183.4],[-156,-181.3],[-146.3,-179.1],[-136.8,-176.9],[-125.1,-174.2],[-113.3,-171.3],[-101.8,-167.7],[-90.7,-163],[-79.9,-157.7]],52,22],
   // the last two are the risky shortcuts: narrow ways that come back to the road they left. A plank bridge inside the high road's last bend, and a slot through the rock inside the low road's first bend after halfway
   [0,1,1006,1052,[[-50.2,-116.2],[-43.7,-112.4],[-36.8,-109.1],[-30,-105.6],[-23.5,-101.7],[-17.4,-97.2],[-11.7,-92.1]],30,20,15],
   [1,1,588,660,[[-583.1,-121.5],[-578.8,-127.9],[-573.3,-133.2],[-566.7,-137.4],[-559.5,-140.1],[-551.9,-141.2],[-544.2,-140.5]],30,20,15]],
@@ -4332,8 +4335,8 @@ function ride(k,dt){if(k.auto)fall(k,dt);
 // somebody who means to change road has only a short lane to get into. So while it is open beside them, the help doesn't hold them back from the rock behind it, and only minds the lane's far edge
 function intoGap(k,i){const L=LAY,d=k.side>0?1:0;if(!L.t||!k.side||k.c>1||L.t[d][i]<2||Math.abs(L.b[d][i])>90)return null;const g=strip1,w=halfOf(L.t[d][i]),a=d?L.own[0][i]:L.o[d][i]-w,b=d?L.o[d][i]+w:L.own[1][i];g.c=(a+b)/2;g.w=(b-a)/2;g.kept=false;return g}
 // steering help: look 0.6 s ahead, and if this much turning would leave the road, ease it back just enough
-function stayOn(k,want,p,i,c,ouch){let G=TUNE.guard[pref.help]*c*(k.dir||k.since<.7?1:.4+.6*Math.min(1,Math.abs(k.steer)*2.2));const a=wrap(p.h-k.mv);if(!G||ouch||k.v<8||Math.cos(a)<.3)return want;
- const t=.6,q=PT[(i+Math.round(k.v*.28/DS))%N].k*k.v;let m=k.lat+(k.v*Math.sin(a)+k.px*p.rx+k.pz*p.rz)*t;const g=intoGap(k,i)||keepTo(road(k.total+k.v*t/DS,m,strip1),k.total+k.v*t/DS,k.side),lim=g.w-Math.min(1.4,g.w*.35),f=2/(k.v*t*t);if(g.kept)G=TUNE.guard[2]*c;m-=g.c;const d=clamp(clamp(want,q+(-lim-m)*f,q+(lim-m)*f)-want,-G,G);
+function stayOn(k,want,p,i,c,ouch){let G=TUNE.guard[pref.help]*c*k.held*(k.dir||k.since<.7?1:.4+.6*Math.min(1,Math.abs(k.steer)*2.2));const a=wrap(p.h-k.mv);if(!G||ouch||k.v<8||Math.cos(a)<.3)return want;
+ const t=.6,q=PT[(i+Math.round(k.v*.28/DS))%N].k*k.v;let m=k.lat+(k.v*Math.sin(a)+k.px*p.rx+k.pz*p.rz)*t;const g=intoGap(k,i)||keepTo(road(k.total+k.v*t/DS,m,strip1),k.total+k.v*t/DS,k.side),lim=g.w-Math.min(1.4,g.w*.35),f=2/(k.v*t*t);const K=TUNE.guard[2]*c;m-=g.c;const d=clamp(clamp(want,q+(-lim-m)*f,q+(lim-m)*f)-want,g.kept&2?-K:-G,g.kept&1?K:G);
  want+=d;return k.dir?k.dir*Math.max(.26*c,want*k.dir):want}
 const bendAt=i=>{let q=0;for(let j=4;j<21;j+=2)q+=PT[(i+j)%N].k;return q/9}; // average bend over the next second or so
 /* ---------- the story of a race ---------- */
@@ -4646,6 +4649,8 @@ k.since+=dt;
  k.lost=Math.max(0,(k.lost||0)-dt);
  // steering: work out the turn we want, then let the kart ease into it
  const roll=clamp(k.v/(MAX*.35),-1,1),helpOn=pref.help&&k.v>6;let want,side,rate;
+ // Echo Canyon's high road bends so gently that the help alone would take a kart all the way round. So there it lets go once nobody has touched the steering for two seconds, except on the side of another road (stayOn)
+ k.idle=!LAY.own||k.dir||Math.abs(k.steer)>.04?0:(k.idle||0)+dt;k.held=k.idle>2?Math.max(.25,k.held-dt*.5):Math.min(1,(k.held||0)+dt*5);if(!LAY.own)k.held=1;
  if(k.dir){
   // the drift direction is locked. The thumb only opens or closes the arc
   let t=k.steer*k.dir;if(t>0){const q=clamp(k.dt/TUNE.soften,0,1);t*=.15+.85*q*q*(3-2*q)}
@@ -4656,7 +4661,7 @@ k.since+=dt;
   if(!k.off&&k.y<=0){k.chg+=dt*(.7+.55*into)*w.chg;const l=k.chg>=TUNE.levels[2]?3:k.chg>=TUNE.levels[1]?2:k.chg>=TUNE.levels[0]?1:0;if(l>k.lvl){k.lvl=l;if(k.you)SFX.charge(l)}}
  }else{let st=k.steer*(ouch?.3:1);if(k.since<.5&&st*k.was<0)st*=.2+.8*k.since/.5; // leaving a drift while steering away: no sudden swerve
   want=st*TUNE.turn*w.han*c*(1-.2*clamp(k.v/MAX,0,1));side=st*.1*clamp(k.v/MAX,0,1);rate=TUNE.grip;
-  if(helpOn&&Math.cos(k.mv-p.h)>.3){const q=PT[(i+7)%N],z=Math.min(1,rw/HW),edge=clamp((Math.abs(rl)-rw+3*z)/(5*z),0,1)*Math.sign(rl)*.28,e=wrap(k.mv-q.h)-edge,out=k.since<.7&&Math.abs(k.steer)<.6,free=Math.max(out?.6:0,(1-Math.min(1,Math.abs(k.steer)*1.25))**2),m=TUNE.help*(out?2:1);want+=clamp(e*2.4,-m,m)*c*free}} // just after a drift, line up so the boost goes down the road
+  if(helpOn&&Math.cos(k.mv-p.h)>.3){const q=PT[(i+7)%N],z=Math.min(1,rw/HW),edge=clamp((Math.abs(rl)-rw+3*z)/(5*z),0,1)*Math.sign(rl)*.28,e=wrap(k.mv-q.h)-edge,out=k.since<.7&&Math.abs(k.steer)<.6,free=Math.max(out?.6:0,(1-Math.min(1,Math.abs(k.steer)*1.25))**2),m=TUNE.help*(out?2:1)*k.held;want+=clamp(e*2.4,-m,m)*c*free}} // just after a drift, line up so the boost goes down the road
  want=stayOn(k,want,p,i,c,ouch);if(k.fly){const a=wrap(k.mv-p.h),o=Math.abs(a)-.75;if(o>0)want+=Math.sign(a)*Math.min(3,o*6);const s=Math.sign(rl),q=clamp(1-((s>0?rd.hi:-rd.lo)-Math.abs(k.lat))/5,0,1),x=-a*s-(1-q)*.75-(s>0?rd.dh:rd.dl)*s*q+.1*q;if(q>0&&x>0)want-=s*Math.min(3.4,x*9)} // you can't turn round in the air, and near the floats the wind turns you back towards the road
  k.yr+=(want-k.yr)*ease(rate,dt);
  const os=k.slide;[k.slide,k.sv]=damp(k.slide,side,k.sv,k.dir?.17:.24,dt);
