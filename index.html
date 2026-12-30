@@ -4335,7 +4335,7 @@ function ride(k,dt){if(k.auto)fall(k,dt);
 // somebody who means to change road has only a short lane to get into. So while it is open beside them, the help doesn't hold them back from the rock behind it, and only minds the lane's far edge
 function intoGap(k,i){const L=LAY,d=k.side>0?1:0;if(!L.t||!k.side||k.c>1||L.t[d][i]<2||Math.abs(L.b[d][i])>90)return null;const g=strip1,w=halfOf(L.t[d][i]),a=d?L.own[0][i]:L.o[d][i]-w,b=d?L.o[d][i]+w:L.own[1][i];g.c=(a+b)/2;g.w=(b-a)/2;g.kept=false;return g}
 // steering help: look 0.6 s ahead, and if this much turning would leave the road, ease it back just enough
-function stayOn(k,want,p,i,c,ouch){let G=TUNE.guard[pref.help]*c*k.held*(k.dir||k.since<.7?1:.4+.6*Math.min(1,Math.abs(k.steer)*2.2));const a=wrap(p.h-k.mv);if(!G||ouch||k.v<8||Math.cos(a)<.3)return want;
+function stayOn(k,want,p,i,c,ouch){let G=TUNE.guard[pref.help]*c*k.hands*(k.dir||k.since<.7?1:.4+.6*Math.min(1,Math.abs(k.steer)*2.2));const a=wrap(p.h-k.mv);if(!G||ouch||k.v<8||Math.cos(a)<.3)return want;
  const t=.6,q=PT[(i+Math.round(k.v*.28/DS))%N].k*k.v;let m=k.lat+(k.v*Math.sin(a)+k.px*p.rx+k.pz*p.rz)*t;const g=intoGap(k,i)||keepTo(road(k.total+k.v*t/DS,m,strip1),k.total+k.v*t/DS,k.side),lim=g.w-Math.min(1.4,g.w*.35),f=2/(k.v*t*t);const K=TUNE.guard[2]*c;m-=g.c;const d=clamp(clamp(want,q+(-lim-m)*f,q+(lim-m)*f)-want,g.kept&2?-K:-G,g.kept&1?K:G);
  want+=d;return k.dir?k.dir*Math.max(.26*c,want*k.dir):want}
 const bendAt=i=>{let q=0;for(let j=4;j<21;j+=2)q+=PT[(i+j)%N].k;return q/9}; // average bend over the next second or so
@@ -4650,7 +4650,7 @@ k.since+=dt;
  // steering: work out the turn we want, then let the kart ease into it
  const roll=clamp(k.v/(MAX*.35),-1,1),helpOn=pref.help&&k.v>6;let want,side,rate;
  // Echo Canyon's high road bends so gently that the help alone would take a kart all the way round. So there it lets go once nobody has touched the steering for two seconds, except on the side of another road (stayOn)
- k.idle=!LAY.own||k.dir||Math.abs(k.steer)>.04?0:(k.idle||0)+dt;k.held=k.idle>2?Math.max(.25,k.held-dt*.5):Math.min(1,(k.held||0)+dt*5);if(!LAY.own)k.held=1;
+ k.idle=!LAY.own||k.dir||Math.abs(k.steer)>.04?0:(k.idle||0)+dt;k.hands=k.idle>2?Math.max(.25,k.hands-dt*.5):Math.min(1,(k.hands||0)+dt*5);if(!LAY.own)k.hands=1;
  if(k.dir){
   // the drift direction is locked. The thumb only opens or closes the arc
   let t=k.steer*k.dir;if(t>0){const q=clamp(k.dt/TUNE.soften,0,1);t*=.15+.85*q*q*(3-2*q)}
@@ -4661,7 +4661,7 @@ k.since+=dt;
   if(!k.off&&k.y<=0){k.chg+=dt*(.7+.55*into)*w.chg;const l=k.chg>=TUNE.levels[2]?3:k.chg>=TUNE.levels[1]?2:k.chg>=TUNE.levels[0]?1:0;if(l>k.lvl){k.lvl=l;if(k.you)SFX.charge(l)}}
  }else{let st=k.steer*(ouch?.3:1);if(k.since<.5&&st*k.was<0)st*=.2+.8*k.since/.5; // leaving a drift while steering away: no sudden swerve
   want=st*TUNE.turn*w.han*c*(1-.2*clamp(k.v/MAX,0,1));side=st*.1*clamp(k.v/MAX,0,1);rate=TUNE.grip;
-  if(helpOn&&Math.cos(k.mv-p.h)>.3){const q=PT[(i+7)%N],z=Math.min(1,rw/HW),edge=clamp((Math.abs(rl)-rw+3*z)/(5*z),0,1)*Math.sign(rl)*.28,e=wrap(k.mv-q.h)-edge,out=k.since<.7&&Math.abs(k.steer)<.6,free=Math.max(out?.6:0,(1-Math.min(1,Math.abs(k.steer)*1.25))**2),m=TUNE.help*(out?2:1)*k.held;want+=clamp(e*2.4,-m,m)*c*free}} // just after a drift, line up so the boost goes down the road
+  if(helpOn&&Math.cos(k.mv-p.h)>.3){const q=PT[(i+7)%N],z=Math.min(1,rw/HW),edge=clamp((Math.abs(rl)-rw+3*z)/(5*z),0,1)*Math.sign(rl)*.28,e=wrap(k.mv-q.h)-edge,out=k.since<.7&&Math.abs(k.steer)<.6,free=Math.max(out?.6:0,(1-Math.min(1,Math.abs(k.steer)*1.25))**2),m=TUNE.help*(out?2:1)*k.hands;want+=clamp(e*2.4,-m,m)*c*free}} // just after a drift, line up so the boost goes down the road
  want=stayOn(k,want,p,i,c,ouch);if(k.fly){const a=wrap(k.mv-p.h),o=Math.abs(a)-.75;if(o>0)want+=Math.sign(a)*Math.min(3,o*6);const s=Math.sign(rl),q=clamp(1-((s>0?rd.hi:-rd.lo)-Math.abs(k.lat))/5,0,1),x=-a*s-(1-q)*.75-(s>0?rd.dh:rd.dl)*s*q+.1*q;if(q>0&&x>0)want-=s*Math.min(3.4,x*9)} // you can't turn round in the air, and near the floats the wind turns you back towards the road
  k.yr+=(want-k.yr)*ease(rate,dt);
  const os=k.slide;[k.slide,k.sv]=damp(k.slide,side,k.sv,k.dir?.17:.24,dt);
