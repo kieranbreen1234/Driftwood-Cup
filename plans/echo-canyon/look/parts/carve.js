@@ -36,14 +36,15 @@ function carve(A,[X0,Z0,G,NX,NZ],{which=A.which,labels=null,cell=28,hang=()=>nul
 for(let i=0;i<3;i++){for(const c of cols.values()){let s=c.h*2,n=2;for(const o of c.to){s+=o.h;n++}c.g2=s/n}for(const c of cols.values())c.h=c.g2}
  const glowAt=(c,y)=>{const o=open(c.x+c.nx,y,c.z+c.nz,c.lo,0);C.push(o[0]??o,o[1]||0,o[2]||0)};
  const pt=(c,r,s)=>{let n=c.k[r*2+s];if(n<0){const i=r+s,y=c.y[i],o=c.o[i];n=c.k[r*2+s]=P.length/3;P.push(c.x+c.nx*o,y,c.z+c.nz*o);Q.push(c.nx*1e-3,0,c.nz*1e-3);K.push(c.u,0,y-c.B,sst(-2.2,2.2,y-c.h));glowAt(c,y)}return n},
-  far=(c,r,e,s)=>{const f=c.f||(c.f={}),k=r*2+s;if(f[k]===undefined){const y=c.y[s?e:r];let o=9;for(let i=r;i<=e;i++)o=Math.min(o,c.o[i]);o-=.05;f[k]=P.length/3;P.push(c.x+c.nx*o,y,c.z+c.nz*o);Q.push(c.nx*1e-3,0,c.nz*1e-3);K.push(c.u,0,y-c.B,sst(-2.2,2.2,y-c.h));glowAt(c,y)}return f[k]},
+  // one point of the plain cliff at row r. It keeps exactly to the edge of the ground above and to the foot, so there is no crack to see through
+  far=(c,r)=>{const f=c.f||(c.f={});if(f[r]===undefined){const y=c.y[r],m=c.y.length;let o=c.o[r];if(r&&r<m-2){if(y>=c.T-.004)o=0;else for(let i=r-2;i<=r+2;i++)if(c.y[i]<c.T-.004)o=Math.min(o,c.o[i])}f[r]=P.length/3;P.push(c.x+c.nx*o,y,c.z+c.nz*o);Q.push(c.nx,0,c.nz);K.push(c.u,0,y-c.B,sst(-2.2,2.2,y-c.h));glowAt(c,y)}return f[r]},
   down=c=>{if(c.g===undefined){let o=0;for(let i=0;i<c.o.length-1;i++)o=Math.min(o,c.o[i]);o-=.05;c.g=P.length/3;for(const y of[c.T,c.air?c.B:c.B-.3]){P.push(c.x+c.nx*o,y,c.z+c.nz*o);Q.push(0,1,0);K.push(0,0,0,0);C.push(0,0,0)}}return c.g},
   quad=(p,q,L,a,b,c,d,flatly,add)=>{const f=(i,j,k)=>{const ax=P[j*3]-P[i*3],ay=P[j*3+1]-P[i*3+1],az=P[j*3+2]-P[i*3+2],bx=P[k*3]-P[i*3],by=P[k*3+1]-P[i*3+1],bz=P[k*3+2]-P[i*3+2];const x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx,e=Math.hypot(x,y,z);if(e<1e-6)return;
    // which side of it is outside: away from the rock, or up on a ledge that sticks out, or down under one that hangs over
    const g=(flatly===null?x*(p.nx+q.nx)+z*(p.nz+q.nz):y*flatly)<0?-1:1;if(add)for(const n of[i,j,k]){Q[n*3]+=x*g;Q[n*3+1]+=y*g;Q[n*3+2]+=z*g}g>0?L.push(i,j,k):L.push(i,k,j)};f(a,b,c);f(b,d,c)};
  for(const[p,q,L]of segs){const n=p.y.length;for(let r=0;r<n-1;r++){const tall=Math.abs(p.y[r]-p.y[r+1])>.004||Math.abs(q.y[r]-q.y[r+1])>.004;if(!tall&&Math.abs(p.o[r]-p.o[r+1])<.004&&Math.abs(q.o[r]-q.o[r+1])<.004)continue;quad(p,q,L.w,pt(p,r,0),pt(q,r,0),pt(p,r,1),pt(q,r,1),tall?null:p.o[r+1]+q.o[r+1]-p.o[r]-q.o[r],true)}
   // from far away, and for shadows: every third layer, without the ledges between them
-  for(let j=1;j<nb;j+=3){const r=j*2-1,e=Math.min(nb-1,j+2)*2;if(p.y[r]-p.y[e]<.004&&q.y[r]-q.y[e]<.004)continue;quad(p,q,L.s,far(p,r,e,0),far(q,r,e,0),far(p,r,e,1),far(q,r,e,1),null,true)}
+  for(let r=0,e;r<n-2;r=e){e=Math.min(n-2,r+6);if(p.y[r]-p.y[e]<.004&&q.y[r]-q.y[e]<.004)continue;quad(p,q,L.s,far(p,r),far(q,r),far(p,e),far(q,e),null,false)}
   if(!p.air||!q.air)quad(p,q,L.s,pt(p,n-2,0),pt(q,n-2,0),pt(p,n-2,1),pt(q,n-2,1),null,false);const a=down(p),b=down(q);L.h.push(a,b,a+1,b,b+1,a+1)}
  const nn=new Int8Array(P.length/3*4);for(let i=0,j=0;i<Q.length;i+=3,j+=4){const e=127/(Math.hypot(Q[i],Q[i+1],Q[i+2])||1);nn[j]=Q[i]*e;nn[j+1]=Q[i+1]*e;nn[j+2]=Q[i+2]*e}
  return{P:new Float32Array(P),Q:nn,K:new Float32Array(K),C:colours(C),I,lab}}

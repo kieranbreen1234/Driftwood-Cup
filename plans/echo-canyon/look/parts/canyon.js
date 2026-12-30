@@ -4,6 +4,7 @@ const CAVES=[[868,912],[955,1000]],GONE=()=>[ROADS.twin.cross.map(s=>[s-15.5,s+1
  STREAM=[[-488,126],[-474,106],[-459,84],[-451,66],[-447,50]];
 // what is special about some places. which: areas of their own, flat: how much wider the ground beside the high road is, for people to stand on
 const OWNLAND={which(x,z,D,a,B,S,l){
+  {const f=inFalls(x,z,D,a);if(f>=0)return f}
   if(S[10]>1010&&S[10]<1048&&l[0]>9.7&&l[0]<18.5+1.5*vn(x*.3,z*.3)&&B[1]>1)return BED;
   if(S[1]>380&&S[1]<412||S[5]>384&&S[5]<424){let b=1e3;for(let i=1;i<STREAM.length;i++){const[ax,az]=STREAM[i-1],ex=STREAM[i][0]-ax,ez=STREAM[i][1]-az,u=clamp(((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez),0,1);b=Math.min(b,Math.hypot(x-ax-ex*u,z-az-ez*u))}if(b<5.6+2.2*vn(x*.12,z*.12+9))return BED}
   if(D<.25)return-1;if(S[8]>916&&S[8]<948&&B[8]>.9&&B[8]<3.4+3*vn(x*.11+3.1,z*.11)&&Math.abs(l[0])>14.5)return ROOF;
@@ -47,11 +48,11 @@ function canyon(){seed=4409;const t0=performance.now(),grid=[-702,-300,3,268,184
  L2=carve(A,grid,{which:A.inside,box:inCave,lid:A.vault,skip,open:(x,y,z,a,up)=>{const v=Math.round((z-Z0)/G)*W1+Math.round((x-X0)/G);A.look(x,z,v,true);return[A.a<0?.36:deep(A.a,A.S[A.a])*(up?.85:1),...gleam(x,y,z)]}});
  dome(TRK,-300,-20);desert();
  // the land, in pieces of about 85 m. Each has a plain copy for far away, and one that only throws shadows
- const landM=Object.assign(gold('land',{v0:'attribute vec4 gk,gc;varying vec4 vK,vC;varying vec2 vG;',v:'vK=gk;vC=gc;vG=position.xz;',f0:'varying vec4 vK,vC;varying vec2 vG;uniform sampler2D lay;'},{lay:{value:layerPic()}}),{isGold:true});TRK.land=[];TRK.cast2=[];let tri=0,far=0;
+ landM=Object.assign(gold('land',{v0:'attribute vec4 gk,gc;varying vec4 vK,vC;varying vec2 vG;',v:'vK=gk;vC=gc;vG=position.xz;',f0:'varying vec4 vK,vC;varying vec2 vG;uniform sampler2D lay;'},{lay:{value:layerPic()}}),{isGold:true});TRK.land=[];TRK.cast2=[];let tri=0,far=0;
  for(const L of[L1,L2]){const at={position:new T.BufferAttribute(L.P,3),normal:new T.BufferAttribute(L.Q,4,true),gk:new T.BufferAttribute(L.K,4),gc:new T.BufferAttribute(L.C,4,true)},shape=(...q)=>{const ix=q.flat(),g=new T.BufferGeometry(),b=new T.Box3();g.attributes=at;g.setIndex(new T.BufferAttribute(new Uint32Array(ix),1));for(const i of ix)b.expandByPoint(t1.fromArray(L.P,i*3));g.boundingBox=b;g.boundingSphere=b.getBoundingSphere(new T.Sphere());return g},add=(g,on)=>{const m=new T.Mesh(g,landM);m.renderOrder=1.2;if(on)m.layers.enable(1);W.add(m);return m};
   for(const k in L.I){const{f,w,s,h,c}=L.I[k];if(!f.length&&!w.length&&!c.length)continue;tri+=(f.length+w.length+c.length)/3;const n=add(shape(f,w,c),false);if(w.length>s.length){const m=add(shape(f,s,c),true),b=n.geometry.boundingSphere;far+=(f.length+s.length+c.length)/3;TRK.far.push({m:n,low:m,x:b.center.x,z:b.center.z,d:b.radius+38,dl:b.radius+8,end:1e4})}else n.layers.enable(1);TRK.land.push(n);
    if(h.length||c.length){const q=new T.Mesh(shape(h,c),landM);q.visible=false;q.back=.2;W.add(q);TRK.cast2.push(q)}}}
- river(A,lab,grid);trails(RL,A,grid,deep);const B=batch(150,dMat,250);built(RL,A,grid,B);windsocks(A,grid,B);B.done(true);AIR.done();gustG(RL);growth(A,grid);TRK.wet=(t,dt)=>forShow(()=>weather(t,dt));
+ river(A,lab,grid);trails(RL,A,grid,deep);const B=batch(150,dMat,250);built(RL,A,grid,B);windsocks(A,grid,B);sights(A,grid,B);B.done(true);AIR.done();gustG(RL);growth(A,grid);canyonLife(A,grid,B);
  TRK.info={tri,far,pts:(L1.P.length+L2.P.length)/3,pieces:TRK.land.length,ms:performance.now()-t0};onto(0)}
 // the water: a level sheet a little wider than the river bed, hidden under the banks. u: which way it runs, how far from the bank, and how quickly
 function river(A,lab,[X0,Z0,G,NX,NZ]){const W1=NX+1,near=new Uint8Array(lab.length),D=new Float32Array(lab.length),v=[],u=[],id=new Int32Array(lab.length).fill(-1),ix=[];
@@ -67,4 +68,6 @@ let trailM=null;
 function trails(RL,A,grid,deep){const m=trailM=Object.assign(gold('trail',{v0:'attribute vec4 rd,ed,rk;varying vec4 vR,vE,vS;varying vec2 vG;',v:'vR=rd;vE=ed;vS=rk;vG=position.xz;',f0:'varying vec4 vR,vE,vS;varying vec2 vG;uniform vec4 kGust;'}),{isGold:true}),cross=ROADS.twin.cross,over=s=>cross.some(c=>Math.abs(s-c)<16)?1:0;TRK.deck=[];
  const wood=[over,s=>s>387&&s<405?1:0,,,s=>s>368&&s<426?1:0,s=>s>386&&s<422?1:0,,,,,s=>s>1008&&s<1050?1:0];
  for(let c=0;c<12;c++)TRK.deck.push(...pieces(laneG(RL[c],RL,A,grid,{wood:wood[c],dark:s=>deep(c,s)}),m,20*38));
- for(let c=0;c<12;c++){onto(c);if(PADS.length){const p=pads(PADS);p.renderOrder=1;W.add(p)}}onto(0)}
+ for(let c=0;c<12;c++){onto(c);if(PADS.length){const p=pads(PADS);p.renderOrder=1;W.add(p)}}
+ // the start line right across both roads, and the places on the grid
+ onto(0);const Q=[],n=24,b=28.4/n/2;for(let j=0;j<2;j++)for(let i=0;i<n;i++)Q.push([6,(j-.5)*b*2/DS,-8.2+b+i*b*2,b/DS,b,(i+j)%2?0x2c242c:0xfff8ea]);for(let j=0;j<4;j++)for(const l of[-3,3,9,15])if(l<6||j<3)Q.push([5,-5-j*4.5+1.2,l,1.25,1.3,0xfff3df]);painted(Q)}

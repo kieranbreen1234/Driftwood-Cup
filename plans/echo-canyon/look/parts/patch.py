@@ -9,3 +9,5 @@ sw("R.setClearColor(0xffffff,1);R.setRenderTarget(a);R.render(q,cam);for(const c
 sw("// ---- what stands by the water, upside down ----",rd('bake.js')+"\n// ---- what stands by the water, upside down ----")
 sw("// the thin sheet of water that runs over the causeway",rd('water.js')+"\n// the thin sheet of water that runs over the causeway")
 sw("function slack(){","function slack(){dustK=dustIn=0;")
+sw("const PANO=g=>{const L=g.land||0,H=512+L;return `uniform sampler2D kPan;","const PANO=g=>{const L=g.land||0,H=512+L;return `${g.hush?'uniform vec4 kDust;':''}uniform sampler2D kPan;")
+sw("*${(g.pk||4).toFixed(2)};return c*q;}","*${(g.pk||4).toFixed(2)};return c*q${g.hush?'*'+g.hush:''};}")

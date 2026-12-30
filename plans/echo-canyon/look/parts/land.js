@@ -26,7 +26,7 @@ function areas(RL,[X0,Z0,G,NX,NZ],own){const W1=NX+1,nv=W1*(NZ+1),HI=RL.map(()=>
  const inGap=()=>{for(let c=2;c<12;c++)if(B[c]<34&&S[c]>LINKS[c-2][2]-1&&S[c]<LINKS[c-2][3]+1&&-RL[c].d*l[c]>0)return true;return false};
  // the ground beside a river road slopes down to the water. How wide it is
  const bank=(x,z)=>lerp(2.2+5*n2(x,z)**1.5,1.4+1.2*n1(x,z),sst(2.6,5.4,Y[a]));
- function which(x,z,v){look(x,z,v);const in0=S[0]<-1e3||l[0]>0,in1=S[1]<-1e3||l[1]>0;if(D>80&&rb>80)return in0&&in1&&x>-560&&x<-60&&z>-140&&z<90?MESA3:NOLAND;if(roof>=0&&rb<3+3.4*n1(x,z)&&D>.9)return ROOF;if(a<0)return in0&&in1?MESA2:WALL2;const o=own.which(x,z,D,a,B,S,l,Y);if(o>=0)return o;if(ub<4+2.5*n1(x,z)&&D>1.2)return D<4.5&&a>=0&&Y[a]<6?a:BED;
+ function which(x,z,v){look(x,z,v);const r0=S[0]>-1e3,r1=S[1]>-1e3,in0=r0?l[0]>0:!r1||l[1]>0,in1=r1?l[1]>0:in0;if(D>80&&rb>80)return in0&&in1&&x>-560&&x<-60&&z>-140&&z<90?MESA3:NOLAND;if(roof>=0&&rb<3+3.4*n1(x,z)&&D>.9)return ROOF;if(a<0)return in0&&in1?MESA2:WALL2;const o=own.which(x,z,D,a,B,S,l,Y);if(o>=0)return o;if(ub<4+2.5*n1(x,z)&&D>1.2)return D<4.5&&a>=0&&Y[a]<6?a:BED;
   if(in0!==in1||inGap()){let k=-1,e=1e3;for(let c=0;c<12;c++)if(c!==a&&B[c]<e){e=B[c];k=c}if(k<0)return a;const hi=Y[a]>Y[k]?a:k,lo=hi===a?k:a,half=(D+e)/2;return B[hi]<lerp(half,Math.min(half,1.3+1.9*n1(x,z)),sst(1,4,Y[hi]-Y[lo]))?hi:lo}
   if(in0){const b=bank(x,z);if(D<b)return a;if(D>62+6*n1(x,z))return MESA3;const w=b+15+12*n3(x,z)+46*sst(-150,-84,x)+9*sst(-500,-545,x);if(D<w)return BED;const m=w+2+6*n1(x,z);if(D<m)return MESA0;const p=m+5+13*n2(x+40,z);if(D<p)return MESA1;return D<p+8+17*n3(x,z+90)?MESA2:MESA3}
   const f=1.3+1.5*n1(x,z)+own.flat(x,z,S,a);if(D<f)return a;const s0=S[0]+7*(n2(x,z)-.5)*sst(4,30,D);if(s0>505&&s0<611)return PLAIN;
@@ -36,7 +36,7 @@ function areas(RL,[X0,Z0,G,NX,NZ],own){const W1=NX+1,nv=W1*(NZ+1),HI=RL.map(()=>
  // the inside of the caves: the roads with the ground beside them, and solid rock around
  function inside(x,z,v){if(which(x,z,v)!==ROOF)return NOLAND;look(x,z,v,true);return D<.9&&a>=0?a:INROCK}
  // how high area k is at x, z
- function top(k,x,z,v){if(k===BED)return-1.35;if(k===PLAIN)return-27+3*vn(x*.03,z*.03);if(k===INROCK)return vault(x,z,v);const n=vn(x*.05+7,z*.05);if(k===MESA0)return 2.4+2.6*n;if(k===MESA1)return 14.2+1.3*n;if(k===MESA2)return 25.4+1.4*n;if(k===MESA3)return 36+2.5*n;if(k===WALL1)return 15.4+1.2*n;if(k===WALL2)return 26.6+1.5*n;if(k===WALL3)return 38.4+3*n;if(k===SPIRE)return 45+n;
+ function top(k,x,z,v){if(k===BED)return-1.35;if(k===PLAIN){look(x,z,v);return-27.2+3.2*vn(x*.03,z*.03)*sst(80,46,D)}if(k===INROCK)return vault(x,z,v);const n=vn(x*.05+7,z*.05);if(k===MESA0)return 2.4+2.6*n;if(k===MESA1)return 14.2+1.3*n;if(k===MESA2)return 25.4+1.4*n;if(k===MESA3)return 36+2.5*n;if(k===WALL1)return 15.4+1.2*n;if(k===WALL2)return 26.6+1.5*n;if(k===WALL3)return 38.4+3*n;if(k===SPIRE)return 45+n;
   look(x,z,v);if(k===ROOF)return 14.2+1.5*(n-.5);
   const r=HI[k][v]<0?null:nearRoad(RL[k],x,z,HI[k][v]);if(!r)return 0;const b=r.b,y=r.y-.03-.09*sst(-1.4,-2.6,b);if(b<.5)return y;const u=vn(x*.21,z*.21);
   if(D<b-.01&&b>9)return y+.4*(u-.5);const in0=S[0]<-1e3||l[0]>0,in1=S[1]<-1e3||l[1]>0;
