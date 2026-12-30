@@ -10,6 +10,6 @@ def sw(o,n,c=1):
 # the bare builder goes, the new one takes its place
 i=b.index('function canyon(){const M=');j=b.index('/* ---------- choosing a track ---------- */')
 old=b[i:j]
-b=b[:i]+'\n'.join(rd(n) for n in('land.js','carve.js','canyon.js'))+'\n\n'+b[j:]
+b=b[:i]+'\n'.join(rd(n) for n in('land.js','carve.js','build.js','nature.js','canyon.js'))+'\n\n'+b[j:]
 exec(rd('patch.py'))
 open(os.path.join(H,'w.html'),'w',encoding='utf-8').write(b);print(len(b),'bytes, old builder',len(old))

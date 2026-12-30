@@ -1,7 +1,7 @@
 // the river is a mirror wherever some of it is near and in view
 const riverLevel=()=>{U.kScr.value.w=1;for(const m of TRK.river||[])if(m.near)return RIVY;return null};
 // Echo Canyon: an hour after sunrise. The low sun shines straight along the canyon. Apricot and rust where it falls, lilac in the shade, and turquoise water
-const MESA={tall:12,now:{sun:[0xffffff,1,-880,430,-225],haze:0xf0cfa8,soft:2},sun:['#ffcf96',3.3],AU:['#9db3ea',.80],AD:['#d98f62',.42],AW:['#ffb97e',.52],AC:['#b094cc',.32],G0:['#d0a88c',.70],G1:['#b5734c',.52],G2:['#5e3d36',.38],haze:[34,.0019],level:riverLevel,end:[1,.035,.16,.42,1.2],ray:[1,.80,.52],top:[.40,.21,.10,1],mist:[2,.22,.0010,.8],mistC:[['#e6c2aa',.9],['#ffcf8e',1.2]],
+const MESA={tall:12,now:{sun:[0xffffff,1,-880,430,-225],haze:0xf0cfa8,soft:2},sun:['#ffdcb2',3.05],AU:['#b0a8e2',.86],AD:['#d99a74',.42],AW:['#e9bfae',.42],AC:['#9a92dc',.40],G0:['#d0a88c',.70],G1:['#b5734c',.52],G2:['#5e3d36',.38],haze:[34,.0019],level:riverLevel,end:[1,.035,.16,.42,1.2],ray:[1,.80,.52],top:[.40,.21,.10,1],mist:[2,.22,.0010,.8],mistC:[['#e6c2aa',.9],['#ffcf8e',1.2]],
  sky:`vec3 skyC(vec3 d){float h=d.y,s=max(dot(d,sunD),0.),z=.5+.5*dot(normalize(d.xz+1e-5),normalize(sunD.xz));z=z*z*z;
   vec3 low=mix(${glv('#e2bcb2',1.0)},${glv('#ffd694',1.5)},z),c=mix(low,mix(${glv('#d9c6cc',1.0)},${glv('#ffe4b6',1.25)},z),smoothstep(.0,.12,h));
   c=mix(c,mix(${glv('#8fbdd8',1.0)},${glv('#c2dde0',1.08)},z),smoothstep(.06,.30+.12*z,h));c=mix(c,${glv('#4b9cc8',.98)},smoothstep(.24,.62,h));c=mix(c,${glv('#2468a6',.92)},smoothstep(.48,.98,h));
