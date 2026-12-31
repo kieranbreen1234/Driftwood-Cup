@@ -100,7 +100,6 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - While `k.toss` is set, `flung` moves the kart and nothing else does: no steering, bumps, items or hits. The camera goes along.
 - Round the hill and past the drums the road's limits come closer (`trim`), so nobody drives into them.
 - The hill, the drums and the frogs are drawn in `jungleLife()` and `giantFrog()`. Beyond 150 m he is a simple shape. His eyes follow the camera.
-- Tips the first few times only: "Drift over the glowing stones", "Whole row! Here comes a push", "Aim for the middle of the tongue" (`tip_stones`, `tip_row`, `tip_tongue`).
 
 ## The two roads (Echo Canyon)
 - The lap is 1,113 steps. Two roads run side by side: the high road (`RIM`, number 0) over sunny ledges and rope bridges, in wide bends, and the low road (`RIVER`, number 1) beside the river, through caves and under arches, in tight ones. Both count the lap in the same steps, so places, the small map and friends work as on any map. They cross four times (219, 402, 762, 935), the high road always on top.
@@ -118,7 +117,7 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - **Speed pads, `CPADS`:** eight on the high road and seven on the low one, because the low road gives more drift boosts. `PACE` evens the two out over each part of the lap. After any change of layout measure both roads again.
 - **Lap times** on Standard, alone, without shortcuts, for a good driver, an average one and one who never drifts: high road only 42.9, 44.0 and 43.6 s, low road only 43.2, 45.8 and 44.8 s, changing with the wind 41.2, 43.2 and 42.3 s. So choosing well is worth 1.5 to 2 s a lap. A shortcut is worth up to half a second.
 - **Rivals:** `ponder` and `wants` look ahead at the wind (`windAhead`) and at who is where. How well each reads the wind is in `wind` in `DIFF`. Each of the three prefers something else (one the high road, one the low, one whichever has the wind), so they don't all follow each other. Easy ones hardly look at the wind.
-- **Hints** (`know`, `learn`): each is said a few times only, then never again (`dwc_tip_echo_...`).
+- **No hints on the screen.** The signs, the arrows on the road, the bar under the small map, the flags and the chimes tell it all (see "On-screen messages").
 - **Small map** (`twoMap`): both roads, orange for the high one and blue for the low one, everybody on their own, and the wind bar below it. On low screens held sideways it moves beside the pause button (`#hud.two`), only on this map.
 - **After any change to the roads or the steering here,** test: a good driver who wants to change gets across every time and an average one nearly always, also mirrored and with each strength of help. Nobody changes by doing nothing. With nobody steering, the kart leaves the road from any place on both roads. Nobody's place jumps when they change. And no kart hops, in whole races and with a driver who weaves wildly from side to side, both ways round.
 
@@ -175,13 +174,17 @@ Built to be used again on new tracks: add an entry to the track's `PIECES` and e
 - The driver button opens a second page in the same white panel (`#garage`) with drivers, kart designs and the four bars.
 - The cup card fits at 320 x 568 only because its picture row is hidden there once a cup is going, and its wording is short. Check it again after any change.
 - Pause has only Resume, Restart, Settings and Main menu. Settings is one card (`#sets`), opened from the menu or from a paused race. How to play is inside it.
-- During a race: place, lap, small map, item. The clock shows only when driving alone. The Tighter and Wider labels and the names of small boosts show only while someone is learning (`coach`).
+- During a race: place, lap, small map, item. The clock shows only when driving alone. Nothing pops up beside that (see "On-screen messages").
 - Track pictures are in `PICS`: 384 x 214, made from the game itself with everything on screen hidden. They are very long lines, so cut the output short when searching the file.
 - On the cards of Best times and Friends each picture shows one short word (`pics(on, flip, true)`): five full names don't fit there.
 - Turning the phone moves the row of pictures, but must never pick another track (`beltW`, `spunAt`).
 - Check at 320 x 568, 375 x 667, 390 x 680, 667 x 375 and 844 x 390, and with Safari's address bar showing at 667 x 331, 844 x 340 and 568 x 320. Everything on the menu must fit without scrolling.
 
 ## On-screen messages
+- **No prompts during a race.** The owner asked to get rid of them all, because they get in the way (version 24). Nothing may pop up for what the player does or picks up: no names or explanations of items, no names of boosts, nothing about hits, blocks, slipstreams, waves or best laps, no hints, and no labels on the steering pad. The sounds, the effects and the picture on the item button say it. Never add one back, not even "the first few times only".
+- The only words left in a race: 3, 2, 1, Go!, the name of the track during the countdown, Final lap, Wrong way, the red warning when something comes up from behind (`warn`), one line when the map changes (`news`), and in races with friends who left, who is back and a lost connection. If a slow phone is switched to Low, it says so once.
+- How to play, in Settings, is the only place that explains anything.
+- To check: full races on every map with nothing saved on the phone, listing every word that can be seen.
 - Upright, messages sit just below the small map (`--mt` in the styles). Sideways, they sit between the lap counter and the map. Long ones shrink to fit (`fit`). Check new wording at 320, 375 and 390 wide, and 667 and 844 sideways.
 
 ## Rivals
